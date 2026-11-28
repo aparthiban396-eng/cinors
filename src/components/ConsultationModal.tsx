@@ -20,7 +20,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     email: "",
     location: "",
     plotSize: "",
-    stage: "Bought a Plot & Planning",
+    stage: "Planning & Estimating",
   });
   const [status, setStatus] = useState<FormStatus>("idle");
 
@@ -34,13 +34,13 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New Free Consultation Request — ${formData.name} (${formData.location})`,
+          subject: `New Roofing & Steel Consultation Request — ${formData.name} (${formData.location})`,
           from_name: "CINORS Website",
           name: formData.name,
           phone: formData.phone,
           email: formData.email || "Not provided",
-          "Plot Location": formData.location,
-          "Plot Dimensions": formData.plotSize || "Not specified",
+          "Site Location": formData.location,
+          "Structure / Site Dimensions": formData.plotSize || "Not specified",
           "Current Stage": formData.stage,
           botcheck: "",
         }),
@@ -61,7 +61,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     onClose();
     setTimeout(() => {
       setStatus("idle");
-      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", stage: "Bought a Plot & Planning" });
+      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", stage: "Planning & Estimating" });
     }, 400);
   };
 
@@ -123,10 +123,10 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                     Free Consultation
                   </span>
                   <h4 className="text-xl sm:text-2xl font-black text-navy-950 tracking-tight leading-tight">
-                    Get Your House Planned
+                    Plan Your Roofing &amp; Steel Project
                   </h4>
                   <p className="text-xs text-navy-900/55 mt-1.5 leading-relaxed">
-                    Fill in your details — our qualified civil engineers will contact you within 24 hours.
+                    Share your requirements — our structural engineers and fabrication team will connect with you within 24 hours.
                   </p>
                 </div>
 
@@ -187,7 +187,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                        Plot Location *
+                        Site Location *
                       </label>
                       <input
                         type="text"
@@ -200,13 +200,13 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                        Plot Dimensions
+                        Structure Dimensions
                       </label>
                       <input
                         type="text"
                         value={formData.plotSize}
                         onChange={(e) => setFormData({ ...formData, plotSize: e.target.value })}
-                        placeholder="e.g. 30×40 ft"
+                        placeholder="e.g. 30×40 ft / 2,000 sq.ft"
                         className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
                       />
                     </div>
@@ -214,17 +214,18 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
 
                   <div>
                     <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                      Current Stage
+                      Current Project Stage
                     </label>
                     <select
                       value={formData.stage}
                       onChange={(e) => setFormData({ ...formData, stage: e.target.value })}
                       className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
                     >
-                      <option>Bought a Plot & Planning</option>
-                      <option>Need 2D / 3D Drawings Only</option>
-                      <option>Starting Construction Soon</option>
-                      <option>Already Building — Need Guidance</option>
+                      <option>Planning &amp; Estimating</option>
+                      <option>Ready for Fabrication &amp; Erection</option>
+                      <option>Under Construction (Need Steel/Roofing)</option>
+                      <option>Existing Structure (Need Repair/Maintenance)</option>
+                      <option>Just Exploring Options</option>
                     </select>
                   </div>
 
@@ -239,7 +240,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                       </>
                     ) : (
                       <>
-                        Submit Consultation Request <ArrowRight className="w-4 h-4" />
+                        Submit Project Consultation Request <ArrowRight className="w-4 h-4" />
                       </>
                     )}
                   </button>

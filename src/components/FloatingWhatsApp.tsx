@@ -8,7 +8,7 @@ export default function FloatingWhatsApp() {
 
   return (
     <a
-      href={siteConfig.getWhatsAppUrl("Hi CINORS, I have a quick question about house planning.")}
+      href={siteConfig.getWhatsAppUrl("Hi CINORS, I have a question about a roofing / steel structure project.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

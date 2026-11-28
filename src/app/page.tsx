@@ -237,7 +237,7 @@ export default function HomePage() {
   }, []);
 
   const triggerQuickWhatsApp = useCallback((context: string) => {
-    const message = `Hi CINORS, I am interested in your ${context}. I would like to schedule a free consultation for my house planning.`;
+    const message = `Hi CINORS, I am interested in your ${context}. I would like to get a quote and consultation for my roofing / steel structure project.`;
     window.open(siteConfig.getWhatsAppUrl(message), "_blank");
   }, []);
 
@@ -264,7 +264,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-50 border border-navy-100 text-navy-950 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Serving All Over Tamil Nadu
+              Serving All Over Tamil Nadu • Residential • Commercial • Industrial
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -272,9 +272,9 @@ export default function HomePage() {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-[1.08] mb-5"
             >
-              Bought A Plot & <br className="hidden sm:inline" />
-              <span className="text-orange-500">Don&apos;t Know</span> <br />
-              Where To Start?
+              Planning A Roofing Or <br className="hidden sm:inline" />
+              <span className="text-orange-500">Steel Structure</span> <br />
+              For Your Project?
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -282,7 +282,7 @@ export default function HomePage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-sm sm:text-lg text-navy-900/70 max-w-xl mb-7 leading-relaxed"
             >
-              We help transform your empty plot into a well-planned, construction-ready home with professional floor plans, safety-assured structural drawings, and photorealistic 3D designs.
+              With 150+ strong and durable structures delivered across Tamil Nadu, CINORS directly undertakes your entire project — from design and engineering to factory fabrication, precision on-site erection, maintenance, and repair.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -294,7 +294,7 @@ export default function HomePage() {
                 onClick={handleOpenConsultationModal}
                 className="px-6 sm:px-8 py-3.5 sm:py-4 bg-orange-500 text-white rounded-md font-bold text-sm sm:text-base hover:bg-orange-600 transition-all shadow-xl shadow-orange-500/25 flex items-center justify-center gap-2 group active:scale-98"
               >
-                Get Free Consultation <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                Get Free Project Quote <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
               <Link
                 href="/services/"
@@ -311,10 +311,10 @@ export default function HomePage() {
             >
               <div>
                 <span className="block font-black text-base sm:text-2xl text-navy-950">
-                  <AnimatedCounter value={100} suffix="%" />
+                  <AnimatedCounter value={150} suffix="+" />
                 </span>
                 <span className="block text-[10px] sm:text-xs text-navy-900/60 font-semibold uppercase tracking-wider mt-0.5 leading-tight">
-                  Vastu Friendly
+                  Structures Built
                 </span>
               </div>
               <div>
@@ -322,7 +322,7 @@ export default function HomePage() {
                   <AnimatedCounter value={100} suffix="%" />
                 </span>
                 <span className="block text-[10px] sm:text-xs text-navy-900/60 font-semibold uppercase tracking-wider mt-0.5 leading-tight">
-                  Certified Structural
+                  Turnkey Undertaking
                 </span>
               </div>
               <div>
@@ -361,7 +361,7 @@ export default function HomePage() {
                   priority
                 />
                 <div className="absolute bottom-4 right-4 bg-navy-950/90 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider backdrop-blur-sm border border-white/10">
-                  Modern Dream Home
+                  Engineered Structure
                 </div>
               </div>
 
@@ -372,7 +372,7 @@ export default function HomePage() {
               >
                 <Image
                   src="/images/empty-plot.png"
-                  alt="Vacant Plot of Land"
+                  alt="Vacant Site / Open Area"
                   fill
                   className="object-cover pointer-events-none"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -381,7 +381,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-navy-950/10 pointer-events-none">
                   <div className="absolute top-10 left-10 border-l border-t border-dashed border-orange-500/80 pl-2 pt-1">
                     <span className="text-[10px] sm:text-xs font-bold text-orange-500 bg-white/95 px-1 py-0.5 rounded border border-orange-200">
-                      BOUNDARY: 40 FT
+                      SPAN: 50 FT
                     </span>
                   </div>
                   <div className="absolute bottom-14 left-20 border-b border-r border-dashed border-orange-500/80 pr-2 pb-1">
@@ -391,11 +391,11 @@ export default function HomePage() {
                   </div>
                   <div className="absolute top-1/3 left-1/3 p-2 bg-navy-950/80 text-white rounded border border-white/20 backdrop-blur-xs flex flex-col gap-0.5">
                     <span className="text-[9px] font-bold text-orange-400">STAGE 01</span>
-                    <span className="text-[11px] font-extrabold">VACANT PLOT</span>
+                    <span className="text-[11px] font-extrabold">RAW SITE / OPEN AREA</span>
                   </div>
                 </div>
                 <div className="absolute bottom-4 left-4 bg-orange-500 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider border border-orange-600">
-                  Your Vacant Plot
+                  Your Project Site
                 </div>
               </div>
 
@@ -427,10 +427,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Guaranteed Safety & Planning
+              Over 150+ Structures Built
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Why Homeowners Choose CINORS
+              Why Clients Choose CINORS
             </h3>
             <motion.div
               initial={{ width: 0 }}
@@ -467,7 +467,7 @@ export default function HomePage() {
               href="/why-us/"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/25"
             >
-              Explore Why Us Comparison & Credentials <ArrowRight className="w-4 h-4" />
+              Explore Why Us Comparison &amp; Credentials <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -478,10 +478,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Professional Blueprints
+              Turnkey Execution
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-              Our Design & Engineering Services
+              Roofing, Steel Fabrication &amp; Erection Services
             </h3>
             <motion.div
               initial={{ width: 0 }}
@@ -491,7 +491,7 @@ export default function HomePage() {
               className="h-1 bg-orange-500 mx-auto mt-4"
             />
             <p className="text-navy-900/60 mt-4 text-sm sm:text-base">
-              From initial Vastu-compliant layouts to ready-to-execute structural blueprints.
+              From residential pergolas and tensile canopies to massive industrial warehouses and commercial roofing.
             </p>
           </div>
 
@@ -518,7 +518,7 @@ export default function HomePage() {
                   href="/services/"
                   className="inline-flex items-center gap-1 text-xs font-bold text-orange-500 hover:text-orange-600 transition-colors uppercase tracking-wider"
                 >
-                  View Details & Deliverables <ArrowRight className="w-3.5 h-3.5" />
+                  View Details &amp; Deliverables <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </motion.div>
             ))}
@@ -540,10 +540,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Pre-Construction Safety
+              Structural Durability
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-              Avoid Costly Mistakes Before Construction
+              Avoid Substandard Fabrication &amp; Leaky Roofs
             </h3>
             <motion.div
               initial={{ width: 0 }}
@@ -553,7 +553,7 @@ export default function HomePage() {
               className="h-1 bg-orange-500 mx-auto mt-4"
             />
             <p className="text-navy-900/60 mt-4 text-sm sm:text-base">
-              Correcting architectural or structural errors during building is 10x more expensive.
+              Substandard fabrication and cheap materials lead to catastrophic storm damage, joint corrosion, and recurrent leaks.
             </p>
           </div>
 
@@ -571,28 +571,28 @@ export default function HomePage() {
                   <AlertTriangle className="w-3 h-3" /> The Expensive Risks
                 </span>
                 <h4 className="text-xl sm:text-2xl font-black text-navy-950 mt-4 mb-3 tracking-tight leading-snug">
-                  Critical Risks of Unplanned Construction
+                  Critical Risks of Unplanned Fabrication
                 </h4>
                 <p className="text-xs sm:text-sm text-navy-900/70 mb-6 leading-relaxed">
-                  Building without verified engineering drawings leads to unfixable structural defects, wasted living areas, and huge budget overruns.
+                  Building without certified structural load engineering leads to joint fatigue, roof detachment, water damage, and costly reworks.
                 </p>
                 <div className="space-y-3.5">
                   {[
                     {
-                      title: "Weak Foundations & Structural Cracks",
-                      desc: "Uncalculated column spans and incorrect reinforcement cause building cracks and slab sagging.",
+                      title: "Weak Trusses & Wind Uplift Failure",
+                      desc: "Uncalculated wind load and poor baseplate anchoring lead to roof sheet detachment during monsoon storms.",
                     },
                     {
-                      title: "Defective Room Layouts & Dark Zones",
-                      desc: "Poor spatial zoning compromises cross-ventilation, natural sunlight, and family privacy.",
+                      title: "Severe Rust & Weld Joint Cracking",
+                      desc: "Untreated steel and substandard manual welding cause premature structural weakening in coastal climates.",
                     },
                     {
-                      title: "Wasted Plot Space & Dead Passages",
-                      desc: "Inefficient circulation routes create dark unusable corners while inflating square-foot costs.",
+                      title: "Persistent Leaks & Inadequate Slope",
+                      desc: "Improper fall gradient, poor flashing, and unsealed fastener holes ruin interiors, goods, and machinery.",
                     },
                     {
-                      title: "Unexpected Material & Budget Overruns",
-                      desc: "Blind contractor estimations result in 15% to 25% budget overshoots and costly site reworks.",
+                      title: "Fragmented Contractors & Blame Games",
+                      desc: "Hiring separate designers, fabricators, and erectors leads to zero accountability when defects occur.",
                     },
                   ].map((risk, idx) => (
                     <div
@@ -619,7 +619,7 @@ export default function HomePage() {
                   <span>Site Modification Penalty:</span>
                 </div>
                 <span className="text-xs font-black text-red-700 bg-white px-2.5 py-1 rounded border border-red-200 shadow-xs">
-                  10x Higher Than Pre-Planning
+                  10x Higher Than Turnkey Quality
                 </span>
               </div>
             </motion.div>
@@ -634,31 +634,31 @@ export default function HomePage() {
             >
               <div>
                 <span className="px-3 py-1 rounded bg-orange-500 text-white font-bold text-[10px] uppercase tracking-wider inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3 h-3" /> The Engineering Solution
+                  <ShieldCheck className="w-3 h-3" /> The Turnkey Solution
                 </span>
                 <h4 className="text-xl sm:text-2xl font-black mt-4 mb-3 tracking-tight leading-snug">
-                  CINORS Helps You Build With Confidence
+                  CINORS Delivers Strong &amp; Durable Structures
                 </h4>
                 <p className="text-xs sm:text-sm text-navy-100/70 mb-6 leading-relaxed">
-                  By providing clear 2D layouts, load-calculated structural drawings, and fully documented construction guides, we secure your building process from Day 1.
+                  We undertake the entire project directly: structural design, precision shop fabrication, crane-assisted erection, and lifelong maintenance.
                 </p>
                 <div className="space-y-3.5">
                   {[
                     {
-                      title: "100% Vastu & Directional Compliance",
-                      desc: "Scientific room zoning aligned with natural light, wind circulation, and traditional vastu principles.",
+                      title: "Certified Wind & Cyclone Load Calculations",
+                      desc: "Engineered to Indian Standard IS 875 wind velocity codes for inland and coastal Tamil Nadu zones.",
                     },
                     {
-                      title: "Certified Column & Foundation Detailing",
-                      desc: "Earthquake-resilient structural drawings with steel bar schedules ready for site engineers.",
+                      title: "Direct Turnkey In-House Undertaking",
+                      desc: "Design, fabrication, field erection, and maintenance handled by one certified structural team.",
                     },
                     {
-                      title: "Pre-Defined Material & Cost Estimations",
-                      desc: "Eliminates surprise site expenditures and helps save 12% to 15% on overall construction costs.",
+                      title: "All Roofing Materials Under One Roof",
+                      desc: "Tensile fabric, Mangalore tiles, PUF insulated panels, UPVC sheets, GI profiles, pergolas & shingles.",
                     },
                     {
-                      title: "Complete Blueprint Package Handover",
-                      desc: "Receive working architectural, structural, plumbing, and electrical drawings in 3 to 5 business days.",
+                      title: "Scheduled Maintenance & Leak-Proof Warranty",
+                      desc: "Direct factory warranty, regular joint inspections, membrane re-tensioning, and rapid repair support.",
                     },
                   ].map((sol, idx) => (
                     <div
@@ -685,7 +685,7 @@ export default function HomePage() {
                   <span>CINORS Guarantee:</span>
                 </div>
                 <span className="text-xs font-black text-white bg-orange-500 px-2.5 py-1 rounded shadow-xs">
-                  Zero Structural Surprises
+                  Zero Structural Compromises
                 </span>
               </div>
             </motion.div>
@@ -698,10 +698,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Simple 4 Steps
+              Turnkey 4 Steps
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-              How It Works
+              How We Deliver Your Project
             </h3>
             <motion.div
               initial={{ width: 0 }}
@@ -711,7 +711,7 @@ export default function HomePage() {
               className="h-1 bg-orange-500 mx-auto mt-4"
             />
             <p className="text-navy-900/60 mt-4 text-sm sm:text-base">
-              A streamlined, fast delivery process to get your home ready for construction in 3–5 days.
+              A proven, transparent workflow from initial site engineering to factory fabrication, crane erection, and handover.
             </p>
           </div>
 
@@ -746,7 +746,7 @@ export default function HomePage() {
               href="/process/"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/25"
             >
-              See Our Detailed Process & Timeline <ArrowRight className="w-4 h-4" />
+              See Our Detailed Process &amp; Timeline <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -758,13 +758,13 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-6">
             <div>
               <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-                Curated Work
+                Completed Projects
               </h2>
               <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-                Design & Architectural Showcase
+                Roofing, Steel &amp; Architectural Showcase
               </h3>
               <p className="text-navy-900/60 mt-2 text-sm sm:text-base">
-                Swipe through multi-angle views and 3D architectural renders.
+                Explore completed commercial tensile canopies, residential carports, industrial sheds, and architectural elevations.
               </p>
             </div>
 
@@ -823,7 +823,7 @@ export default function HomePage() {
                 Client Trust
               </h2>
               <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-                What Homeowners Say
+                What Our Clients Say
               </h3>
               <motion.div
                 initial={{ width: 0 }}
@@ -947,7 +947,7 @@ export default function HomePage() {
               href="/faq/"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold text-xs sm:text-sm transition-all"
             >
-              Browse All FAQs & Structural Questions <ArrowRight className="w-4 h-4 text-orange-500" />
+              Browse All FAQs &amp; Roofing Questions <ArrowRight className="w-4 h-4 text-orange-500" />
             </Link>
           </div>
         </div>

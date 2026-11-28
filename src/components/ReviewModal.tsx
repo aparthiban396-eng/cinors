@@ -69,7 +69,7 @@ export default function ReviewModal({ isOpen, onClose, onSubmitReview }: ReviewM
                 Leave a Review
               </h4>
               <p className="text-xs text-navy-900/60 mt-1">
-                Your feedback helps other homeowners make informed decisions.
+                Your feedback helps other clients and property owners make informed decisions.
               </p>
             </div>
             <form onSubmit={handleReviewSubmit} className="space-y-4">

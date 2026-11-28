@@ -19,7 +19,7 @@ import { siteConfig } from "@/data/siteData";
 interface ExtendedFAQ {
   question: string;
   answer: string;
-  category: "General" | "Structural" | "Vastu" | "Pricing";
+  category: "General" | "Roofing" | "Steel Buildings" | "Turnkey & Maintenance";
 }
 
 export default function FAQPage() {
@@ -31,61 +31,61 @@ export default function FAQPage() {
     {
       category: "General",
       question: "How do I get started with CINORS?",
-      answer: "Getting started is simple! Click 'Get Free Consultation' or submit our online estimate form with your plot dimensions and location in Tamil Nadu. Our civil engineer will review your details, discuss your family's needs, and send preliminary ideas.",
+      answer: "Getting started is simple! Click 'Book Free Consultation' or submit our online estimate form with your site dimensions and location in Tamil Nadu. Our structural engineering team will review your requirements, recommend the best roofing or steel structure system, and provide a clear turnkey proposal.",
     },
     {
       category: "General",
-      question: "Do you provide services across all districts in Tamil Nadu?",
-      answer: "Yes! CINORS serves clients across all districts of Tamil Nadu (Trichy, Madurai, Chennai, Coimbatore, Salem, Tirunelveli, Thanjavur, and more). We coordinate through digital drawings, video calls, and technical contractor phone briefings.",
+      question: "Do you execute projects across all districts in Tamil Nadu?",
+      answer: "Yes! CINORS directly handles fabrication and on-site crane erection across all 38 districts of Tamil Nadu (Chennai, Coimbatore, Trichy, Madurai, Salem, Tirunelveli, Thanjavur, Hosur, and surrounding regions) with dedicated mobile rigging crews.",
     },
     {
       category: "General",
-      question: "What is the turnaround time for a complete blueprint set?",
-      answer: "Our standard turnaround time is strictly 3 to 5 business days. Once you approve the preliminary 2D layout draft, we deliver structural drawings, 3D elevation renders, and working blueprints immediately.",
+      question: "Do you directly undertake the entire project from start to finish?",
+      answer: "Yes! We eliminate the headache of dealing with multiple sub-contractors by undertaking the whole project directly: structural design, factory fabrication, precision on-site erection, leak-proof waterproofing, and lifelong maintenance.",
     },
     {
       category: "General",
-      question: "In what format do you provide the drawings?",
-      answer: "Drawings are provided in high-resolution, print-ready digital PDF format (A3 / A4 size) suitable for color or black-and-white printing. AutoCAD DWG source files are also available upon request for local municipality approvals.",
+      question: "How many structures has CINORS completed so far?",
+      answer: "We have successfully built over 150+ strong and durable structures across Tamil Nadu, ranging from commercial tensile canopies and vehicle parking bays to large industrial warehouses and residential pergolas.",
     },
     {
-      category: "Structural",
-      question: "Why do I need structural drawings if my mason already has experience?",
-      answer: "Masons rely on rule-of-thumb guesses, often resulting in either under-reinforcement (leading to wall cracks, slab deflection, and foundation settlement) or over-reinforcement (wasting ₹50,000+ in unnecessary steel). Our licensed structural engineers calculate exact column, beam, and footing rebar sizes based on structural load equations.",
+      category: "Roofing",
+      question: "What types of roofing systems do you provide?",
+      answer: "We design, fabricate, and install all types of roofing: architectural tensile membrane canopies, traditional Mangalore clay tiles, Galvalume colour-coated GI profile sheets, PUF insulated sandwich panels, multi-layer UPVC anti-corrosive sheets, bespoke pergolas, terracotta ceiling pergolas, and architectural asphalt shingles.",
     },
     {
-      category: "Structural",
-      question: "Do you design for future vertical floor expansion (e.g. G+1 to G+2)?",
-      answer: "Yes! Simply notify us if you plan to add future floors later. We design the foundation footing size, column dimensions, and rebar reinforcement specifically to support the future dead and live loads safely.",
+      category: "Roofing",
+      question: "How durable are tensile fabric roofs in Tamil Nadu's monsoon and winds?",
+      answer: "Our tensile roofs use premium architectural PVDF membranes engineered to Indian Standard IS 875 wind velocity codes. They withstand heavy storms and cyclones, deflect harmful UV radiation, provide 100% waterproof protection, and feature self-cleaning surface coatings.",
     },
     {
-      category: "Structural",
-      question: "Will you coordinate directly with my building contractor?",
-      answer: "Absolutely. We provide a direct engineering briefing call with your contractor or site supervisor to explain the column grid, footing depths, rebar schedules, and concrete mix proportions, ensuring zero misinterpretations.",
+      category: "Roofing",
+      question: "Which roofing material provides the best heat insulation?",
+      answer: "PUF (Polyurethane Foam) insulated sandwich panels provide the highest thermal performance, reducing indoor ambient temperatures by 8°C to 10°C. UPVC sheets and traditional Mangalore clay tiles also provide excellent natural insulation and sound dampening during heavy rain.",
     },
     {
-      category: "Vastu",
-      question: "Are your house floor plans 100% Vastu compliant?",
-      answer: "Yes. Every plan we create adheres strictly to traditional Indian Vastu principles: Master Bedroom in South-West (Niruthi), Kitchen in South-East (Agni), Puja Room in North-East (Eshanya), and water tanks / sumps appropriately positioned according to plot road facing.",
+      category: "Steel Buildings",
+      question: "Do you construct commercial and industrial steel warehouses?",
+      answer: "Yes, we engineer, fabricate, and erect Pre-Engineered Buildings (PEB), factory sheds, industrial logistics warehouses, and large-span commercial vehicle parking bays with clear spans up to 40+ meters, gantry crane provisions, and mezzanine decks.",
     },
     {
-      category: "Vastu",
-      question: "Can you design Vastu plans for South-facing or West-facing plots?",
-      answer: "Yes! While many believe North or East plots are easier, South-facing and West-facing plots can be designed to be completely auspicious and prosperous with correct entrance placement (pada calculation) and proper room zoning.",
+      category: "Steel Buildings",
+      question: "How do you protect steel structures from corrosion and rust?",
+      answer: "All structural steel components undergo mechanical surface preparation / sandblasting, followed by dual-coat epoxy zinc phosphate anti-corrosive primer and polyurethane (PU) or enamel top coating, guaranteeing decades of rust resistance even in coastal Tamil Nadu.",
     },
     {
-      category: "Pricing",
-      question: "How much does a house planning package cost?",
-      answer: "Our packages are highly transparent, affordable, and based on your plot size and requirement scope. Fill out our free estimate calculator or message us with your dimensions for an immediate, fixed quotation with zero hidden fees.",
+      category: "Turnkey & Maintenance",
+      question: "Do you provide repairs and maintenance for existing roofs?",
+      answer: "Yes! We offer dedicated maintenance services including tensile membrane re-tensioning, replacement of rusted or damaged roofing panels, gutter leak waterproofing, structural anti-rust recoating, and structural retrofitting.",
     },
     {
-      category: "Pricing",
-      question: "Are plan revisions included in the price?",
-      answer: "Yes! We include layout revision rounds during the 2D draft phase to ensure the room sizes, circulation, and window placements are exactly how you and your family envision them.",
+      category: "Turnkey & Maintenance",
+      question: "How is pricing calculated for roofing and steel structures?",
+      answer: "Pricing is transparent and based on square footage, required clear span, steel tonnage, and selected roofing material (Tensile, PUF, UPVC, Tile, Pergola, or GI). Contact us with your dimensions for an immediate, all-inclusive quote with zero hidden charges.",
     },
   ];
 
-  const categories = ["All", "General", "Structural", "Vastu", "Pricing"];
+  const categories = ["All", "General", "Roofing", "Steel Buildings", "Turnkey & Maintenance"];
 
   const filteredFaqs = allFaqs.filter((item) => {
     if (activeCategory === "All") return true;
@@ -124,7 +124,7 @@ export default function FAQPage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Find instant answers to common questions about structural drawings, 2D Vastu plans, 3–5 day delivery, and contractor coordination.
+              Find instant answers to common questions about roofing materials, steel building fabrication, turnkey erection, and maintenance support.
             </motion.p>
 
             <motion.div

@@ -29,7 +29,7 @@ export const siteConfig = {
   email: "contact@cinors.in",
   office: "Tamil Nadu, Serving All Districts",
   getWhatsAppUrl: (msg?: string) => {
-    const text = msg || "Hi CINORS, I would like to get a free consultation for my plot planning.";
+    const text = msg || "Hi CINORS, I would like to get a free consultation and quote for my roofing / steel structure project.";
     return `https://wa.me/918248768635?text=${encodeURIComponent(text)}`;
   },
 };
@@ -47,90 +47,90 @@ export const navLinks = [
 
 export const trustCards: TrustCard[] = [
   {
-    title: "Professional Planning",
+    title: "End-to-End Turnkey Execution",
     icon: <Ruler className="w-6 h-6 text-orange-500" />,
-    desc: "Optimized and standard layouts designed by qualified civil and structural engineers.",
+    desc: "Direct undertaking from initial engineering design and factory fabrication to on-site crane erection and lifelong maintenance.",
   },
   {
-    title: "Structural Safety",
+    title: "Cyclone & Wind Durability",
     icon: <ShieldCheck className="w-6 h-6 text-orange-500" />,
-    desc: "Strong, earthquake-resistant structural designs built to last generations without foundation cracks.",
+    desc: "Engineered with certified high-tensile steel and heavy-gauge framing to withstand high wind zones and severe monsoon weather.",
   },
   {
-    title: "Customized Solutions",
+    title: "All Types of Roofing",
     icon: <Sparkles className="w-6 h-6 text-orange-500" />,
-    desc: "Tailored concepts mapped specifically to your land orientation, soil behavior, and lifestyle.",
+    desc: "Tensile membranes, Mangalore tiles, PUF insulated panels, UPVC sheets, GI profiles, shingles, and terracotta pergolas.",
   },
   {
-    title: "On-Time Delivery",
+    title: "150+ Structures Delivered",
     icon: <Clock className="w-6 h-6 text-orange-500" />,
-    desc: "Get your complete set of engineering drawings strictly within 3–5 business days.",
+    desc: "Proven track record with over 150+ strong, durable residential, commercial, and industrial structures built across Tamil Nadu.",
   },
   {
-    title: "Quality Assured",
+    title: "In-House Precision Fabrication",
     icon: <ThumbsUp className="w-6 h-6 text-orange-500" />,
-    desc: "Every blueprint is double-checked for regulatory compliance and practical construction feasibility.",
+    desc: "Factory-controlled steel cutting, certified high-strength welding, and anti-corrosive primer coating for zero on-site defects.",
   },
   {
-    title: "Dedicated Support",
+    title: "Direct Maintenance & Repair",
     icon: <MessageSquare className="w-6 h-6 text-orange-500" />,
-    desc: "Constant guidance from design finalization to construction setup and contractor site coordination.",
+    desc: "Prompt after-sales structural inspections, membrane re-tensioning, panel replacements, and leak-proof repair support.",
   },
 ];
 
 export const services: ServiceCard[] = [
   {
     icon: <Layers className="w-8 h-8 text-orange-500" />,
-    title: "2D Floor Planning",
-    description: "Functional, space-optimized layouts tailored to modern living requirements with 100% Vastu compliance.",
+    title: "Tensile Roofing & Canopies",
+    description: "Custom-engineered PVDF architectural tensile fabric structures for carports, rooftop cafes, stadiums, entrance canopies, and walkways.",
   },
   {
     icon: <FileText className="w-8 h-8 text-orange-500" />,
-    title: "Structural Design Drawings",
-    description: "Safe, construction-ready foundation, column, and beam structural drawings designed for long-term safety.",
+    title: "Steel Buildings & Warehouses",
+    description: "Pre-Engineered Buildings (PEB), industrial warehouses, factory sheds, and heavy commercial vehicle parking canopy frameworks.",
   },
   {
     icon: <Compass className="w-8 h-8 text-orange-500" />,
-    title: "Vastu-Friendly Layouts",
-    description: "Balanced, compliant spatial planning aligned with traditional Indian orientation principles.",
+    title: "All-Weather Roofing Systems",
+    description: "Complete installation of Mangalore tile, PUF insulated sandwich panels, UPVC sheets, Galvalume GI profiles, and premium shingles.",
   },
   {
     icon: <Home className="w-8 h-8 text-orange-500" />,
-    title: "3D Elevation Design",
-    description: "Photorealistic 3D external models to visualize your dream home before laying a single brick on site.",
+    title: "Pergolas & Terracotta Structures",
+    description: "Bespoke steel and wood-finish pergolas, terracotta tile pergolas, skylights, and weather-protected patio living spaces.",
   },
   {
     icon: <Paintbrush className="w-8 h-8 text-orange-500" />,
-    title: "Interior Design Concepts",
-    description: "Stunning, functional interior concepts crafted to fit your spatial needs and modern aesthetic taste.",
+    title: "Fabrication & Field Erection",
+    description: "Precision in-house steel cutting, certified welding, sandblasting, and crane-assisted on-site structural assembly by trained riggers.",
   },
   {
     icon: <ArrowUpRight className="w-8 h-8 text-orange-500" />,
-    title: "Construction Ready Drawings",
-    description: "Detailed working blueprints covering electrical, plumbing, masonry, and beam-slab reinforcement layouts.",
+    title: "Maintenance, Repair & Retrofitting",
+    description: "Periodic structural health inspections, leak rectification, membrane re-tensioning, panel replacement, and anti-rust refurbishment.",
   },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Share Your Plot Details",
-    description: "Provide your plot dimensions, location in Tamil Nadu, and your core home requirements.",
+    title: "Site Survey & Engineering Design",
+    description: "We evaluate your site span, wind load requirements, and functional needs to engineer certified 2D and 3D structural layouts.",
   },
   {
     step: "02",
-    title: "Receive Design Concepts",
-    description: "Review initial customized 2D layout drafts and preliminary spatial blueprints.",
+    title: "In-House Precision Fabrication",
+    description: "Steel trusses, rafters, purlins, and connections are cut, welded, and anti-corrosion coated under strict factory quality control.",
   },
   {
     step: "03",
-    title: "Finalize Plans & Drawings",
-    description: "Perfect the layout and receive construction-ready structural & elevation engineering drawings.",
+    title: "Crane Erection & Roofing Installation",
+    description: "Our certified erection crew safely anchors columns, lifts structural frames, and fastens your chosen roofing panels or membrane.",
   },
   {
     step: "04",
-    title: "Start Construction with Confidence",
-    description: "Hand over the professional drawings to your builders to avoid site errors and costly reworks.",
+    title: "Weatherproof Handover & Maintenance",
+    description: "Thorough structural joint audit, water-runoff verification, warranty certification, and scheduled maintenance support.",
   },
 ];
 
@@ -345,57 +345,57 @@ export const showcaseItems: ShowcaseItem[] = [
 
 export const faqs: FAQItem[] = [
   {
-    category: "Pricing & Packages",
-    question: "How much does house planning cost?",
-    answer: "Our planning packages are extremely affordable and depend on your plot size and scope. Contact us with your dimensions for a custom, transparent quote.",
+    category: "Roofing Solutions",
+    question: "What types of roofing do you design, fabricate, and erect?",
+    answer: "We offer all major roofing types: architectural tensile membrane canopies, traditional Mangalore tiles, Galvalume GI profile sheets, PUF insulated sandwich panels, UPVC heat-resistant sheets, bespoke steel pergolas, terracotta tile pergolas, and asphalt shingles.",
   },
   {
-    category: "Engineering & Safety",
-    question: "Do you provide structural drawings?",
-    answer: "Yes, we specialize in providing highly detailed, construction-ready structural drawings including foundation plans, column layouts, beam detailing, and slab reinforcement specifications.",
+    category: "Turnkey Execution",
+    question: "Do you undertake the whole project directly from design to erection?",
+    answer: "Yes! CINORS directly handles the entire project lifecycle in-house: structural load calculation & 3D modeling, precision factory fabrication, crane-assisted on-site erection, and ongoing maintenance and repair — giving you single-point accountability.",
+  },
+  {
+    category: "Steel Buildings & Warehouses",
+    question: "Do you construct commercial and industrial steel warehouses?",
+    answer: "Yes, we design, fabricate, and erect Pre-Engineered Buildings (PEB), factory sheds, industrial logistics warehouses, and large-span commercial vehicle parking canopies across residential, commercial, and industrial sectors.",
+  },
+  {
+    category: "Experience & Track Record",
+    question: "How many structures has CINORS completed?",
+    answer: "We have successfully completed over 150+ strong and durable structures across Tamil Nadu, including complex tensile roofing, commercial vehicle parking canopies, residential rooftop structures, and heavy industrial sheds.",
   },
   {
     category: "Coverage",
-    question: "Do you work across Tamil Nadu?",
-    answer: "Yes! CINORS serves landowners and builders all over Tamil Nadu through online consultations, site maps, and call-coordination.",
+    question: "Do you execute projects across all districts in Tamil Nadu?",
+    answer: "Yes! CINORS provides complete fabrication delivery and on-site erection teams across all 38 districts of Tamil Nadu including Chennai, Coimbatore, Trichy, Madurai, Salem, Tirunelveli, and surrounding industrial hubs.",
   },
   {
-    category: "3D Visualization",
-    question: "Can I get a 3D elevation design?",
-    answer: "Absolutely! We create high-quality, photorealistic 3D external elevation designs so you can select color palettes, window layouts, and materials before construction starts.",
-  },
-  {
-    category: "Deliverables",
-    question: "What is included in the design package?",
-    answer: "Our complete design package includes: 2D Floor Plan (Vastu-compliant), Detailed Structural Drawings, 3D Elevation Render, and Working Drawings (Electrical, Plumbing, and Brick Masonry layout).",
-  },
-  {
-    category: "Getting Started",
-    question: "How do I get started?",
-    answer: "Click 'Get Free Consultation' to fill out our plot inquiry form, or click the WhatsApp button. Send us your plot dimensions and location, and our civil design team will guide you step-by-step.",
+    category: "Maintenance & Repair",
+    question: "Do you provide repair and maintenance for existing roofs?",
+    answer: "Yes, our dedicated maintenance crew handles tensile membrane re-tensioning, replacement of damaged roofing panels, gutter leak waterproofing, structural anti-rust recoating, and structural retrofitting.",
   },
 ];
 
 export const initialReviews: Review[] = [
   {
-    name: "Praveen Kumar",
-    location: "Trichy",
+    name: "Muruganandam S.",
+    location: "Coimbatore",
     rating: 5,
-    comment: "I bought a 2400 sq.ft plot and was confused about how to structure it. CINORS gave us a Vastu-friendly 2D layout and a beautiful 3D elevation. Our contractor easily followed their construction-ready structural drawings.",
+    comment: "CINORS executed our 8,500 sq.ft industrial warehouse shed with PUF insulated roofing. The whole project from design, column fabrication, to crane erection was handled directly by their team with zero delays. Excellent structural quality!",
     date: "March 2024",
   },
   {
     name: "Selvi R.",
     location: "Madurai",
     rating: 5,
-    comment: "Choosing CINORS was the best pre-construction decision we made. Their structural drawings saved us from committing column placement errors that would have cost us lakhs to fix later. Fully recommended!",
+    comment: "We needed a modern tensile parking canopy for our commercial complex. CINORS delivered an incredible curved tensile structure that withstands heavy rains and looks world-class. Truly reliable turnkey contractors.",
     date: "January 2024",
   },
   {
-    name: "Vigneshwaran K.",
-    location: "Coimbatore",
+    name: "Dr. K. Vigneshwaran",
+    location: "Trichy",
     rating: 5,
-    comment: "Highly professional service! Even though our site was in Coimbatore, their remote coordination, prompt drawing delivery, and civil engineering advice were outstanding. The rates are very transparent.",
+    comment: "They designed and installed a custom terracotta pergola and heat-resistant UPVC roof for our villa's terrace. The finish is stunning and the team took full responsibility from steel fabrication to final leak-proof sealing.",
     date: "February 2024",
   },
 ];

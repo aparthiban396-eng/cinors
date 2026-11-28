@@ -20,8 +20,8 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
     email: "",
     location: "",
     plotSize: "",
-    service: "Complete Package",
-    stage: "Bought a Plot & Planning",
+    service: "Turnkey Steel & Roofing Project",
+    stage: "Planning & Estimating",
   });
   const [status, setStatus] = useState<FormStatus>("idle");
 
@@ -96,17 +96,17 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
               100% Free Consultation
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-5">
-              Get Your <span className="text-orange-500">Dream Home</span><br />Plan — Today
+              Get Your <span className="text-orange-500">Roofing &amp; Steel</span><br />Project Estimate — Today
             </h2>
             <p className="text-navy-200/65 text-sm sm:text-base leading-relaxed mb-8 max-w-md">
-              Fill in your plot details and our qualified civil engineers will reach out within 24 hours with a complete customised plan — absolutely free.
+              Share your project dimensions and site requirements. Our team directly undertakes complete design, fabrication, erection, and lifelong maintenance across Tamil Nadu.
             </p>
             <div className="space-y-3.5">
               {[
-                "Certified Civil & Structural Engineers",
-                "Serving All Districts Across Tamil Nadu",
-                "2D Plans, 3D Elevation & Vastu Layouts",
-                "Get Drawings Within 3–5 Business Days",
+                "150+ Strong & Durable Structures Built",
+                "Direct Turnkey: Design, Fabrication & Erection",
+                "Tensile, Mangalore Tile, PUF, UPVC, Pergolas",
+                "Residential, Commercial & Industrial Projects",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 text-sm text-white/80 font-medium">
                   <span className="w-5 h-5 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
@@ -172,7 +172,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                   <button
                     onClick={() => {
                       setStatus("idle");
-                      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Complete Package", stage: "Bought a Plot & Planning" });
+                      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Turnkey Steel & Roofing Project", stage: "Planning & Estimating" });
                     }}
                     className="mt-6 px-5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all"
                   >
@@ -219,25 +219,42 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                       {field("Plot Dimensions", "plotSize", "text", "e.g. 30×40 ft")}
                     </div>
                     <div>
-                      <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">Service Required</label>
+                      <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">Structure / Roofing Service Required</label>
                       <select
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                         className="w-full bg-navy-950 border border-white/10 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-white outline-none transition-all"
                       >
-                        {["2D Floor Plan", "Structural Drawings", "3D Elevation", "Vastu Layout", "Interior Design", "Complete Package"].map(s => (
+                        {[
+                          "Turnkey Steel & Roofing Project",
+                          "Tensile Roofing & Carport Canopy",
+                          "Steel Warehouse / Industrial Shed",
+                          "PUF Insulated Panel Roofing",
+                          "UPVC Heat-Resistant Roofing",
+                          "Mangalore Tile / Shingles Roof",
+                          "Pergola & Terracotta Structure",
+                          "Structural Steel Fabrication & Erection",
+                          "Roof Maintenance & Leak Repair",
+                          "Architectural & Structural Design"
+                        ].map(s => (
                           <option key={s} value={s}>{s}</option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">Current Stage</label>
+                      <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">Current Project Stage</label>
                       <select
                         value={formData.stage}
                         onChange={(e) => setFormData({ ...formData, stage: e.target.value })}
                         className="w-full bg-navy-950 border border-white/10 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-white outline-none transition-all"
                       >
-                        {["Bought a Plot & Planning", "Already Have a Plan (Need Changes)", "Under Construction (Need Guidance)", "Just Exploring Options"].map(s => (
+                        {[
+                          "Planning & Estimating",
+                          "Ready for Fabrication & Erection",
+                          "Under Construction (Need Steel/Roofing)",
+                          "Existing Structure (Need Repair/Maintenance)",
+                          "Just Exploring Material Options"
+                        ].map(s => (
                           <option key={s} value={s}>{s}</option>
                         ))}
                       </select>

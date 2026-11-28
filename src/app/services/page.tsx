@@ -25,106 +25,106 @@ export default function ServicesPage() {
 
   const detailedServices = [
     {
-      id: "floor-plans",
+      id: "tensile",
       icon: <Layers className="w-10 h-10 text-orange-500" />,
-      title: "2D Floor Planning & Layout Optimization",
-      badge: "Vastu 100% Compliant",
-      subtitle: "Maximizing every square foot of your plot dimensions",
-      description: "We analyze your plot's orientation, setbacks, road frontage, and family requirements to create space-optimized, functional 2D floor plans. Every room is carefully proportioned for optimal ventilation, furniture circulation, and day-lighting.",
+      title: "Architectural Tensile Roofing & Canopies",
+      badge: "PVDF All-Weather Membrane",
+      subtitle: "Iconic, lightweight shelter for carports, rooftop cafes, stadiums & commercial entrances",
+      description: "Custom-engineered architectural tensile fabric structures designed to span large open areas without cumbersome internal columns. Using European PVDF membranes and high-tensile steel frames, our tensile roofs deflect UV heat, withstand extreme wind gusts, and provide 100% waterproof protection.",
       deliverables: [
-        "Vastu-compliant room zoning (Puja, Master Bed, Kitchen in Agni corner)",
-        "Detailed room dimensions & wall thicknesses",
-        "Window & door opening schedules for natural cross-ventilation",
-        "Circulation corridors with zero dead-space",
-        "Furniture & appliance indicative layouts",
-        "Multiple revision drafts until you are 100% satisfied",
+        "3D membrane form-finding & non-linear wind-load structural analysis",
+        "Tubular steel mast, boom & cantilever truss engineering",
+        "High-tensile stainless steel tie-back cables & tension rigging hardware",
+        "Self-cleaning PVDF membrane (waterproof, UV-resistant, flame-retardant)",
+        "Perimeter water runoff gutters & rainwater deflection management",
+        "Complete crane-assisted installation & post-monsoon re-tensioning checks",
       ],
-      idealFor: "Plots from 600 sq.ft to 10,000+ sq.ft across urban and suburban Tamil Nadu.",
+      idealFor: "Commercial car parking bays, apartment stilt driveways, rooftop cafes, entrance porticos, stadium seating, and walkways.",
     },
     {
-      id: "structural",
+      id: "warehouses",
       icon: <FileText className="w-10 h-10 text-orange-500" />,
-      title: "Structural Design & Reinforcement Drawings",
-      badge: "Safety Assured",
-      subtitle: "Engineered to withstand seismic loads & soil variations",
-      description: "The backbone of your home. Our licensed structural engineers calculate exact column, beam, footing, and slab reinforcement to prevent foundation settlement, wall cracks, and roof deflections.",
+      title: "Steel Buildings, Warehouses & Factory Sheds",
+      badge: "Heavy PEB Engineering",
+      subtitle: "Pre-Engineered Buildings built for maximum clear spans and heavy industrial use",
+      description: "Turnkey design, fabrication, and erection of industrial steel warehouses, manufacturing plants, logistics hubs, and commercial storage sheds. We engineer clear spans up to 40+ meters with integrated gantry crane provisions, mezzanine floors, and optimized ventilation.",
       deliverables: [
-        "Isolated / Raft foundation pad layout based on local soil bearing capacity",
-        "Column grid coordinates, cross-sections, and vertical rebar schedules",
-        "Plinth, lintel, and roof beam reinforcement details",
-        "One-way and two-way RCC slab reinforcement layouts",
-        "Staircase structural reinforcement & landing beam details",
-        "Detailed Bar Bending Schedule (BBS) to control steel wastage on site",
+        "Primary steel portal frame & tapered built-up column engineering (IS 800 standards)",
+        "Cold-formed Z & C secondary purlin grids with sag-rod bracings",
+        "Heavy baseplate connection detailing with high-strength anchor bolts",
+        "Galvalume / Pre-coated profile wall cladding & roof sheet installation",
+        "Ridge ventilators, turbo vents & polycarbonate daylight strip panels",
+        "Crane beam runway design & structural stability certification",
       ],
-      idealFor: "G+1, G+2, G+3 villas, independent duplexes, and commercial stilt frames.",
+      idealFor: "Logistics parks, manufacturing factories, rice mills, cold storages, workshops, and commercial showrooms.",
     },
     {
-      id: "elevations",
+      id: "all-weather",
       icon: <Home className="w-10 h-10 text-orange-500" />,
-      title: "3D Elevation & Architectural Visualization",
-      badge: "Photorealistic HD",
-      subtitle: "See your dream home before laying a single brick on site",
-      description: "Transform 2D blueprints into breathtaking photorealistic 3D external models. Experiment with exterior finishes, cladding, pergolas, ambient lighting, and jali screens before construction begins.",
+      title: "All-Weather Roofing Systems (PUF, UPVC, Tile, Shingles & GI)",
+      badge: "Residential, Commercial & Industrial",
+      subtitle: "Thermal insulation, classic aesthetics, and heavy monsoon weatherproofing",
+      description: "From heat-insulated factory roofs to heritage villa rooftops, we supply and install all major roofing finishes. Choose PUF sandwich panels for 8-10°C interior heat reduction, UPVC for chemical/corrosion resistance, classic Mangalore tiles for traditional charm, or architectural asphalt shingles.",
       deliverables: [
-        "Multiple perspective angles (Front, Eye-Level, Corner Angle, Aerial)",
-        "Daytime and dramatic night-lighting illumination renders",
-        "Exterior color code suggestions & material palette specifications",
-        "Gate, compound wall, and parapet detail concepts",
-        "Terrace garden & pergola architectural styling",
-        "High-resolution presentation images ready for print and client review",
+        "PUF / Rockwool insulated sandwich panels (30mm - 100mm core) for thermal comfort",
+        "Multi-layer UPVC anti-corrosive roofing sheets for chemical & coastal zones",
+        "Traditional Mangalore clay tiles with structural sub-framing and waterproofing",
+        "High-grade architectural asphalt shingles with underlayment membranes",
+        "Galvalume colour-coated GI profile sheets (0.45mm - 0.60mm thickness)",
+        "Flashing, barge boards, valley gutters, and leak-proof self-drilling fastener caps",
       ],
-      idealFor: "Modern, Contemporary, Traditional Chettinad, and Minimalist facade styles.",
+      idealFor: "Industrial facilities, residential bungalows, farmhouses, terrace sit-outs, and commercial resorts.",
     },
     {
-      id: "working",
+      id: "pergolas",
       icon: <ArrowUpRight className="w-10 h-10 text-orange-500" />,
-      title: "Working Construction Drawings",
-      badge: "Contractor-Ready",
-      subtitle: "Zero confusion on site for your civil contractors",
-      description: "Detailed construction working drawings provide exact measurements for masonry contractors, plumbers, and electricians so that every conduit, switch, and pipeline is accurately positioned.",
+      title: "Pergolas, Terracotta Structures & Patio Living Covers",
+      badge: "Bespoke Architectural Style",
+      subtitle: "Elevate outdoor sit-outs, terrace gardens, and courtyards",
+      description: "Transform open terraces, balconies, and garden lawns into shaded luxury living spaces. We fabricate contemporary hollow steel section pergolas with wood-grain powder coating, traditional terracotta clay tile pergolas, glass/polycarbonate canopies, and weather-tight patio roofs.",
       deliverables: [
-        "Brick masonry center-line drawings with clear offsets",
-        "Electrical conduit routing, switchboard heights & lighting point layouts",
-        "Plumbing sanitary lines, septic tank / soak pit drainage gradients",
-        "Door & window fabrication schedules with material specifications",
-        "Compound wall & gate pillar construction details",
-        "Site coordinate layout for surveyor boundary pegging",
+        "Custom steel SHS/RHS box section pergola framework with concealed joints",
+        "Traditional interlocking terracotta ceiling tiles with leak-proof flashing",
+        "UV-coated multiwall or solid polycarbonate skylight sheet integration",
+        "Wood-finish sublimated aluminium / ACP cladding options",
+        "Integrated warm LED strip light channels & fan electrical conduits",
+        "Concealed rainwater drainage channels built into pergola rafters",
       ],
-      idealFor: "Homeowners looking to prevent on-site contractor mistakes and costly reworks.",
+      idealFor: "Villa terrace gardens, swimming pool gazebos, restaurant outdoor seating, and bungalow porticos.",
     },
     {
-      id: "interiors",
+      id: "fabrication",
       icon: <Paintbrush className="w-10 h-10 text-orange-500" />,
-      title: "Interior Design Concepts & Spatial Planning",
-      badge: "Modern Luxury",
-      subtitle: "Seamless harmony between exterior architecture and living comfort",
-      description: "Bespoke interior planning that considers false ceiling patterns, ambient lighting cove details, modular kitchen ergonomics, TV entertainment units, and custom wardrobe storage.",
+      title: "In-House Steel Fabrication & Field Crane Erection",
+      badge: "Certified Rigging & Welding",
+      subtitle: "Precision factory manufacturing paired with rapid, safe on-site installation",
+      description: "We eliminate the headaches of sub-contractor coordination by managing both steel manufacturing and field erection directly. Our fabrication facility uses CNC cutting and certified MIG/ARC welding, while our erection teams deploy mobile cranes and boom lifts for rapid on-site assembly.",
       deliverables: [
-        "False ceiling gypsum & wooden rafter design layout",
-        "Modular kitchen counter heights, hob-chimney ergonomics & pantry layouts",
-        "Living & dining partition concepts (louvers, glass, fluted panels)",
-        "Master bedroom wardrobe and headboard accent wall concepts",
-        "Bathroom wet/dry zoning, vanity details & tile combination guides",
-        "Ambient warm-white LED cove & accent spotlight planning",
+        "CNC profile plate cutting and precision hole drilling",
+        "Certified structural welding adhering to AWS and Indian Standard benchmarks",
+        "Mechanical wire-brushing, sandblasting, and dual-coat epoxy zinc phosphate primer",
+        "High-gloss polyurethane (PU) or synthetic enamel finish top-coating",
+        "On-site mobile crane hoisting, torque-wrench bolt tightening & column alignment",
+        "Comprehensive site safety protocols, harness rigging, and quality audit",
       ],
-      idealFor: "New constructions and complete residential renovation projects.",
+      idealFor: "Any project requiring certified steel frameworks delivered on tight construction timelines.",
     },
     {
-      id: "vastu",
+      id: "maintenance",
       icon: <Compass className="w-10 h-10 text-orange-500" />,
-      title: "Vastu-Friendly Layout Consultations",
-      badge: "100% Harmonious",
-      subtitle: "Ancient spatial science harmonized with modern architecture",
-      description: "We balance the 5 elements (Pancha Bhoota) to ensure positive energy flow, natural morning sunlight, and auspicious room placement without compromising modern luxury or practical ventilation.",
+      title: "Roof Maintenance, Leak Rectification & Retrofitting",
+      badge: "Lifelong Structural Care",
+      subtitle: "Keep your structures 100% leak-proof, rust-free, and structurally stable",
+      description: "Existing roofing showing signs of rust, water leakage, or sagging? We provide dedicated structural maintenance, re-roofing, tensile fabric re-tensioning, panel replacement, and anti-corrosion recoating to extend structure lifespan by 15-20 years.",
       deliverables: [
-        "Exact North-South compass orientation analysis",
-        "Main entrance doorway placement in auspicious Vastu padas",
-        "Kitchen positioning in Southeast (Agni) with East-facing cooking",
-        "Master bedroom orientation in Southwest (Kubera corner) for stability",
-        "Puja room positioning in Northeast (Ishanya corner) for serenity",
-        "Water sump (NE) & septic tank (NW) underground positioning advice",
+        "Comprehensive structural audit to identify rust spots, loose bolts, and weld cracks",
+        "Tensile membrane inspection, cable re-tensioning, and specialized fabric cleaning",
+        "Gutter re-sloping, replacement of rusted valleys, and elastomeric waterproof sealing",
+        "Damaged sheet replacement with modern PUF or UPVC sheets over existing purlins",
+        "Anti-rust rust converter application and heavy-duty industrial re-painting",
+        "Annual maintenance contracts (AMC) for commercial complexes and factories",
       ],
-      idealFor: "All residential plots regardless of irregular shape or street orientation.",
+      idealFor: "Factories, commercial complexes, carports, and residential homes needing urgent or scheduled roof care.",
     },
   ];
 
@@ -142,7 +142,7 @@ export default function ServicesPage() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-            Complete Pre-Construction Engineering
+            Turnkey Roofing &amp; Steel Construction
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
@@ -150,8 +150,8 @@ export default function ServicesPage() {
             transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-tight mb-6"
           >
-            Our Architectural & <br />
-            <span className="text-orange-500">Structural Engineering</span> Services
+            Roofing, Steel Structures, <br />
+            <span className="text-orange-500">Fabrication &amp; Erection</span> Services
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -159,7 +159,7 @@ export default function ServicesPage() {
             transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
           >
-            From preliminary Vastu 2D layouts to earthquake-resistant structural blueprints and photorealistic 3D elevations — everything you need before laying a brick on site.
+            Complete turnkey execution for residential, commercial, and industrial projects across Tamil Nadu. Design, shop fabrication, on-site crane erection, and lifelong maintenance.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -171,10 +171,10 @@ export default function ServicesPage() {
               onClick={() => setIsModalOpen(true)}
               className="px-8 py-4 bg-orange-500 text-white rounded-md font-bold text-sm sm:text-base hover:bg-orange-600 transition-all shadow-xl shadow-orange-500/25 flex items-center gap-2 active:scale-95 cursor-pointer"
             >
-              Get Free Consultation <ArrowRight className="w-5 h-5" />
+              Get Free Project Quote <ArrowRight className="w-5 h-5" />
             </button>
             <a
-              href={siteConfig.getWhatsAppUrl("Hi CINORS, I want to inquire about your engineering services.")}
+              href={siteConfig.getWhatsAppUrl("Hi CINORS, I want to inquire about your roofing and steel fabrication services.")}
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 border border-navy-200 bg-white text-navy-950 rounded-md font-bold text-sm sm:text-base hover:bg-navy-50 transition-all"
@@ -275,9 +275,9 @@ export default function ServicesPage() {
       <section className="py-16 sm:py-20 bg-white border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">Civil Engineering Standards</h2>
+            <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">Structural Engineering Standards</h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-              Why Building With Proper Drawings Saves You Lakhs
+              Why Turnkey Steel &amp; Roofing Construction Saves You Lakhs
             </h3>
             <motion.div
               initial={{ width: 0 }}
@@ -291,16 +291,16 @@ export default function ServicesPage() {
           <div className="grid sm:grid-cols-3 gap-6">
             {[
               {
-                step: "01. Eliminate Steel & Cement Wastage",
-                desc: "Contractors without structural drawings often over-order steel bars or guess beam depths, wasting up to ₹1.5 - ₹3 Lakhs in raw materials.",
+                step: "01. Eliminate Fabrication Errors & Waste",
+                desc: "Local fabricators without load calculations often guess column sizes or truss spans, causing structural sagging and wasting lakhs in miscut steel.",
               },
               {
-                step: "02. Prevent Settlement & Slab Cracks",
-                desc: "Soil conditions across Tamil Nadu differ greatly between clay, red soil, and hard rock. Our engineered footings prevent uneven foundation sinking.",
+                step: "02. 100% Cyclone & Weatherproof Integrity",
+                desc: "Tamil Nadu's wind zones require IS 875 wind-load engineering, heavy baseplate anchors, and engineered gutters to prevent roof uplift and leaks.",
               },
               {
-                step: "03. Smooth Panchayat & Municipal Approvals",
-                desc: "Accurate setbacks, plot boundary verification, and structural stability certifications make your building permit approval process headache-free.",
+                step: "03. Single-Point Turnkey Accountability",
+                desc: "No finger-pointing between separate designers, fabricators, and erectors. CINORS directly handles the entire project with certified structural warranty.",
               },
             ].map((c, idx) => (
               <motion.div

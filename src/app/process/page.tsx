@@ -26,73 +26,73 @@ export default function ProcessPage() {
   const detailedSteps = [
     {
       step: "01",
-      title: "Share Your Plot Details & Requirements",
-      timeline: "Day 1",
+      title: "Site Assessment & Structural Engineering Design",
+      timeline: "Phase 1",
       icon: <Compass className="w-8 h-8 text-orange-500" />,
-      description: "Send us your plot dimensions, survey sketch or boundaries, road-facing direction, and your family's lifestyle requirements. We study your plot's geometry, municipal setbacks, and natural sun/wind path.",
+      description: "We analyze your site dimensions, ground soil conditions, required clear spans, and wind load exposure. Our structural team models high-tensile steel frames and roofing geometries in certified 2D and 3D.",
       activities: [
-        "Plot dimension verification (feet or meters)",
-        "Road facing orientation & Vastu compass mapping",
-        "Zoning requirement analysis (BHK count, parking, rental units)",
-        "Budget considerations & future vertical expansion planning",
+        "Site span, clearance height & functional load analysis",
+        "Wind speed & cyclone load calculations adhering to IS 875 & IS 800",
+        "Foundation footing & anchor bolt baseplate detailing",
+        "Roofing material selection (Tensile, PUF, UPVC, Tile, Pergola, GI)",
       ],
-      output: "Comprehensive Project Brief & Site Analysis",
+      output: "Certified 2D & 3D Structural Engineering Blueprints",
     },
     {
       step: "02",
-      title: "2D Layout Draft & Vastu Alignment",
-      timeline: "Day 2",
+      title: "Precision In-House Factory Fabrication",
+      timeline: "Phase 2",
       icon: <Layers className="w-8 h-8 text-orange-500" />,
-      description: "Our architectural planning team develops customized 2D floor layouts. We align every room to traditional Vastu principles while maximizing day-lighting, natural cross-ventilation, and circulation efficiency.",
+      description: "Your structural steel components are manufactured inside our dedicated workshop under strict quality control. Columns, rafters, trusses, and purlins are cut, welded, and anti-corrosion coated.",
       activities: [
-        "100% Vastu zoning (Puja room, Master bedroom in SW, Kitchen in SE/Agni)",
-        "Living, dining, and kitchen circulation optimization",
-        "Clear room dimensions, door/window schedules",
-        "Iterative client review and adjustments until 100% satisfied",
+        "CNC profile plate cutting and precision hole drilling",
+        "Certified MIG and ARC structural joint welding",
+        "Mechanical sandblasting & dual-coat epoxy zinc phosphate primer application",
+        "Quality control inspection & dimension tolerance verification",
       ],
-      output: "Approved 2D Floor Plan Blueprints",
+      output: "Factory-Finished Structural Steel Ready for Site Delivery",
     },
     {
       step: "03",
-      title: "Structural Engineering & 3D Elevation",
-      timeline: "Day 3–4",
+      title: "On-Site Crane Erection & Roofing Installation",
+      timeline: "Phase 3",
       icon: <Home className="w-8 h-8 text-orange-500" />,
-      description: "Our licensed structural civil engineers calculate column locations, foundation pad sizing, beam depths, and rebar reinforcement. Concurrently, our 3D visualizers craft photorealistic exterior elevations.",
+      description: "Our certified rigging and erection crew mobilizes to your site. With mobile cranes, we anchor steel columns, hoist roof trusses, torque connection bolts, and install the roofing system.",
       activities: [
-        "Foundation, column grid, and footing reinforcement calculation",
-        "Plinth, lintel, and roof RCC slab rebar detailing",
-        "Photorealistic 3D external elevation modeling & texturing",
-        "Bar Bending Schedule (BBS) to minimize steel wastage",
+        "Foundation bolt setting & precision column plumb alignment",
+        "Crane-assisted truss lifting and purlin grid assembly",
+        "Installation of roofing panels / tensile membrane with storm-safe fixings",
+        "Heavy-duty box gutters, flashing, barge boards & ridge sealing",
       ],
-      output: "Certified Structural Design & HD 3D Renderings",
+      output: "Erected Weather-Tight Structural Framework",
     },
     {
       step: "04",
-      title: "Final Blueprint Handover & Site Guidance",
-      timeline: "Day 5",
+      title: "Weatherproofing Audit, Handover & Lifelong Support",
+      timeline: "Phase 4",
       icon: <FileText className="w-8 h-8 text-orange-500" />,
-      description: "You receive the complete, construction-ready blueprint package in high-resolution digital format (PDF + DWG on request). We also offer a direct phone consultation with your contractor to clarify all drawing specifications.",
+      description: "We perform a comprehensive structural integrity audit, check weld connections, conduct water runoff leak tests, and provide warranty documentation plus scheduled maintenance support.",
       activities: [
-        "Delivery of complete high-resolution PDF drawing sets",
-        "Contractor technical briefing call to walk through rebar specifications",
-        "Clarification on foundation depths and concrete grades (M20/M25)",
-        "Ongoing remote support during site marking and foundation casting",
+        "Full structural bolt torque check and weld visual inspection",
+        "Water-flow gradient testing to verify zero ponding or gutter overflow",
+        "Project handover with warranty and material test certificates",
+        "Lifetime maintenance support, panel servicing & tensile re-tensioning",
       ],
-      output: "Complete Construction Blueprint Package + Contractor Briefing",
+      output: "Certified Project Handover & Maintenance Warranty",
     },
   ];
 
   const packageDeliverables = [
-    "Vastu-compliant 2D Floor Plans with exact dimensions",
-    "Foundation Layout & Footing Reinforcement Drawings",
-    "Column Grid Coordinates, Sizes & Vertical Rebar Schedules",
-    "Plinth, Lintel, and Roof RCC Beam Reinforcement Details",
-    "One-way / Two-way Roof Slab Rebar Layouts",
-    "Staircase Structural Details & Landing Beam Design",
-    "Photorealistic HD 3D Front Elevation Renders",
-    "Bar Bending Schedule (BBS) to reduce rebar waste",
-    "Plumbing & Electrical conduit rough-in guidance drawings",
-    "Direct engineer consultation with your contractor",
+    "Certified Structural 2D/3D Engineering Blueprints",
+    "Factory-Fabricated High-Tensile Steel Framework",
+    "Choice of Tensile, PUF, UPVC, Mangalore Tile, Pergola or GI Roofing",
+    "IS 875 Wind-Load & Cyclone-Resistant Engineering",
+    "Epoxy Zinc Phosphate Anti-Corrosion Primer & PU Top Coat",
+    "Crane-Assisted On-Site Column & Truss Erection",
+    "Engineered Box Gutters, Flashing & Downspout Integration",
+    "100% Leak-Proof Self-Drilling Fasteners with EPDM Washers",
+    "Dedicated Safety Rigging & Field Supervision",
+    "Direct Maintenance, Repair & Re-Tensioning Support",
   ];
 
   return (
@@ -110,7 +110,7 @@ export default function ProcessPage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <Clock className="w-4 h-4 text-orange-500" />
-              Guaranteed 3–5 Business Day Turnaround
+              Direct Turnkey Execution
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -118,8 +118,8 @@ export default function ProcessPage() {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-tight mb-6"
             >
-              Our 4-Step Engineering <br />
-              <span className="text-orange-500">Blueprint Delivery Workflow</span>
+              Our 4-Stage Steel &amp; Roofing <br />
+              <span className="text-orange-500">Construction Workflow</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -127,7 +127,7 @@ export default function ProcessPage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              From raw plot measurements to certified, construction-ready engineering drawings — structured, transparent, and hassle-free.
+              From structural engineering calculations and factory fabrication to crane-assisted erection and lifelong maintenance — streamlined, transparent, and durable.
             </motion.p>
 
             <motion.div
@@ -281,23 +281,23 @@ export default function ProcessPage() {
                 {[
                   {
                     num: "1",
-                    title: "Plot Dimensions",
-                    desc: "Length & breadth in feet or meters (e.g. 30x40, 25x50).",
+                    title: "Structure Dimensions",
+                    desc: "Length, breadth & clear height (e.g. 30x50 ft, 5,000 sq.ft).",
                   },
                   {
                     num: "2",
-                    title: "Facing Direction",
-                    desc: "Direction the road faces (North, East, South, or West).",
+                    title: "Roofing Preference",
+                    desc: "Tensile, Mangalore tile, PUF, UPVC, Pergola, Shingles, or GI.",
                   },
                   {
                     num: "3",
-                    title: "BHK & Floors",
-                    desc: "Ground floor, G+1, number of bedrooms and attached baths.",
+                    title: "Project Sector",
+                    desc: "Industrial warehouse, commercial canopy, or residential roof.",
                   },
                   {
                     num: "4",
-                    title: "Special Needs",
-                    desc: "Puja room, car porch, open terrace, or rental portion.",
+                    title: "Site Location",
+                    desc: "City or district in Tamil Nadu for wind-load calculation.",
                   },
                 ].map((prep, idx) => (
                   <motion.div

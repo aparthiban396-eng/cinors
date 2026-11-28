@@ -25,34 +25,34 @@ export default function WhyUsPage() {
 
   const comparisonData = [
     {
-      feature: "Structural Safety & Calculation",
-      contractor: "Thumb-rules & arbitrary column spacing without load calculations",
-      cinors: "Engineered RCC beam-column framing with structural stability certification",
+      feature: "Structural Load & Wind Calculations",
+      contractor: "Arbitrary column spacing and thumb-rules without wind load analysis",
+      cinors: "Engineered to IS 875 wind velocity and IS 800 steel codes with structural certification",
     },
     {
-      feature: "Foundation Design",
-      contractor: "Same generic depth used on every site regardless of soil behavior",
-      cinors: "Soil-bearing-capacity matched footing sizes preventing foundation cracks",
+      feature: "Steel Quality & Fabrication",
+      contractor: "Second-hand or untreated mild steel with porous manual field welding",
+      cinors: "High-grade structural steel, factory CNC cutting, certified welding & epoxy zinc phosphate primer",
     },
     {
-      feature: "Steel & Concrete Efficiency",
-      contractor: "Guesswork leading to either dangerous under-reinforcement or heavy steel waste",
-      cinors: "Precise Bar Bending Schedule (BBS) saving ₹40,000–₹1,00,000 in material waste",
+      feature: "Roofing Variety & Technical Expertise",
+      contractor: "Only basic GI corrugated tin sheets with crude screw fixings",
+      cinors: "Full range: Tensile PVDF, Mangalore tile, PUF sandwich panels, UPVC, Pergolas, Shingles & GI",
     },
     {
-      feature: "Vastu Shastra Compliance",
-      contractor: "Partial or contradictory layout adjustments made randomly during brickwork",
-      cinors: "100% Vastu zoning (Puja, Master Bed, Agni Kitchen, Water Tanks) aligned scientifically",
+      feature: "Waterproofing & Drainage Design",
+      contractor: "Flat or poorly sloped roofs with ad-hoc flashings and recurring water leaks",
+      cinors: "Calculated slope gradients, engineered heavy box gutters, sealed flashings, and 100% leak guarantee",
     },
     {
-      feature: "Space Optimization",
-      contractor: "Narrow dark corridors, poor cross-ventilation, and unusable dead corners",
-      cinors: "Maximized living areas, natural airflow channels, and zero wasted square footage",
+      feature: "Project Execution & Accountability",
+      contractor: "Fragmented sub-contractors passing blame between welding, lifting, and roofing",
+      cinors: "Direct single-point undertaking: design, factory fabrication, crane erection, and handover",
     },
     {
-      feature: "Construction Readiness",
-      contractor: "Hand-drawn sketches requiring constant on-site demolition and changes",
-      cinors: "Complete architectural, structural, electrical, and plumbing working blueprints",
+      feature: "After-Sales & Maintenance Support",
+      contractor: "Zero response or support once final payment is collected",
+      cinors: "Direct factory warranty, membrane re-tensioning, panel replacement, and regular structural maintenance",
     },
   ];
 
@@ -72,7 +72,7 @@ export default function WhyUsPage() {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
               >
                 <ShieldCheck className="w-4 h-4 text-orange-500" />
-                Civil Engineering Excellence
+                150+ Structures Delivered Across Tamil Nadu
               </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 22 }}
@@ -80,8 +80,8 @@ export default function WhyUsPage() {
                 transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-tight mb-6"
               >
-                Engineered for Generations, <br />
-                <span className="text-orange-500">Not Just Built by Guesswork</span>
+                Built for Decades of Durability, <br />
+                <span className="text-orange-500">Not Compromised by Shortcuts</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -89,7 +89,7 @@ export default function WhyUsPage() {
                 transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
               >
-                Building a home is your life&apos;s biggest financial investment. Discover why over 150+ plot owners in Tamil Nadu trust CINORS to design crack-free, space-optimized, and structurally safe dream homes.
+                From industrial warehouses and tensile canopies to residential pergolas and tile roofs — discover why over 150+ clients across Tamil Nadu trust CINORS to directly design, fabricate, erect, and maintain their steel structures.
               </motion.p>
 
               <motion.div
@@ -102,7 +102,7 @@ export default function WhyUsPage() {
                   onClick={() => setIsModalOpen(true)}
                   className="px-8 py-4 bg-orange-500 text-white rounded-md font-bold text-sm sm:text-base hover:bg-orange-600 transition-all shadow-xl shadow-orange-500/25 flex items-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  Book Free Engineering Consultation
+                  Book Free Project Consultation
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
@@ -126,23 +126,23 @@ export default function WhyUsPage() {
                 <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">
                   <AnimatedCounter value={150} suffix="+" />
                 </div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Plots Successfully Engineered</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structures Successfully Built</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-xs hover:border-orange-500/30 transition-all">
                 <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">
                   <AnimatedCounter value={100} suffix="%" />
                 </div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Vastu Shastra Compliance</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Direct Turnkey Undertaking</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-xs hover:border-orange-500/30 transition-all">
-                <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">3–5 Days</div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Fast-Track Delivery Guarantee</div>
+                <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">38 Dists</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Tamil Nadu Coverage</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-xs hover:border-orange-500/30 transition-all">
                 <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">
                   <AnimatedCounter value={100} suffix="%" />
                 </div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structural Safety & Stability</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structural Durability Guarantee</div>
               </div>
             </motion.div>
           </div>
@@ -202,7 +202,7 @@ export default function WhyUsPage() {
                 Critical Comparison
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950 mb-4">
-                Local Mason Thumb-Rules vs. CINORS Structural Engineering
+                Local Uncertified Fabricators vs. CINORS Turnkey Engineering
               </h2>
               <motion.div
                 initial={{ width: 0 }}
@@ -212,7 +212,7 @@ export default function WhyUsPage() {
                 className="h-1 bg-orange-500 mx-auto mt-2 mb-4"
               />
               <p className="text-navy-900/60 text-sm sm:text-base">
-                A single structural mistake during foundation or lintel casting can cost lakhs to repair later. See how professional engineering protects your money.
+                A single structural shortcut during fabrication or anchoring can cause catastrophic storm damage or persistent roof leaks. See how turnkey engineering protects your project.
               </p>
             </div>
 
@@ -263,7 +263,7 @@ export default function WhyUsPage() {
 
             <div className="mt-8 text-center">
               <p className="text-xs sm:text-sm text-navy-900/60 font-medium">
-                Investing just 0.5% – 1% of your total construction budget in proper civil engineering blueprints prevents irreversible structural defects.
+                Direct turnkey execution with certified structural engineering eliminates expensive site rework, scrap wastage, and recurring maintenance headaches.
               </p>
             </div>
           </div>
@@ -282,13 +282,13 @@ export default function WhyUsPage() {
                   transition={{ duration: 0.55 }}
                 >
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-semibold mb-4">
-                    <TrendingDown className="w-4 h-4" /> Cost Efficiency
+                    <TrendingDown className="w-4 h-4" /> Cost &amp; Quality Efficiency
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">
-                    How CINORS Saves You ₹50,000 to ₹1,50,000 on Construction Materials
+                    How CINORS Saves You ₹1,00,000+ on Steel &amp; Roofing Construction
                   </h3>
                   <p className="text-navy-100/70 leading-relaxed mb-6 text-sm sm:text-base">
-                    Without a Bar Bending Schedule (BBS) and structural drawings, masons order excess steel bars and cut them inefficiently, leading to 12% to 18% scrap steel. With our precision drawings:
+                    Unplanned fabrication without structural load calculation leads to excessive scrap metal, improper gauge choices, and recurring water damage. With CINORS turnkey execution:
                   </p>
                   <ul className="space-y-3">
                     <li className="flex items-start gap-3">
@@ -296,7 +296,7 @@ export default function WhyUsPage() {
                         <Check className="w-4 h-4" />
                       </div>
                       <span className="text-navy-100/80 text-sm">
-                        Exact rebar lengths specified down to millimeters to eliminate scrap waste.
+                        Optimized section sizes (SHS, RHS, Built-up I-sections) to eliminate scrap metal loss.
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
@@ -304,7 +304,7 @@ export default function WhyUsPage() {
                         <Check className="w-4 h-4" />
                       </div>
                       <span className="text-navy-100/80 text-sm">
-                        Optimized concrete mix ratios tailored to spans, preventing cement overuse.
+                        Precision factory fabrication prevents on-site cutting errors, poor fit-ups, and field weld defects.
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
@@ -312,7 +312,7 @@ export default function WhyUsPage() {
                         <Check className="w-4 h-4" />
                       </div>
                       <span className="text-navy-100/80 text-sm">
-                        Zero rework or post-casting wall demolitions for door or window mistakes.
+                        Zero recurring leak expenses through engineered box gutters, flashing, and UV-sealed fasteners.
                       </span>
                     </li>
                   </ul>

@@ -104,7 +104,7 @@ export default function ShowcasePage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <Sparkles className="w-4 h-4 text-orange-500" />
-              Engineered Blueprints & 3D Visualization
+              Over 150+ Structures Built Across Tamil Nadu
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -112,8 +112,8 @@ export default function ShowcasePage() {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-tight mb-6"
             >
-              Architectural & Structural <br />
-              <span className="text-orange-500">Design Portfolio</span>
+              Roofing, Steel &amp; Structural <br />
+              <span className="text-orange-500">Project Portfolio</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -121,7 +121,7 @@ export default function ShowcasePage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Explore our completed residential villas, Vastu floor plans, tensile carports, and architectural projects across Tamil Nadu. Swipe through multi-angle views and 3D architectural renders.
+              Explore our completed commercial tensile canopies, residential carports, industrial PEB warehouses, and architectural structures across Tamil Nadu. Swipe through multi-angle views and 3D architectural renders.
             </motion.p>
 
             <motion.div
@@ -134,7 +134,7 @@ export default function ShowcasePage() {
                 onClick={() => setIsConsultModalOpen(true)}
                 className="px-8 py-4 bg-orange-500 text-white rounded-md font-bold text-sm sm:text-base hover:bg-orange-600 transition-all shadow-xl shadow-orange-500/25 flex items-center gap-2 active:scale-95 cursor-pointer"
               >
-                Plan Your House With Us
+                Plan Your Project With Us
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a

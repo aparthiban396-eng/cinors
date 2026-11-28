@@ -29,10 +29,10 @@ export default function ReviewsPage() {
   };
 
   const ratingCategories = [
-    { label: "Vastu Compliance & Spatial Planning", rating: "5.0 / 5.0" },
-    { label: "Structural Safety & Rebar Drawings", rating: "5.0 / 5.0" },
-    { label: "On-Time Delivery (3–5 Days)", rating: "4.9 / 5.0" },
-    { label: "Contractor Coordination & Support", rating: "5.0 / 5.0" },
+    { label: "Fabrication Precision & Weld Quality", rating: "5.0 / 5.0" },
+    { label: "Cyclone & Wind Durability (IS 875)", rating: "5.0 / 5.0" },
+    { label: "On-Time Erection & Project Delivery", rating: "4.9 / 5.0" },
+    { label: "Turnkey Maintenance & Leak-Proof Care", rating: "5.0 / 5.0" },
   ];
 
   return (
@@ -58,8 +58,8 @@ export default function ReviewsPage() {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-tight mb-6"
             >
-              What Homeowners Say <br />
-              <span className="text-orange-500">About CINORS Blueprints</span>
+              What Our Clients Say <br />
+              <span className="text-orange-500">About CINORS Structures</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -67,7 +67,7 @@ export default function ReviewsPage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Read authentic feedback from families and builders who planned their homes with our architectural and structural engineering team.
+              Read authentic feedback from factory heads, commercial builders, and homeowners whose roofing and steel structures were designed, fabricated, and erected by CINORS.
             </motion.p>
 
             <motion.div
@@ -114,7 +114,7 @@ export default function ReviewsPage() {
                       <Star key={i} className="w-6 h-6 text-orange-500 fill-orange-500" />
                     ))}
                   </div>
-                  <p className="text-xs sm:text-sm text-navy-900/60 font-semibold">Based on 150+ Projects Across Tamil Nadu</p>
+                  <p className="text-xs sm:text-sm text-navy-900/60 font-semibold">Based on 150+ Structures Across Tamil Nadu</p>
                   <div className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" /> <AnimatedCounter value={100} suffix="%" /> Recommendation Rate
                   </div>

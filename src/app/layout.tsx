@@ -15,19 +15,25 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "CINORS | Civil Engineering, Structural Design & Home Planning in Tamil Nadu",
-  description: "Bought a plot & don't know where to start? CINORS helps landowners across Tamil Nadu plan their dream home with 2D floor plans, structural safety drawings, Vastu layouts, and 3D elevations.",
+  title: "CINORS | Roofing, Steel Buildings, Fabrication & Erection in Tamil Nadu",
+  description: "Over 150+ strong and durable structures completed across Tamil Nadu. CINORS directly undertakes turnkey roofing and steel structures: design, fabrication, erection, maintenance, and repair for residential, commercial, and industrial projects.",
   keywords: [
-    "Civil Engineering Tamil Nadu",
-    "Structural Design Drawings Chennai",
-    "House Planning Tamil Nadu",
-    "2D Floor Planning",
-    "Vastu Layouts",
-    "3D Elevation Design",
-    "Home Design Chennai",
-    "Tamil Nadu Construction Plans",
+    "Roofing Contractors Tamil Nadu",
+    "Steel Structures Fabrication",
+    "Steel Erection Tamil Nadu",
+    "Tensile Roofing Chennai",
+    "Warehouse Construction",
+    "Factory Sheds",
+    "Pre Engineered Buildings PEB",
+    "Mangalore Tile Roofing",
+    "PUF Insulated Roofing Panels",
+    "UPVC Roofing",
+    "Pergola Terracotta",
+    "Shingles Roofing",
+    "Roof Maintenance and Repair",
+    "Commercial Vehicle Parking Canopies",
     "CINORS",
-    "CINORS Design"
+    "CINORS Structural Engineering"
   ],
   authors: [{ name: "CINORS" }],
   creator: "CINORS",
@@ -38,8 +44,8 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "CINORS | Civil Engineering, Structural Design & Home Planning",
-    description: "Convert your Tamil Nadu plot into a construction-ready home with professional engineering and architectural layouts.",
+    title: "CINORS | Roofing, Steel Buildings, Fabrication & Erection",
+    description: "150+ durable structures completed. Direct end-to-end execution: design, shop fabrication, on-site erection, maintenance & repair across Tamil Nadu.",
     url: "https://cinors.com",
     siteName: "CINORS",
     locale: "en_IN",

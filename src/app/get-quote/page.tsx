@@ -21,44 +21,44 @@ export default function GetQuotePage() {
     {
       size: "20ft × 30ft",
       area: "600 sq.ft",
-      type: "Compact 1–2 BHK",
-      features: "Space-maximized vertical planning, optimized stair placement, high natural lighting.",
-    },
-    {
-      size: "30ft × 40ft",
-      area: "1,200 sq.ft",
-      type: "Standard 2–3 BHK Duplex",
-      features: "Most popular residential plot in Tamil Nadu. Dedicated car porch, master bed, puja room.",
+      type: "Residential Carport / Patio Canopy",
+      features: "Tensile membrane canopy, modern flat-roof steel carport, or terracotta pergola outdoor living roof.",
     },
     {
       size: "40ft × 60ft",
       area: "2,400 sq.ft",
-      type: "Luxury 3–4 BHK Villa",
-      features: "Spacious compound setbacks, double-height living foyer, landscaped garden, multi-car parking.",
+      type: "Commercial Canopy / Cafe Rooftop",
+      features: "Cantilevered architectural tensile structure or UPVC/PUF insulated roof with zero ground post obstructions.",
     },
     {
-      size: "Custom / Odd Plot",
+      size: "80ft × 150ft",
+      area: "12,000 sq.ft",
+      type: "Industrial Warehouse / Factory Shed",
+      features: "Heavy structural steel framing, clear portal frames, gantry crane beams, and PUF insulated panel roofing.",
+    },
+    {
+      size: "Custom / Any Span",
       area: "Any Dimension",
-      type: "Specialized Engineering",
-      features: "Triangular, trapezoidal, or corner plots engineered with zero dead angles.",
+      type: "Bespoke Engineering & Retrofit",
+      features: "Mangalore tiles, architectural shingles, skylights, or complete structural re-roofing and leak maintenance.",
     },
   ];
 
   const stepsAfterSubmit = [
     {
       step: "1",
-      title: "Engineer Scoping Review",
-      desc: "Within 2 hours, a senior civil engineer reviews your plot dimensions, facing direction, and requirements.",
+      title: "Structural Scoping Review",
+      desc: "Within 2 hours, a senior structural engineer reviews your dimensions, site wind zone, and roofing preferences.",
     },
     {
       step: "2",
-      title: "Free Blueprint Consultation",
-      desc: "We connect via phone or email to clarify any specific room layout ideas, Vastu goals, and budget.",
+      title: "Material & Engineering Consultation",
+      desc: "We discuss optimal roofing systems (Tensile, PUF, UPVC, Tile, Pergola, GI), clear spans, and erection logistics.",
     },
     {
       step: "3",
-      title: "Transparent Fixed Quotation",
-      desc: "You receive an exact, all-inclusive price quote with zero hidden charges and a 3–5 day delivery schedule.",
+      title: "Transparent Turnkey Quotation",
+      desc: "You receive an exact, all-inclusive quote covering design, factory fabrication, crane erection, and warranty.",
     },
   ];
 
@@ -77,7 +77,7 @@ export default function GetQuotePage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <Calculator className="w-4 h-4 text-orange-500" />
-              100% Free & Transparent Quotation
+              100% Free &amp; Transparent Quotation
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -85,8 +85,8 @@ export default function GetQuotePage() {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-tight mb-6"
             >
-              Get Your Custom Blueprint <br />
-              <span className="text-orange-500">Design & Engineering Estimate</span>
+              Get Your Custom Roofing &amp; <br />
+              <span className="text-orange-500">Steel Structure Estimate</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -94,7 +94,7 @@ export default function GetQuotePage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Calculate the estimated planning cost for your residential or commercial plot. Fast response with zero obligations.
+              Calculate the estimated turnkey construction cost for your residential, commercial, or industrial roofing project across Tamil Nadu. Fast response with zero obligations.
             </motion.p>
 
             <motion.div
@@ -172,10 +172,10 @@ export default function GetQuotePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3 block">
-                Planning Reference
+                Structure Reference
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950 mb-4">
-                Popular Plot Sizes We Engineer
+                Popular Structure Dimensions We Build
               </h2>
               <motion.div
                 initial={{ width: 0 }}
@@ -185,7 +185,7 @@ export default function GetQuotePage() {
                 className="h-1 bg-orange-500 mx-auto mt-2 mb-4"
               />
               <p className="text-navy-900/60 text-sm sm:text-base">
-                Not sure what can fit on your land? Here is how we typically optimize popular plot dimensions across Tamil Nadu.
+                Not sure what roofing system or steel framing fits your site? Here is how we typically engineer popular structure types across Tamil Nadu.
               </p>
             </div>
 
