@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CINORS | Roofing, Steel Buildings, Fabrication & Erection",
     description: "150+ durable structures completed. Direct end-to-end execution: design, shop fabrication, on-site erection, maintenance & repair across Tamil Nadu.",
-    url: "https://cinors.com",
+    url: "https://cinors.in",
     siteName: "CINORS",
     locale: "en_IN",
     type: "website",
