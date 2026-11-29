@@ -350,22 +350,27 @@ export default function HomePage() {
               className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white select-none cursor-ew-resize"
               style={{ touchAction: "none" }}
             >
-              {/* BOTTOM LAYER: Dream Home */}
+              {/* BOTTOM LAYER: Tensile Structure */}
               <div className="absolute inset-0 w-full h-full">
                 <Image
-                  src="/images/dream-home.png"
-                  alt="Transformed Modern Dream Home"
+                  src="/images/tensile-canopy-hero.jpg"
+                  alt="Precision Tensile Canopy Structure"
                   fill
                   className="object-cover pointer-events-none"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />
-                <div className="absolute bottom-4 right-4 bg-navy-950/90 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider backdrop-blur-sm border border-white/10">
-                  Engineered Structure
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute top-4 right-4 bg-navy-950/85 text-white px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-sm border border-white/15 flex items-center gap-1.5 shadow-lg">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Tensile Membrane • Erection Complete
+                </div>
+                <div className="absolute bottom-4 right-4 bg-navy-950/90 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider backdrop-blur-sm border border-white/10 shadow-lg">
+                  Finished Structure
                 </div>
               </div>
 
-              {/* TOP LAYER: Empty Plot */}
+              {/* TOP LAYER: Project Site Under Planning & Fabrication */}
               <div
                 className="absolute inset-0 w-full h-full overflow-hidden"
                 style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
@@ -378,23 +383,23 @@ export default function HomePage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />
-                <div className="absolute inset-0 bg-navy-950/10 pointer-events-none">
-                  <div className="absolute top-10 left-10 border-l border-t border-dashed border-orange-500/80 pl-2 pt-1">
-                    <span className="text-[10px] sm:text-xs font-bold text-orange-500 bg-white/95 px-1 py-0.5 rounded border border-orange-200">
-                      SPAN: 50 FT
+                <div className="absolute inset-0 bg-navy-950/20 pointer-events-none">
+                  <div className="absolute top-8 left-8 border-l-2 border-t-2 border-dashed border-orange-500 pl-2 pt-1">
+                    <span className="text-[10px] sm:text-xs font-bold text-orange-600 bg-white/95 px-1.5 py-0.5 rounded border border-orange-200 shadow-xs">
+                      CLEAR SPAN: 24 FT
                     </span>
                   </div>
-                  <div className="absolute bottom-14 left-20 border-b border-r border-dashed border-orange-500/80 pr-2 pb-1">
-                    <span className="text-[10px] sm:text-xs font-bold text-orange-500 bg-white/95 px-1 py-0.5 rounded border border-orange-200">
-                      WIDTH: 30 FT
+                  <div className="absolute bottom-16 left-12 border-b-2 border-r-2 border-dashed border-orange-500 pr-2 pb-1">
+                    <span className="text-[10px] sm:text-xs font-bold text-orange-600 bg-white/95 px-1.5 py-0.5 rounded border border-orange-200 shadow-xs">
+                      FABRICATION GRADE: YST-310
                     </span>
                   </div>
-                  <div className="absolute top-1/3 left-1/3 p-2 bg-navy-950/80 text-white rounded border border-white/20 backdrop-blur-xs flex flex-col gap-0.5">
-                    <span className="text-[9px] font-bold text-orange-400">STAGE 01</span>
-                    <span className="text-[11px] font-extrabold">RAW SITE / OPEN AREA</span>
+                  <div className="absolute top-1/3 left-1/4 p-2.5 bg-navy-950/85 text-white rounded-lg border border-white/20 backdrop-blur-xs flex flex-col gap-0.5 shadow-xl">
+                    <span className="text-[9px] font-bold text-orange-400 tracking-wider">PHASE 01 • SURVEY &amp; LOAD DESIGN</span>
+                    <span className="text-[11px] font-extrabold">RAW SITE / OPEN PARKING AREA</span>
                   </div>
                 </div>
-                <div className="absolute bottom-4 left-4 bg-orange-500 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider border border-orange-600">
+                <div className="absolute bottom-4 left-4 bg-orange-500 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider border border-orange-600 shadow-lg">
                   Your Project Site
                 </div>
               </div>
