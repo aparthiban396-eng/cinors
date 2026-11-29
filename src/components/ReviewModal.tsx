@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Check, Send, Star } from "lucide-react";
 import { Review } from "@/types";
 
+const WEB3FORMS_KEY = "a479e76f-57bf-4088-822f-fbf39250b246";
+
 interface ReviewModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -16,7 +18,7 @@ export default function ReviewModal({ isOpen, onClose, onSubmitReview }: ReviewM
   const [hoverRating, setHoverRating] = useState(0);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
-  const handleReviewSubmit = (e: React.FormEvent) => {
+  const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewForm.name || !reviewForm.comment) return;
     const newReview: Review = {
@@ -26,6 +28,24 @@ export default function ReviewModal({ isOpen, onClose, onSubmitReview }: ReviewM
       comment: reviewForm.comment,
       date: new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" }),
     };
+
+    try {
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New Client Review — ${reviewForm.name} (${reviewForm.rating} Stars)`,
+          from_name: "CINORS Website Reviews",
+          name: reviewForm.name,
+          location: reviewForm.location || "Tamil Nadu",
+          rating: `${reviewForm.rating} Stars`,
+          review: reviewForm.comment,
+          botcheck: "",
+        }),
+      }).catch(() => {});
+    } catch {}
+
     onSubmitReview(newReview);
     setReviewSubmitted(true);
     setTimeout(() => {
