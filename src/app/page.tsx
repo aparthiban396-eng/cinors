@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -40,8 +39,14 @@ import { ShowcaseItem, Review } from "@/types";
 export default function HomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  const [sliderPosition, setSliderPosition] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
+  const [heroFormStatus, setHeroFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [heroFormData, setHeroFormData] = useState({
+    name: "",
+    phone: "",
+    location: "",
+    service: "Tensile Roofing & Carport Canopy",
+    plotSize: "",
+  });
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   const [selectedShowcaseItem, setSelectedShowcaseItem] = useState<ShowcaseItem | null>(null);
@@ -51,6 +56,38 @@ export default function HomePage() {
   const [isAutoplayEnabled] = useState<boolean>(true);
 
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
+
+  const handleHeroSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHeroFormStatus("submitting");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "a479e76f-57bf-4088-822f-fbf39250b246",
+          subject: `Hero Quote Request — ${heroFormData.name} | ${heroFormData.service} | ${heroFormData.location}`,
+          from_name: "CINORS Website Hero Form",
+          name: heroFormData.name,
+          phone: heroFormData.phone,
+          "Site Location": heroFormData.location,
+          "Service Required": heroFormData.service,
+          "Approx Size / Span": heroFormData.plotSize || "Not specified",
+          botcheck: "",
+        }),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setHeroFormStatus("success");
+      } else {
+        setHeroFormStatus("error");
+      }
+    } catch {
+      setHeroFormStatus("error");
+    }
+  };
 
   // History & Back button management: closing modal on back instead of leaving website
   const isPopstateClosingRef = useRef(false);
@@ -164,78 +201,6 @@ export default function HomePage() {
     }
   }, [isAutoplayEnabled, selectedShowcaseItem, showVideoPlayer]);
 
-  // Before/After Slider Interaction
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const [isUserActive, setIsUserActive] = useState(false);
-  const userIdleTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const phaseRef = useRef(0);
-  const animFrameRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    let lastTime = performance.now();
-
-    const animateSlider = (currentTime: number) => {
-      const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
-      lastTime = currentTime;
-
-      if (!isDragging && !isUserActive) {
-        phaseRef.current += 0.95 * delta;
-        const targetPos = 50 + 28 * Math.sin(phaseRef.current);
-
-        setSliderPosition((prev) => {
-          const diff = targetPos - prev;
-          if (Math.abs(diff) < 0.05) return targetPos;
-          return prev + diff * Math.min(1, delta * 3.2);
-        });
-      }
-
-      animFrameRef.current = requestAnimationFrame(animateSlider);
-    };
-
-    animFrameRef.current = requestAnimationFrame(animateSlider);
-
-    return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-    };
-  }, [isDragging, isUserActive]);
-
-  const handleMove = (clientX: number) => {
-    if (!sliderRef.current) return;
-    const rect = sliderRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    setSliderPosition(percentage);
-  };
-
-  const handleStartInteraction = () => {
-    setIsDragging(true);
-    setIsUserActive(true);
-    if (userIdleTimerRef.current) clearTimeout(userIdleTimerRef.current);
-  };
-
-  const handleEndInteraction = () => {
-    setIsDragging(false);
-    if (userIdleTimerRef.current) clearTimeout(userIdleTimerRef.current);
-    userIdleTimerRef.current = setTimeout(() => {
-      setIsUserActive(false);
-    }, 2200);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging) handleMove(e.clientX);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    e.preventDefault();
-    if (e.touches.length > 0) handleMove(e.touches[0].clientX);
-  };
-
-  useEffect(() => {
-    const onUp = () => handleEndInteraction();
-    window.addEventListener("mouseup", onUp);
-    return () => window.removeEventListener("mouseup", onUp);
-  }, []);
-
   const triggerQuickWhatsApp = useCallback((context: string) => {
     const message = `Hi CINORS, I am interested in your ${context}. I would like to get a quote and consultation for my roofing / steel structure project.`;
     window.open(siteConfig.getWhatsAppUrl(message), "_blank");
@@ -336,92 +301,173 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* BEFORE/AFTER SLIDER */}
-          <div className="lg:col-span-6 flex justify-center relative w-full h-[280px] sm:h-[420px] lg:h-[500px]">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:32px_32px] opacity-40 -z-10 rounded-2xl" />
-            <div
-              ref={sliderRef}
-              onMouseMove={handleMouseMove}
-              onMouseDown={handleStartInteraction}
-              onMouseUp={handleEndInteraction}
-              onTouchMove={handleTouchMove}
-              onTouchStart={handleStartInteraction}
-              onTouchEnd={handleEndInteraction}
-              className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white select-none cursor-ew-resize"
-              style={{ touchAction: "none" }}
+          {/* HERO FAST ESTIMATE FORM */}
+          <div className="lg:col-span-6 flex justify-center w-full">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-lg relative"
             >
-              {/* BOTTOM LAYER: Tensile Structure */}
-              <div className="absolute inset-0 w-full h-full">
-                <Image
-                  src="/images/tensile-canopy-hero.jpg"
-                  alt="Precision Tensile Canopy Structure"
-                  fill
-                  className="object-cover pointer-events-none"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute top-4 right-4 bg-navy-950/85 text-white px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-sm border border-white/15 flex items-center gap-1.5 shadow-lg">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Tensile Membrane • Erection Complete
-                </div>
-                <div className="absolute bottom-4 right-4 bg-navy-950/90 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider backdrop-blur-sm border border-white/10 shadow-lg">
-                  Finished Structure
-                </div>
-              </div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-orange-500/20 via-orange-600/10 to-transparent rounded-3xl blur-xl" />
+              <div className="relative bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                {heroFormStatus === "success" ? (
+                  <div className="text-center py-8">
+                    <div className="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600">
+                      <Check className="w-8 h-8 stroke-[3]" />
+                    </div>
+                    <h3 className="text-xl font-black text-navy-950 mb-2">Quote Request Received!</h3>
+                    <p className="text-navy-900/70 text-sm leading-relaxed mb-4">
+                      Thank you, <strong className="text-navy-950">{heroFormData.name}</strong>. Our structural engineering team will review your requirements and reach out to <strong className="text-orange-500">{heroFormData.phone}</strong> shortly.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setHeroFormStatus("idle");
+                        setHeroFormData({
+                          name: "",
+                          phone: "",
+                          location: "",
+                          service: "Tensile Roofing & Carport Canopy",
+                          plotSize: "",
+                        });
+                      }}
+                      className="px-5 py-2.5 rounded-lg bg-navy-950 hover:bg-navy-900 text-white text-xs font-bold transition-all"
+                    >
+                      Submit Another Requirement
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+                      <div>
+                        <span className="text-[10px] font-black uppercase text-orange-500 tracking-wider block">
+                          Instant Response • Free Site Visit
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-black text-navy-950 tracking-tight">
+                          Get Direct Project Quote
+                        </h3>
+                      </div>
+                      <span className="px-2.5 py-1 rounded bg-orange-50 text-orange-600 border border-orange-200 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                        150+ Built
+                      </span>
+                    </div>
 
-              {/* TOP LAYER: Project Site Under Planning & Fabrication */}
-              <div
-                className="absolute inset-0 w-full h-full overflow-hidden"
-                style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
-              >
-                <Image
-                  src="/images/empty-plot.png"
-                  alt="Vacant Site / Open Area"
-                  fill
-                  className="object-cover pointer-events-none"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-                <div className="absolute inset-0 bg-navy-950/20 pointer-events-none">
-                  <div className="absolute top-8 left-8 border-l-2 border-t-2 border-dashed border-orange-500 pl-2 pt-1">
-                    <span className="text-[10px] sm:text-xs font-bold text-orange-600 bg-white/95 px-1.5 py-0.5 rounded border border-orange-200 shadow-xs">
-                      CLEAR SPAN: 24 FT
-                    </span>
-                  </div>
-                  <div className="absolute bottom-16 left-12 border-b-2 border-r-2 border-dashed border-orange-500 pr-2 pb-1">
-                    <span className="text-[10px] sm:text-xs font-bold text-orange-600 bg-white/95 px-1.5 py-0.5 rounded border border-orange-200 shadow-xs">
-                      FABRICATION GRADE: YST-310
-                    </span>
-                  </div>
-                  <div className="absolute top-1/3 left-1/4 p-2.5 bg-navy-950/85 text-white rounded-lg border border-white/20 backdrop-blur-xs flex flex-col gap-0.5 shadow-xl">
-                    <span className="text-[9px] font-bold text-orange-400 tracking-wider">PHASE 01 • SURVEY &amp; LOAD DESIGN</span>
-                    <span className="text-[11px] font-extrabold">RAW SITE / OPEN PARKING AREA</span>
-                  </div>
-                </div>
-                <div className="absolute bottom-4 left-4 bg-orange-500 text-white px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider border border-orange-600 shadow-lg">
-                  Your Project Site
-                </div>
-              </div>
+                    {heroFormStatus === "error" && (
+                      <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">
+                        Submission failed. Please connect with us directly on WhatsApp or call us.
+                      </div>
+                    )}
 
-              {/* SLIDER HANDLE & LASER SCAN LINE */}
-              <div
-                className="absolute top-0 bottom-0 w-1 bg-white z-20 pointer-events-none shadow-[0_0_14px_rgba(249,115,22,0.85)]"
-                style={{ left: `${sliderPosition}%` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-orange-500 via-white to-orange-500 opacity-90 animate-pulse" />
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white shadow-2xl border-2 border-orange-500 flex items-center justify-center pointer-events-auto cursor-ew-resize hover:scale-115 active:scale-95 transition-all">
-                  {!isDragging && !isUserActive && (
-                    <div className="absolute -inset-2 rounded-full bg-orange-500/30 animate-ping pointer-events-none" />
-                  )}
-                  <div className="flex items-center gap-0.5 text-orange-500 font-black text-xs select-none">
-                    <span>&lt;</span>
-                    <span className="w-1 h-3 bg-orange-500/30 rounded-full mx-0.5" />
-                    <span>&gt;</span>
-                  </div>
-                </div>
+                    <form onSubmit={handleHeroSubmit} className="space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                            Your Name *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="e.g. Anand Kumar"
+                            value={heroFormData.name}
+                            onChange={(e) => setHeroFormData({ ...heroFormData, name: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                            Phone Number *
+                          </label>
+                          <input
+                            type="tel"
+                            required
+                            placeholder="e.g. 9876543210"
+                            value={heroFormData.phone}
+                            onChange={(e) => setHeroFormData({ ...heroFormData, phone: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                            Site / City Location *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="e.g. Trichy / Coimbatore / Chennai"
+                            value={heroFormData.location}
+                            onChange={(e) => setHeroFormData({ ...heroFormData, location: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                            Span / Size <span className="text-navy-900/40 font-normal">(Optional)</span>
+                          </label>
+                          <input
+                            type="text"
+                            placeholder="e.g. 20x30 ft / 2,500 sqft"
+                            value={heroFormData.plotSize}
+                            onChange={(e) => setHeroFormData({ ...heroFormData, plotSize: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                          Roofing / Structure Type
+                        </label>
+                        <select
+                          value={heroFormData.service}
+                          onChange={(e) => setHeroFormData({ ...heroFormData, service: e.target.value })}
+                          className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 outline-none transition-all"
+                        >
+                          <option value="Tensile Roofing & Carport Canopy">Tensile Roofing &amp; Carport Canopy</option>
+                          <option value="Mangalore Tile / Shingles Roofing">Mangalore Tile / Clay Shingles Roofing</option>
+                          <option value="GI / Color-Coated Sheet Roofing">GI / Color-Coated Profile Roofing</option>
+                          <option value="PUF Insulated Roofing Panels">PUF Insulated Thermal Roofing</option>
+                          <option value="UPVC Heat-Resistant Roofing">UPVC Weatherproof Roofing</option>
+                          <option value="Pergola & Terracotta Structure">Pergola &amp; Terracotta Structure</option>
+                          <option value="Steel Warehouse & Industrial Shed">Steel Warehouse &amp; Industrial Factory Shed</option>
+                          <option value="Turnkey Steel Fabrication & Erection">Turnkey Steel Fabrication &amp; Erection</option>
+                          <option value="Roof Repair, Re-sheeting & Maintenance">Roof Repair, Re-sheeting &amp; Maintenance</option>
+                        </select>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={heroFormStatus === "submitting"}
+                        className="w-full mt-2 py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                      >
+                        {heroFormStatus === "submitting" ? (
+                          <span>Submitting Request...</span>
+                        ) : (
+                          <>
+                            <span>Request Free Estimate &amp; Call</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
+
+                      <div className="flex items-center justify-center gap-4 pt-1 text-[11px] text-navy-900/60">
+                        <span className="flex items-center gap-1">
+                          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> Direct Undertaking
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> IS Standard Steel
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> All TN Districts
+                        </span>
+                      </div>
+                    </form>
+                  </>
+                )}
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
