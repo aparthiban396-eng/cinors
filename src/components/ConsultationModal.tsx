@@ -20,6 +20,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     email: "",
     location: "",
     plotSize: "",
+    service: "Turnkey Steel & Roofing Project",
     stage: "Planning & Estimating",
   });
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -34,13 +35,14 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New Roofing & Steel Consultation Request — ${formData.name} (${formData.location})`,
+          subject: `New Estimate Request — ${formData.name} | ${formData.service} | ${formData.location}`,
           from_name: "CINORS Website",
           name: formData.name,
           phone: formData.phone,
           email: formData.email || "Not provided",
-          "Site Location": formData.location,
-          "Structure / Site Dimensions": formData.plotSize || "Not specified",
+          "Plot Location": formData.location,
+          "Plot Dimensions": formData.plotSize || "Not specified",
+          "Service Required": formData.service,
           "Current Stage": formData.stage,
           botcheck: "",
         }),
@@ -61,7 +63,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     onClose();
     setTimeout(() => {
       setStatus("idle");
-      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", stage: "Planning & Estimating" });
+      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Turnkey Steel & Roofing Project", stage: "Planning & Estimating" });
     }, 400);
   };
 
@@ -187,7 +189,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                        Site Location *
+                        Plot Location *
                       </label>
                       <input
                         type="text"
@@ -200,16 +202,42 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                        Structure Dimensions
+                        Plot Dimensions
                       </label>
                       <input
                         type="text"
                         value={formData.plotSize}
                         onChange={(e) => setFormData({ ...formData, plotSize: e.target.value })}
-                        placeholder="e.g. 30×40 ft / 2,000 sq.ft"
+                        placeholder="e.g. 30×40 ft"
                         className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
+                      Structure / Roofing Service Required
+                    </label>
+                    <select
+                      value={formData.service}
+                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                      className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
+                    >
+                      {[
+                        "Turnkey Steel & Roofing Project",
+                        "Tensile Roofing & Carport Canopy",
+                        "Steel Warehouse / Industrial Shed",
+                        "PUF Insulated Panel Roofing",
+                        "UPVC Heat-Resistant Roofing",
+                        "Mangalore Tile / Shingles Roof",
+                        "Pergola & Terracotta Structure",
+                        "Structural Steel Fabrication & Erection",
+                        "Roof Maintenance & Leak Repair",
+                        "Architectural & Structural Design"
+                      ].map(s => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>
@@ -221,11 +249,15 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                       onChange={(e) => setFormData({ ...formData, stage: e.target.value })}
                       className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
                     >
-                      <option>Planning &amp; Estimating</option>
-                      <option>Ready for Fabrication &amp; Erection</option>
-                      <option>Under Construction (Need Steel/Roofing)</option>
-                      <option>Existing Structure (Need Repair/Maintenance)</option>
-                      <option>Just Exploring Options</option>
+                      {[
+                        "Planning & Estimating",
+                        "Ready for Fabrication & Erection",
+                        "Under Construction (Need Steel/Roofing)",
+                        "Existing Structure (Need Repair/Maintenance)",
+                        "Just Exploring Material Options"
+                      ].map(s => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
                     </select>
                   </div>
 

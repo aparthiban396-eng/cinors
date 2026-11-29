@@ -43,9 +43,11 @@ export default function HomePage() {
   const [heroFormData, setHeroFormData] = useState({
     name: "",
     phone: "",
+    email: "",
     location: "",
-    service: "Tensile Roofing & Carport Canopy",
     plotSize: "",
+    service: "Turnkey Steel & Roofing Project",
+    stage: "Planning & Estimating",
   });
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
@@ -67,13 +69,15 @@ export default function HomePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: "a479e76f-57bf-4088-822f-fbf39250b246",
-          subject: `Hero Quote Request — ${heroFormData.name} | ${heroFormData.service} | ${heroFormData.location}`,
-          from_name: "CINORS Website Hero Form",
+          subject: `New Estimate Request — ${heroFormData.name} | ${heroFormData.service} | ${heroFormData.location}`,
+          from_name: "CINORS Website",
           name: heroFormData.name,
           phone: heroFormData.phone,
-          "Site Location": heroFormData.location,
+          email: heroFormData.email || "Not provided",
+          "Plot Location": heroFormData.location,
+          "Plot Dimensions": heroFormData.plotSize || "Not specified",
           "Service Required": heroFormData.service,
-          "Approx Size / Span": heroFormData.plotSize || "Not specified",
+          "Current Stage": heroFormData.stage,
           botcheck: "",
         }),
       });
@@ -324,148 +328,186 @@ export default function HomePage() {
                       onClick={() => {
                         setHeroFormStatus("idle");
                         setHeroFormData({
-                          name: "",
-                          phone: "",
-                          location: "",
-                          service: "Tensile Roofing & Carport Canopy",
-                          plotSize: "",
-                        });
-                      }}
-                      className="px-5 py-2.5 rounded-lg bg-navy-950 hover:bg-navy-900 text-white text-xs font-bold transition-all"
-                    >
-                      Submit Another Requirement
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
-                      <div>
-                        <span className="text-[10px] font-black uppercase text-orange-500 tracking-wider block">
-                          Instant Response • Free Site Visit
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-black text-navy-950 tracking-tight">
-                          Get Direct Project Quote
-                        </h3>
-                      </div>
-                      <span className="px-2.5 py-1 rounded bg-orange-50 text-orange-600 border border-orange-200 text-[10px] font-bold uppercase tracking-wider shrink-0">
-                        150+ Built
+                        name: "",
+                        phone: "",
+                        email: "",
+                        location: "",
+                        plotSize: "",
+                        service: "Turnkey Steel & Roofing Project",
+                        stage: "Planning & Estimating",
+                      });
+                    }}
+                    className="px-5 py-2.5 rounded-lg bg-navy-950 hover:bg-navy-900 text-white text-xs font-bold transition-all"
+                  >
+                    Submit Another Requirement
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
+                    <div>
+                      <span className="text-[10px] font-black uppercase text-orange-500 tracking-wider block">
+                        Instant Response • Free Site Visit
                       </span>
+                      <h3 className="text-xl sm:text-2xl font-black text-navy-950 tracking-tight">
+                        Request Free Estimate
+                      </h3>
+                      <p className="text-navy-900/55 text-xs mt-0.5">We&apos;ll reply within 24 hours. No spam, ever.</p>
                     </div>
+                    <span className="px-2.5 py-1 rounded bg-orange-50 text-orange-600 border border-orange-200 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                      150+ Built
+                    </span>
+                  </div>
 
-                    {heroFormStatus === "error" && (
-                      <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">
-                        Submission failed. Please connect with us directly on WhatsApp or call us.
-                      </div>
-                    )}
+                  {heroFormStatus === "error" && (
+                    <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">
+                      Something went wrong. Email us directly at{" "}
+                      <a href="mailto:contact@cinors.in" className="underline font-bold">contact@cinors.in</a>
+                    </div>
+                  )}
 
-                    <form onSubmit={handleHeroSubmit} className="space-y-3.5">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                            Your Name *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="e.g. Anand Kumar"
-                            value={heroFormData.name}
-                            onChange={(e) => setHeroFormData({ ...heroFormData, name: e.target.value })}
-                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                            Phone Number *
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            placeholder="e.g. 9876543210"
-                            value={heroFormData.phone}
-                            onChange={(e) => setHeroFormData({ ...heroFormData, phone: e.target.value })}
-                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
-                          />
-                        </div>
-                      </div>
+                  <form onSubmit={handleHeroSubmit} className="space-y-3.5">
+                    {/* Spam prevention */}
+                    <input type="checkbox" name="botcheck" className="hidden" />
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                            Site / City Location *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="e.g. Trichy / Coimbatore / Chennai"
-                            value={heroFormData.location}
-                            onChange={(e) => setHeroFormData({ ...heroFormData, location: e.target.value })}
-                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                            Span / Size <span className="text-navy-900/40 font-normal">(Optional)</span>
-                          </label>
-                          <input
-                            type="text"
-                            placeholder="e.g. 20x30 ft / 2,500 sqft"
-                            value={heroFormData.plotSize}
-                            onChange={(e) => setHeroFormData({ ...heroFormData, plotSize: e.target.value })}
-                            className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
-                          />
-                        </div>
-                      </div>
-
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                          Roofing / Structure Type
+                          Your Name *
                         </label>
-                        <select
-                          value={heroFormData.service}
-                          onChange={(e) => setHeroFormData({ ...heroFormData, service: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-navy-950 outline-none transition-all"
-                        >
-                          <option value="Tensile Roofing & Carport Canopy">Tensile Roofing &amp; Carport Canopy</option>
-                          <option value="Mangalore Tile / Shingles Roofing">Mangalore Tile / Clay Shingles Roofing</option>
-                          <option value="GI / Color-Coated Sheet Roofing">GI / Color-Coated Profile Roofing</option>
-                          <option value="PUF Insulated Roofing Panels">PUF Insulated Thermal Roofing</option>
-                          <option value="UPVC Heat-Resistant Roofing">UPVC Weatherproof Roofing</option>
-                          <option value="Pergola & Terracotta Structure">Pergola &amp; Terracotta Structure</option>
-                          <option value="Steel Warehouse & Industrial Shed">Steel Warehouse &amp; Industrial Factory Shed</option>
-                          <option value="Turnkey Steel Fabrication & Erection">Turnkey Steel Fabrication &amp; Erection</option>
-                          <option value="Roof Repair, Re-sheeting & Maintenance">Roof Repair, Re-sheeting &amp; Maintenance</option>
-                        </select>
+                        <input
+                          type="text"
+                          required
+                          placeholder="e.g. Rajesh Kumar"
+                          value={heroFormData.name}
+                          onChange={(e) => setHeroFormData({ ...heroFormData, name: e.target.value })}
+                          className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                        />
                       </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                          Phone Number *
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          placeholder="e.g. 98XXXXXX00"
+                          value={heroFormData.phone}
+                          onChange={(e) => setHeroFormData({ ...heroFormData, phone: e.target.value })}
+                          className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                        />
+                      </div>
+                    </div>
 
-                      <button
-                        type="submit"
-                        disabled={heroFormStatus === "submitting"}
-                        className="w-full mt-2 py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    <div>
+                      <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                        Email Address <span className="text-navy-900/40 font-normal normal-case">(optional)</span>
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="e.g. yourname@gmail.com"
+                        value={heroFormData.email}
+                        onChange={(e) => setHeroFormData({ ...heroFormData, email: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                          Plot Location *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="e.g. Trichy / Madurai"
+                          value={heroFormData.location}
+                          onChange={(e) => setHeroFormData({ ...heroFormData, location: e.target.value })}
+                          className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                          Plot Dimensions
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. 30×40 ft"
+                          value={heroFormData.plotSize}
+                          onChange={(e) => setHeroFormData({ ...heroFormData, plotSize: e.target.value })}
+                          className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                        Structure / Roofing Service Required
+                      </label>
+                      <select
+                        value={heroFormData.service}
+                        onChange={(e) => setHeroFormData({ ...heroFormData, service: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 outline-none transition-all"
                       >
-                        {heroFormStatus === "submitting" ? (
-                          <span>Submitting Request...</span>
-                        ) : (
-                          <>
-                            <span>Request Free Estimate &amp; Call</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </>
-                        )}
-                      </button>
+                        {[
+                          "Turnkey Steel & Roofing Project",
+                          "Tensile Roofing & Carport Canopy",
+                          "Steel Warehouse / Industrial Shed",
+                          "PUF Insulated Panel Roofing",
+                          "UPVC Heat-Resistant Roofing",
+                          "Mangalore Tile / Shingles Roof",
+                          "Pergola & Terracotta Structure",
+                          "Structural Steel Fabrication & Erection",
+                          "Roof Maintenance & Leak Repair",
+                          "Architectural & Structural Design"
+                        ].map(s => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                    </div>
 
-                      <div className="flex items-center justify-center gap-4 pt-1 text-[11px] text-navy-900/60">
-                        <span className="flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> Direct Undertaking
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> IS Standard Steel
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" /> All TN Districts
-                        </span>
-                      </div>
-                    </form>
-                  </>
-                )}
+                    <div>
+                      <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
+                        Current Project Stage
+                      </label>
+                      <select
+                        value={heroFormData.stage}
+                        onChange={(e) => setHeroFormData({ ...heroFormData, stage: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 outline-none transition-all"
+                      >
+                        {[
+                          "Planning & Estimating",
+                          "Ready for Fabrication & Erection",
+                          "Under Construction (Need Steel/Roofing)",
+                          "Existing Structure (Need Repair/Maintenance)",
+                          "Just Exploring Material Options"
+                        ].map(s => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={heroFormStatus === "submitting"}
+                      className="w-full mt-2 py-3 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    >
+                      {heroFormStatus === "submitting" ? (
+                        <span>Sending Request...</span>
+                      ) : (
+                        <>
+                          <span>Send Request to CINORS</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+
+                    <p className="text-center text-[10px] text-navy-900/40 pt-1 leading-relaxed">
+                      Your details are sent securely to contact@cinors.in. We never share your information with third parties.
+                    </p>
+                  </form>
+                </>
+              )}
               </div>
             </motion.div>
           </div>
