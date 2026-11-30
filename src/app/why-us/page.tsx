@@ -27,32 +27,32 @@ export default function WhyUsPage() {
     {
       feature: "Structural Load & Wind Calculations",
       contractor: "Arbitrary column spacing and thumb-rules without wind load analysis",
-      cinors: "Engineered to IS 875 wind velocity and IS 800 steel codes with structural certification",
+      cinors: "Engineered to IS 875 wind velocity and IS 800 steel codes by qualified engineers",
     },
     {
       feature: "Steel Quality & Fabrication",
-      contractor: "Second-hand or untreated mild steel with porous manual field welding",
-      cinors: "High-grade structural steel, factory CNC cutting, certified welding & epoxy zinc phosphate primer",
+      contractor: "Untreated mild steel with porous manual field welding and guesswork",
+      cinors: "High-grade structural steel, blueprint-governed cutting, proper weld procedures & anti-rust primer",
     },
     {
       feature: "Roofing Variety & Technical Expertise",
-      contractor: "Only basic GI corrugated tin sheets with crude screw fixings",
-      cinors: "Full range: Tensile PVDF, Mangalore tile, PUF sandwich panels, UPVC, Pergolas, Shingles & GI",
+      contractor: "Only basic GI corrugated sheets with crude screw fixings",
+      cinors: "Engineered solutions: Tensile PVDF fabric, PUF sandwich panels, UPVC sheets, Mangalore tiles & Pergolas",
     },
     {
       feature: "Waterproofing & Drainage Design",
       contractor: "Flat or poorly sloped roofs with ad-hoc flashings and recurring water leaks",
-      cinors: "Calculated slope gradients, engineered heavy box gutters, sealed flashings, and 100% leak guarantee",
+      cinors: "Calculated slope gradients, engineered heavy box gutters, sealed flashings, and workmanship backing",
     },
     {
       feature: "Project Execution & Accountability",
       contractor: "Fragmented sub-contractors passing blame between welding, lifting, and roofing",
-      cinors: "Direct single-point undertaking: design, factory fabrication, crane erection, and handover",
+      cinors: "Single-point engineering accountability: structural design, supervised fabrication, and field erection",
     },
     {
       feature: "After-Sales & Maintenance Support",
       contractor: "Zero response or support once final payment is collected",
-      cinors: "Direct factory warranty, membrane re-tensioning, panel replacement, and regular structural maintenance",
+      cinors: "Membrane re-tensioning, panel replacement, rainwater drainage audits, and ongoing maintenance support",
     },
   ];
 
@@ -72,7 +72,7 @@ export default function WhyUsPage() {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
               >
                 <ShieldCheck className="w-4 h-4 text-orange-500" />
-                150+ Structures Delivered Across Tamil Nadu
+                150+ Structures Engineered Across Tamil Nadu
               </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 22 }}
@@ -89,7 +89,7 @@ export default function WhyUsPage() {
                 transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
               >
-                From industrial warehouses and tensile canopies to residential pergolas and tile roofs — discover why over 150+ clients across Tamil Nadu trust CINORS to directly design, fabricate, erect, and maintain their steel structures.
+                From tensile carports and commercial canopies to industrial warehouses and steel pergolas — discover why clients across Tamil Nadu rely on CINORS for engineering-led fabrication and erection.
               </motion.p>
 
               <motion.div
@@ -126,23 +126,23 @@ export default function WhyUsPage() {
                 <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">
                   <AnimatedCounter value={150} suffix="+" />
                 </div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structures Successfully Built</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structures Engineered</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-xs hover:border-orange-500/30 transition-all">
                 <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">
-                  <AnimatedCounter value={100} suffix="%" />
+                  IS Codes
                 </div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Direct Turnkey Undertaking</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">875 &amp; 800 Standard</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-xs hover:border-orange-500/30 transition-all">
-                <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">38 Dists</div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Tamil Nadu Coverage</div>
+                <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">Pan-TN</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Project Execution Reach</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-xs hover:border-orange-500/30 transition-all">
                 <div className="text-3xl sm:text-4xl font-black text-orange-500 mb-1">
-                  <AnimatedCounter value={100} suffix="%" />
+                  100%
                 </div>
-                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structural Durability Guarantee</div>
+                <div className="text-xs sm:text-sm text-navy-900/60 font-semibold">Structural Accountability</div>
               </div>
             </motion.div>
           </div>
@@ -263,7 +263,7 @@ export default function WhyUsPage() {
 
             <div className="mt-8 text-center">
               <p className="text-xs sm:text-sm text-navy-900/60 font-medium">
-                Direct turnkey execution with certified structural engineering eliminates expensive site rework, scrap wastage, and recurring maintenance headaches.
+                Direct execution governed by qualified structural calculations eliminates expensive site rework, scrap wastage, and recurring maintenance headaches.
               </p>
             </div>
           </div>
@@ -288,7 +288,7 @@ export default function WhyUsPage() {
                     How CINORS Saves You ₹1,00,000+ on Steel &amp; Roofing Construction
                   </h3>
                   <p className="text-navy-100/70 leading-relaxed mb-6 text-sm sm:text-base">
-                    Unplanned fabrication without structural load calculation leads to excessive scrap metal, improper gauge choices, and recurring water damage. With CINORS turnkey execution:
+                    Unplanned fabrication without structural load calculation leads to excessive scrap metal, improper gauge choices, and recurring water damage. With CINORS engineering oversight:
                   </p>
                   <ul className="space-y-3">
                     <li className="flex items-start gap-3">
@@ -304,7 +304,7 @@ export default function WhyUsPage() {
                         <Check className="w-4 h-4" />
                       </div>
                       <span className="text-navy-100/80 text-sm">
-                        Precision factory fabrication prevents on-site cutting errors, poor fit-ups, and field weld defects.
+                        Blueprint-controlled fabrication prevents on-site cutting errors, poor fit-ups, and structural weld flaws.
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
@@ -312,7 +312,7 @@ export default function WhyUsPage() {
                         <Check className="w-4 h-4" />
                       </div>
                       <span className="text-navy-100/80 text-sm">
-                        Zero recurring leak expenses through engineered box gutters, flashing, and UV-sealed fasteners.
+                        Calculated drainage slopes, heavy-gauge gutters, and UV-sealed fasteners to eliminate recurring leak headaches.
                       </span>
                     </li>
                   </ul>

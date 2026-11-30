@@ -47,34 +47,34 @@ export const navLinks = [
 
 export const trustCards: TrustCard[] = [
   {
-    title: "End-to-End Turnkey Execution",
+    title: "Structural Engineer-Led",
     icon: <Ruler className="w-6 h-6 text-orange-500" />,
-    desc: "Direct undertaking from initial engineering design and factory fabrication to on-site crane erection and lifelong maintenance.",
+    desc: "Every project is designed, calculated, and supervised by qualified structural engineers to IS standards — eliminating risky guesswork.",
   },
   {
-    title: "Cyclone & Wind Durability",
+    title: "Cyclone & Wind Load Design",
     icon: <ShieldCheck className="w-6 h-6 text-orange-500" />,
-    desc: "Engineered with certified high-tensile steel and heavy-gauge framing to withstand high wind zones and severe monsoon weather.",
+    desc: "Engineered to IS 875 wind velocity codes for inland and coastal Tamil Nadu zones, with verified steel section gauges and robust anchoring.",
   },
   {
-    title: "All Types of Roofing",
+    title: "Tensile & Specialized Roofing",
     icon: <Sparkles className="w-6 h-6 text-orange-500" />,
-    desc: "Tensile membranes, Mangalore tiles, PUF insulated panels, UPVC sheets, GI profiles, shingles, and terracotta pergolas.",
+    desc: "High-grade PVDF architectural membranes, PUF insulated sandwich panels, Mangalore tiles, UPVC sheets, and steel pergolas.",
   },
   {
-    title: "150+ Structures Delivered",
+    title: "150+ Structures Engineered",
     icon: <Clock className="w-6 h-6 text-orange-500" />,
-    desc: "Proven track record with over 150+ strong, durable residential, commercial, and industrial structures built across Tamil Nadu.",
+    desc: "Over 150+ structures engineered and designed across Tamil Nadu, from tensile canopies to commercial warehouses.",
   },
   {
-    title: "In-House Precision Fabrication",
+    title: "Blueprint-Governed Fabrication",
     icon: <ThumbsUp className="w-6 h-6 text-orange-500" />,
-    desc: "Factory-controlled steel cutting, certified high-strength welding, and anti-corrosive primer coating for zero on-site defects.",
+    desc: "Steel cutting, weld specifications, and anti-corrosive primer coating strictly checked against our structural engineering drawings.",
   },
   {
-    title: "Direct Maintenance & Repair",
+    title: "Single-Point Accountability",
     icon: <MessageSquare className="w-6 h-6 text-orange-500" />,
-    desc: "Prompt after-sales structural inspections, membrane re-tensioning, panel replacements, and leak-proof repair support.",
+    desc: "From initial load calculations to on-site assembly, you work directly with our engineering team with no middleman confusion.",
   },
 ];
 
@@ -82,55 +82,55 @@ export const services: ServiceCard[] = [
   {
     icon: <Layers className="w-8 h-8 text-orange-500" />,
     title: "Tensile Roofing & Canopies",
-    description: "Custom-engineered PVDF architectural tensile fabric structures for carports, rooftop cafes, stadiums, entrance canopies, and walkways.",
+    description: "Custom-engineered PVDF architectural tensile fabric structures for carports, commercial entrance canopies, rooftop sit-outs, and walkways.",
   },
   {
     icon: <FileText className="w-8 h-8 text-orange-500" />,
     title: "Steel Buildings & Warehouses",
-    description: "Pre-Engineered Buildings (PEB), industrial warehouses, factory sheds, and heavy commercial vehicle parking canopy frameworks.",
+    description: "Pre-Engineered Buildings (PEB), industrial sheds, logistics warehouses, and heavy steel canopy frameworks designed to IS 800 standards.",
   },
   {
     icon: <Compass className="w-8 h-8 text-orange-500" />,
     title: "All-Weather Roofing Systems",
-    description: "Complete installation of Mangalore tile, PUF insulated sandwich panels, UPVC sheets, Galvalume GI profiles, and premium shingles.",
+    description: "Engineered installation of PUF insulated sandwich panels, UPVC heat-resistant sheets, Mangalore tiles, and Galvalume GI profiles.",
   },
   {
     icon: <Home className="w-8 h-8 text-orange-500" />,
     title: "Pergolas & Terracotta Structures",
-    description: "Bespoke steel and wood-finish pergolas, terracotta tile pergolas, skylights, and weather-protected patio living spaces.",
+    description: "Architectural steel and terracotta pergolas, skylights, and weather-protected patio living spaces engineered for residential villas.",
   },
   {
     icon: <Paintbrush className="w-8 h-8 text-orange-500" />,
     title: "Fabrication & Field Erection",
-    description: "Precision in-house steel cutting, certified welding, sandblasting, and crane-assisted on-site structural assembly by trained riggers.",
+    description: "Structural steel cutting, qualified welding inspections, and on-site crane-assisted assembly strictly matching engineering drawings.",
   },
   {
     icon: <ArrowUpRight className="w-8 h-8 text-orange-500" />,
-    title: "Maintenance, Repair & Retrofitting",
-    description: "Periodic structural health inspections, leak rectification, membrane re-tensioning, panel replacement, and anti-rust refurbishment.",
+    title: "Structural Assessment & Maintenance",
+    description: "Site inspections, membrane re-tensioning, panel replacement, rainwater drainage correction, and protective recoating.",
   },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Site Survey & Engineering Design",
-    description: "We evaluate your site span, wind load requirements, and functional needs to engineer certified 2D and 3D structural layouts.",
+    title: "Site Assessment & Structural Calculation",
+    description: "We evaluate your plot dimensions, span requirements, and local wind zones (IS 875) to engineer precise 2D & 3D structural drawings.",
   },
   {
     step: "02",
-    title: "In-House Precision Fabrication",
-    description: "Steel trusses, rafters, purlins, and connections are cut, welded, and anti-corrosion coated under strict factory quality control.",
+    title: "Blueprint-Controlled Fabrication",
+    description: "Steel columns, rafters, purlins, and tensile hardware are fabricated and prime-coated under strict engineering drawing checks.",
   },
   {
     step: "03",
-    title: "Crane Erection & Roofing Installation",
-    description: "Our certified erection crew safely anchors columns, lifts structural frames, and fastens your chosen roofing panels or membrane.",
+    title: "On-Site Erection & Membrane Tensioning",
+    description: "Columns are anchored securely with calculated baseplates, structural steel is erected, and roofing panels or tensile membranes are tensioned.",
   },
   {
     step: "04",
-    title: "Weatherproof Handover & Maintenance",
-    description: "Thorough structural joint audit, water-runoff verification, warranty certification, and scheduled maintenance support.",
+    title: "Inspection & Handover",
+    description: "Final alignment audit, rainwater drainage verification, fastener inspection, and project handover with maintenance guidance.",
   },
 ];
 
@@ -328,16 +328,18 @@ export const showcaseItems: ShowcaseItem[] = [
     featured: true,
   },
   {
-    id: "interior-design",
-    title: "Luxury Lounge Interior Concept",
-    category: "Interior Design",
-    tag: "Interior",
-    image: "/images/interior-design.png",
-    dimensions: "650 sq.ft Living Space",
-    description: "Bespoke modern living and dining space concept combining indirect warm LED lighting, acoustic wall paneling, and minimalist wooden finishes.",
+    id: "tensile-carport-canopy",
+    title: "Cantilever Tensile Carport Canopy",
+    category: "Tensile Structure & Engineering",
+    tag: "Tensile",
+    image: "/images/tensile-canopy-hero.jpg",
+    dimensions: "Single Car Parking Cantilever",
+    description: "Custom-engineered curved cantilever tensile fabric canopy structure with single-side tubular columns, high-tensile connection fittings, and architectural PVDF membrane.",
     specs: [
-      { label: "Type", value: "Living & Dining Interior" },
-      { label: "Key Features", value: "Concealed cabinetry, modular spatial division, ambient cove lighting" },
+      { label: "Type", value: "Curved Cantilever Tensile Canopy" },
+      { label: "Membrane", value: "UV-resistant, waterproof PVDF architectural fabric" },
+      { label: "Framework", value: "Circular hollow section (CHS) steel with dual-coat anti-corrosive finish" },
+      { label: "Key Features", value: "Clear vehicular driveway clearance, high monsoon drainage curvature" },
     ],
     featured: true,
   },
@@ -346,33 +348,33 @@ export const showcaseItems: ShowcaseItem[] = [
 export const faqs: FAQItem[] = [
   {
     category: "Roofing Solutions",
-    question: "What types of roofing do you design, fabricate, and erect?",
-    answer: "We offer all major roofing types: architectural tensile membrane canopies, traditional Mangalore tiles, Galvalume GI profile sheets, PUF insulated sandwich panels, UPVC heat-resistant sheets, bespoke steel pergolas, terracotta tile pergolas, and asphalt shingles.",
+    question: "What types of roofing and steel structures do you engineer and execute?",
+    answer: "We engineer and execute all major roofing systems: architectural PVDF tensile membrane canopies, Pre-Engineered Buildings (PEB), industrial steel sheds, PUF insulated sandwich panels, UPVC heat-resistant sheets, traditional Mangalore tiles, and residential steel pergolas.",
   },
   {
-    category: "Turnkey Execution",
-    question: "Do you undertake the whole project directly from design to erection?",
-    answer: "Yes! CINORS directly handles the entire project lifecycle in-house: structural load calculation & 3D modeling, precision factory fabrication, crane-assisted on-site erection, and ongoing maintenance and repair — giving you single-point accountability.",
+    category: "Engineering to Execution",
+    question: "How is CINORS different from a local fabrication contractor?",
+    answer: "Most local fabricators build using thumb-rules without wind load analysis or structural connection calculations. At CINORS, every project is planned and calculated by qualified structural engineers to Indian Standards (IS 875 & IS 800) before fabrication begins, guaranteeing safety, weather resistance, and proper water drainage.",
   },
   {
     category: "Steel Buildings & Warehouses",
-    question: "Do you construct commercial and industrial steel warehouses?",
-    answer: "Yes, we design, fabricate, and erect Pre-Engineered Buildings (PEB), factory sheds, industrial logistics warehouses, and large-span commercial vehicle parking canopies across residential, commercial, and industrial sectors.",
+    question: "Do you design and execute commercial and industrial steel structures?",
+    answer: "Yes, we handle structural design, fabrication coordination, and field erection for Pre-Engineered Buildings (PEB), factory sheds, industrial storage warehouses, and large-span commercial vehicle parking canopies.",
   },
   {
     category: "Experience & Track Record",
-    question: "How many structures has CINORS completed?",
-    answer: "We have successfully completed over 150+ strong and durable structures across Tamil Nadu, including complex tensile roofing, commercial vehicle parking canopies, residential rooftop structures, and heavy industrial sheds.",
+    question: "What is CINORS' track record?",
+    answer: "Our engineering team has calculated and produced structural designs for over 150+ structures across Tamil Nadu. We are now leveraging this engineering expertise to offer end-to-end execution so projects are built exactly as calculated.",
   },
   {
     category: "Coverage",
-    question: "Do you execute projects across all districts in Tamil Nadu?",
-    answer: "Yes! CINORS provides complete fabrication delivery and on-site erection teams across all 38 districts of Tamil Nadu including Chennai, Coimbatore, Trichy, Madurai, Salem, Tirunelveli, and surrounding industrial hubs.",
+    question: "Which areas in Tamil Nadu do you cover?",
+    answer: "We undertake engineering design and project execution across Tamil Nadu, with a strong focus on key regions including Chennai, Coimbatore, Madurai, Trichy, Salem, and surrounding districts.",
   },
   {
-    category: "Maintenance & Repair",
-    question: "Do you provide repair and maintenance for existing roofs?",
-    answer: "Yes, our dedicated maintenance crew handles tensile membrane re-tensioning, replacement of damaged roofing panels, gutter leak waterproofing, structural anti-rust recoating, and structural retrofitting.",
+    category: "Maintenance & Assessment",
+    question: "Do you inspect and maintain existing roofs or canopies?",
+    answer: "Yes, we provide structural health inspections, tensile membrane re-tensioning, rainwater gutter redesign, damaged panel replacement, and anti-corrosion recoating to restore structural integrity.",
   },
 ];
 
@@ -381,21 +383,21 @@ export const initialReviews: Review[] = [
     name: "Muruganandam S.",
     location: "Coimbatore",
     rating: 5,
-    comment: "CINORS executed our 8,500 sq.ft industrial warehouse shed with PUF insulated roofing. The whole project from design, column fabrication, to crane erection was handled directly by their team with zero delays. Excellent structural quality!",
+    comment: "The structural drawings and steel calculation for our warehouse shed were spot-on. Every column base and truss connection was thoroughly detailed to IS standards, making site fabrication completely hassle-free.",
     date: "March 2024",
   },
   {
     name: "Selvi R.",
     location: "Madurai",
     rating: 5,
-    comment: "We needed a modern tensile parking canopy for our commercial complex. CINORS delivered an incredible curved tensile structure that withstands heavy rains and looks world-class. Truly reliable turnkey contractors.",
+    comment: "We needed a modern curved tensile canopy for our commercial parking. CINORS calculated the wind loads and provided an exceptional design that withstands heavy monsoons beautifully.",
     date: "January 2024",
   },
   {
     name: "Dr. K. Vigneshwaran",
     location: "Trichy",
     rating: 5,
-    comment: "They designed and installed a custom terracotta pergola and heat-resistant UPVC roof for our villa's terrace. The finish is stunning and the team took full responsibility from steel fabrication to final leak-proof sealing.",
+    comment: "Their engineering approach made all the difference for our residential terrace pergola and roof. Proper drainage slopes and robust steel detailing without unnecessary bulk.",
     date: "February 2024",
   },
 ];

@@ -241,9 +241,9 @@ export default function HomePage() {
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-3xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-[1.08] mb-5"
             >
-              Planning A Roofing Or <br className="hidden sm:inline" />
-              <span className="text-orange-500">Steel Structure</span> <br />
-              For Your Project?
+              Engineering-Led <br className="hidden sm:inline" />
+              <span className="text-orange-500">Tensile Roofing</span> <br />
+              &amp; Steel Structures
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -251,7 +251,7 @@ export default function HomePage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-sm sm:text-lg text-navy-900/70 max-w-xl mb-7 leading-relaxed"
             >
-              With 150+ strong and durable structures delivered across Tamil Nadu, CINORS directly undertakes your entire project — from design and engineering to factory fabrication, precision on-site erection, maintenance, and repair.
+              Backed by 150+ structures engineered across Tamil Nadu, CINORS bridges the gap between structural calculation, precision fabrication, and safe on-site erection for canopies, roofs, and steel buildings.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -283,23 +283,23 @@ export default function HomePage() {
                   <AnimatedCounter value={150} suffix="+" />
                 </span>
                 <span className="block text-[10px] sm:text-xs text-navy-900/60 font-semibold uppercase tracking-wider mt-0.5 leading-tight">
-                  Structures Built
+                  Structures Engineered
                 </span>
               </div>
               <div>
                 <span className="block font-black text-base sm:text-2xl text-navy-950">
-                  <AnimatedCounter value={100} suffix="%" />
+                  IS Codes
                 </span>
                 <span className="block text-[10px] sm:text-xs text-navy-900/60 font-semibold uppercase tracking-wider mt-0.5 leading-tight">
-                  Turnkey Undertaking
+                  875 &amp; 800 Standard
                 </span>
               </div>
               <div>
                 <span className="block font-black text-base sm:text-2xl text-navy-950">
-                  <AnimatedCounter value={38} suffix=" Dists" />
+                  Pan-TN
                 </span>
                 <span className="block text-[10px] sm:text-xs text-navy-900/60 font-semibold uppercase tracking-wider mt-0.5 leading-tight">
-                  Tamil Nadu Coverage
+                  Project Execution
                 </span>
               </div>
             </motion.div>
@@ -355,7 +355,7 @@ export default function HomePage() {
                       <p className="text-navy-900/55 text-xs mt-0.5">We&apos;ll reply within 24 hours. No spam, ever.</p>
                     </div>
                     <span className="px-2.5 py-1 rounded bg-orange-50 text-orange-600 border border-orange-200 text-[10px] font-bold uppercase tracking-wider shrink-0">
-                      150+ Built
+                      150+ Engineered
                     </span>
                   </div>
 
@@ -520,7 +520,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Over 150+ Structures Built
+              150+ Structures Engineered
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
               Why Clients Choose CINORS
@@ -709,10 +709,10 @@ export default function HomePage() {
               <div className="mt-7 pt-6 border-t border-red-200/70 flex items-center justify-between gap-4 flex-wrap bg-red-100/40 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-4 sm:p-5 rounded-b-2xl">
                 <div className="flex items-center gap-2 text-xs font-bold text-red-700">
                   <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
-                  <span>Site Modification Penalty:</span>
+                  <span>Costly Site Rework:</span>
                 </div>
                 <span className="text-xs font-black text-red-700 bg-white px-2.5 py-1 rounded border border-red-200 shadow-xs">
-                  10x Higher Than Turnkey Quality
+                  High Rework &amp; Repair Risk
                 </span>
               </div>
             </motion.div>
@@ -727,31 +727,31 @@ export default function HomePage() {
             >
               <div>
                 <span className="px-3 py-1 rounded bg-orange-500 text-white font-bold text-[10px] uppercase tracking-wider inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3 h-3" /> The Turnkey Solution
+                  <ShieldCheck className="w-3 h-3" /> The Engineering Solution
                 </span>
                 <h4 className="text-xl sm:text-2xl font-black mt-4 mb-3 tracking-tight leading-snug">
                   CINORS Delivers Strong &amp; Durable Structures
                 </h4>
                 <p className="text-xs sm:text-sm text-navy-100/70 mb-6 leading-relaxed">
-                  We undertake the entire project directly: structural design, precision shop fabrication, crane-assisted erection, and lifelong maintenance.
+                  We unite structural calculation, blueprint-controlled fabrication, and safe on-site erection under single-point engineering accountability.
                 </p>
                 <div className="space-y-3.5">
                   {[
                     {
-                      title: "Certified Wind & Cyclone Load Calculations",
+                      title: "IS 875 Wind & Cyclone Load Calculations",
                       desc: "Engineered to Indian Standard IS 875 wind velocity codes for inland and coastal Tamil Nadu zones.",
                     },
                     {
-                      title: "Direct Turnkey In-House Undertaking",
-                      desc: "Design, fabrication, field erection, and maintenance handled by one certified structural team.",
+                      title: "Blueprint-Governed Steel Fabrication",
+                      desc: "Steel section sizing, plate thicknesses, and weld details strictly inspected against engineering drawings.",
                     },
                     {
-                      title: "All Roofing Materials Under One Roof",
-                      desc: "Tensile fabric, Mangalore tiles, PUF insulated panels, UPVC sheets, GI profiles, pergolas & shingles.",
+                      title: "All Specialized Roofing Materials",
+                      desc: "Tensile PVDF fabric, PUF sandwich panels, UPVC sheets, Mangalore tiles, GI profiles & pergolas.",
                     },
                     {
-                      title: "Scheduled Maintenance & Leak-Proof Warranty",
-                      desc: "Direct factory warranty, regular joint inspections, membrane re-tensioning, and rapid repair support.",
+                      title: "Engineered Drainage & Workmanship Support",
+                      desc: "Calculated gutter slopes, UV-sealed fastener details, and direct engineering guidance during handover.",
                     },
                   ].map((sol, idx) => (
                     <div
@@ -775,10 +775,10 @@ export default function HomePage() {
               <div className="mt-7 pt-6 border-t border-navy-800 flex items-center justify-between gap-4 flex-wrap bg-navy-900/60 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-4 sm:p-5 rounded-b-2xl">
                 <div className="flex items-center gap-2 text-xs font-bold text-orange-400">
                   <ShieldCheck className="w-4 h-4 text-orange-500 shrink-0" />
-                  <span>CINORS Guarantee:</span>
+                  <span>The CINORS Standard:</span>
                 </div>
                 <span className="text-xs font-black text-white bg-orange-500 px-2.5 py-1 rounded shadow-xs">
-                  Zero Structural Compromises
+                  Indian Standards (IS) Compliant
                 </span>
               </div>
             </motion.div>

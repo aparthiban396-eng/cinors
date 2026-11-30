@@ -95,36 +95,36 @@ export default function ServicesPage() {
     {
       id: "fabrication",
       icon: <Paintbrush className="w-10 h-10 text-orange-500" />,
-      title: "In-House Steel Fabrication & Field Crane Erection",
-      badge: "Certified Rigging & Welding",
-      subtitle: "Precision factory manufacturing paired with rapid, safe on-site installation",
-      description: "We eliminate the headaches of sub-contractor coordination by managing both steel manufacturing and field erection directly. Our fabrication facility uses CNC cutting and certified MIG/ARC welding, while our erection teams deploy mobile cranes and boom lifts for rapid on-site assembly.",
+      title: "Blueprint-Governed Steel Fabrication & Erection",
+      badge: "IS Standard Construction",
+      subtitle: "Precision engineering drawings paired with verified on-site structural assembly",
+      description: "We eliminate subcontractor finger-pointing by managing both structural detailing and field erection. Our structural drawings dictate exact plate sizes, bolt grades, and weld requirements, while our erection team follows structured assembly protocols.",
       deliverables: [
-        "CNC profile plate cutting and precision hole drilling",
-        "Certified structural welding adhering to AWS and Indian Standard benchmarks",
-        "Mechanical wire-brushing, sandblasting, and dual-coat epoxy zinc phosphate primer",
-        "High-gloss polyurethane (PU) or synthetic enamel finish top-coating",
-        "On-site mobile crane hoisting, torque-wrench bolt tightening & column alignment",
-        "Comprehensive site safety protocols, harness rigging, and quality audit",
+        "Detailed shop fabrication drawings with complete connection detailing",
+        "Structural welding adhering to Indian Standard IS 800 benchmarks",
+        "Mechanical surface prep and dual-coat anti-corrosive primer coating",
+        "High-grade polyurethane (PU) or synthetic enamel finish top-coating",
+        "On-site crane hoisting, baseplate leveling & column plumb alignment",
+        "Anchor bolt torque verification and site safety protocols",
       ],
-      idealFor: "Any project requiring certified steel frameworks delivered on tight construction timelines.",
+      idealFor: "Any project requiring robust steel frameworks delivered on disciplined construction timelines.",
     },
     {
       id: "maintenance",
       icon: <Compass className="w-10 h-10 text-orange-500" />,
       title: "Roof Maintenance, Leak Rectification & Retrofitting",
-      badge: "Lifelong Structural Care",
-      subtitle: "Keep your structures 100% leak-proof, rust-free, and structurally stable",
-      description: "Existing roofing showing signs of rust, water leakage, or sagging? We provide dedicated structural maintenance, re-roofing, tensile fabric re-tensioning, panel replacement, and anti-corrosion recoating to extend structure lifespan by 15-20 years.",
+      badge: "Structural Assessment",
+      subtitle: "Restore weatherproofing, rust protection, and structural integrity",
+      description: "Existing roofing showing signs of rust, rainwater leakage, or sagging? We provide structural health audits, tensile fabric re-tensioning, panel replacement, and anti-corrosion recoating to preserve and extend your structure's service life.",
       deliverables: [
-        "Comprehensive structural audit to identify rust spots, loose bolts, and weld cracks",
-        "Tensile membrane inspection, cable re-tensioning, and specialized fabric cleaning",
-        "Gutter re-sloping, replacement of rusted valleys, and elastomeric waterproof sealing",
-        "Damaged sheet replacement with modern PUF or UPVC sheets over existing purlins",
-        "Anti-rust rust converter application and heavy-duty industrial re-painting",
-        "Annual maintenance contracts (AMC) for commercial complexes and factories",
+        "Comprehensive structural audit to identify rust spots, loose connections, and weld fatigue",
+        "Tensile membrane inspection, cable re-tensioning, and specialized fabric care",
+        "Gutter re-sloping, replacement of rusted valleys, and elastomeric waterproof flashing",
+        "Damaged sheet replacement with modern PUF or UPVC panels over existing framework",
+        "Anti-corrosive primer application and heavy-duty protective recoating",
+        "Scheduled maintenance guidance and service contracts for commercial sheds",
       ],
-      idealFor: "Factories, commercial complexes, carports, and residential homes needing urgent or scheduled roof care.",
+      idealFor: "Commercial complexes, industrial sheds, residential carports, and facilities needing roof restoration.",
     },
   ];
 
@@ -159,7 +159,7 @@ export default function ServicesPage() {
             transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
           >
-            Complete turnkey execution for residential, commercial, and industrial projects across Tamil Nadu. Design, shop fabrication, on-site crane erection, and lifelong maintenance.
+            Engineered roofing and steel construction across Tamil Nadu. Structural design, blueprint-governed fabrication, on-site erection, and ongoing maintenance.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -299,8 +299,8 @@ export default function ServicesPage() {
                 desc: "Tamil Nadu's wind zones require IS 875 wind-load engineering, heavy baseplate anchors, and engineered gutters to prevent roof uplift and leaks.",
               },
               {
-                step: "03. Single-Point Turnkey Accountability",
-                desc: "No finger-pointing between separate designers, fabricators, and erectors. CINORS directly handles the entire project with certified structural warranty.",
+                step: "03. Single-Point Accountability",
+                desc: "No finger-pointing between separate designers, fabricators, and erectors. CINORS coordinates the structural process directly from design to safe handover.",
               },
             ].map((c, idx) => (
               <motion.div

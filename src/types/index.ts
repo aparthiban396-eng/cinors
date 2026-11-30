@@ -27,7 +27,7 @@ export interface ShowcaseItem {
   id: string;
   title: string;
   category: string;
-  tag: "Commercial" | "Residential" | "Interior";
+  tag: "Commercial" | "Residential" | "Tensile" | "Interior";
   image: string;
   gallery?: string[];
   video?: string;
