@@ -82,7 +82,7 @@ export default function ShowcasePage() {
     setActiveGalleryImage(gallery[prevIndex]);
   }, [selectedProject, activeGalleryImage]);
 
-  const categories = ["All", "Residential", "Commercial", "Interior"];
+  const categories = ["All", "Tensile", "Commercial", "Residential"];
 
   const filteredItems = showcaseItems.filter((item) => {
     if (selectedCategory === "All") return true;

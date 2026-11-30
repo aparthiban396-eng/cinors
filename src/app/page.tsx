@@ -857,12 +857,12 @@ export default function HomePage() {
                 Roofing, Steel &amp; Architectural Showcase
               </h3>
               <p className="text-navy-900/60 mt-2 text-sm sm:text-base">
-                Explore completed commercial tensile canopies, residential carports, industrial sheds, and architectural elevations.
+                Explore commercial tensile canopies, residential carports, industrial sheds, and specialized structural steel frameworks.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {["All", "Residential", "Commercial", "Interior"].map((tag) => (
+              {["All", "Tensile", "Commercial", "Residential"].map((tag) => (
                 <button
                   key={tag}
                   onClick={() => setActiveShowcaseTag(tag)}

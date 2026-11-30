@@ -250,7 +250,7 @@ export default function ShowcaseModal({
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
               <span className="text-xs text-navy-900/60 font-medium">
-                Have a similar commercial site, plot or villa to design?
+                Have a similar commercial site, carport or canopy project?
               </span>
               <a
                 href={siteConfig.getWhatsAppUrl(`Inquiry regarding ${item.title}`)}

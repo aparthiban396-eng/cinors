@@ -330,7 +330,7 @@ export default function WhyUsPage() {
                   </div>
                   <h4 className="text-xl font-bold text-white mb-2">Speak Directly With Our Senior Engineer</h4>
                   <p className="text-navy-200/60 text-sm mb-6 max-w-sm">
-                    Have your plot survey sketch or dimensions handy? Let us examine it and point out key Vastu & structural points for free.
+                    Have your site sketch or structure span handy? Let us examine it and provide wind-load, column placement &amp; structural engineering feasibility guidance.
                   </p>
                   <div className="w-full flex flex-col sm:flex-row gap-3">
                     <button

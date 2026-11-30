@@ -208,9 +208,9 @@ export default function ReviewsPage() {
               transition={{ duration: 0.5 }}
               className="mt-16 bg-navy-950 text-white rounded-3xl p-8 sm:p-12 text-center shadow-2xl"
             >
-              <h3 className="text-2xl sm:text-3xl font-black text-white mb-2">Built Your Home with CINORS?</h3>
+              <h3 className="text-2xl sm:text-3xl font-black text-white mb-2">Engineered a Structure with CINORS?</h3>
               <p className="text-navy-200/65 text-sm max-w-xl mx-auto mb-6">
-                We love seeing our blueprints turn into real homes! Send your construction photos or leave a review to inspire future home builders.
+                We value your feedback on our structural designs, fabrication detailing, and execution. Send your site photos or leave a review.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <button
