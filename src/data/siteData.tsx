@@ -141,13 +141,14 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "tensile-carport-canopy",
     title: "Cantilever Tensile Carport Canopy",
-    category: "Tensile Structure & Engineering",
+    category: "Structural Design & Engineering",
     tag: "Tensile",
     image: "/images/tensile-canopy-hero.jpg",
     dimensions: "Single Car Parking Cantilever",
-    description: "Custom-engineered curved cantilever tensile fabric canopy structure with single-side tubular columns, high-tensile connection fittings, and architectural PVDF membrane.",
+    description: "Structural engineering design and form-finding for a curved cantilever tensile fabric canopy structure, featuring single-side tubular columns, high-tensile connection fittings, and architectural PVDF membrane.",
     specs: [
-      { label: "Type", value: "Curved Cantilever Tensile Canopy" },
+      { label: "Engineering Scope", value: "Structural Form-Finding, Wind Analysis & Connection Design" },
+      { label: "Type", value: "Curved Cantilever Tensile Canopy Design" },
       { label: "Membrane", value: "UV-resistant, waterproof PVDF architectural fabric" },
       { label: "Framework", value: "Circular hollow section (CHS) steel with dual-coat anti-corrosive finish" },
       { label: "Key Features", value: "Clear vehicular driveway clearance, high monsoon drainage curvature" },
@@ -157,7 +158,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "commercial-parking-canopy",
     title: "Commercial Vehicle Parking Canopies (Car: 50m x 7m | Bike: 25m x 7m)",
-    category: "Industrial & Commercial Parking Structures",
+    category: "Structural Design & Engineering",
     tag: "Commercial",
     image: "/images/parking-tensile-overview.jpg",
     gallery: [
@@ -167,8 +168,9 @@ export const showcaseItems: ShowcaseItem[] = [
       "/images/parking-gi-bike.jpg",
     ],
     dimensions: "Car: 50m x 7m (350 m²) | Bike: 25m x 7m (175 m²)",
-    description: "Complete structural design and 3D architectural visualization for commercial car (50m x 7m, ~20 cars) and two-wheeler (25m x 7m, ~50 bikes) parking bays, engineered in both architectural Tensile Fabric Membrane and Pre-coated GI Profile Sheet options.",
+    description: "Complete structural engineering design, wind-load calculation, and 3D architectural visualization for commercial car (50m x 7m, ~20 cars) and two-wheeler (25m x 7m, ~50 bikes) parking bays, engineered in both architectural Tensile Fabric Membrane and Pre-coated GI Profile Sheet options.",
     specs: [
+      { label: "Engineering Scope", value: "Structural Engineering Design, IS 875 Load Analysis & GA Drawings" },
       { label: "Car Parking Footprint", value: "50.0m x 7.0m (350 m² / ~3,767 sq.ft) — Capacity ~18-20 Cars" },
       { label: "Bike Parking Footprint", value: "25.0m x 7.0m (175 m² / ~1,883 sq.ft) — Capacity ~45-50 Two-Wheelers" },
       { label: "Structural Framework", value: "Central ladder-truss tubular steel columns with dual-curved cantilevered arch wings" },
@@ -181,7 +183,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "catenary-car-parking",
     title: "Catenary Tensile Parking Canopy",
-    category: "Modern Tensile Parking Structures",
+    category: "Structural Design & Engineering",
     tag: "Commercial",
     image: "/images/catenary-car-parking-front.jpg",
     gallery: [
@@ -191,8 +193,9 @@ export const showcaseItems: ShowcaseItem[] = [
       "/images/catenary-car-parking-side.jpg",
     ],
     dimensions: "12.0m x 6.0m (72 m² / ~775 sq.ft)",
-    description: "An elegant catenary-curve tensile membrane canopy designed for a premium 4-car parking bay. The modern free-form profile is supported by sculptural tree-form steel columns with decorative perforated lattice detailing, creating a striking architectural statement that blends seamlessly into landscaped surroundings.",
+    description: "Structural design and anticlastic membrane modeling for an elegant catenary-curve tensile canopy covering a 4-car parking bay. The free-form profile is supported by sculptural tree-form steel columns with decorative perforated lattice detailing.",
     specs: [
+      { label: "Engineering Scope", value: "Tensile Form-Finding, Pre-Stress Modeling & Steel Detailing" },
       { label: "Span / Footprint", value: "12.0m x 6.0m (72 m² coverage) — 4-Car Capacity" },
       { label: "Roof Profile", value: "Catenary saddle-curve tensile membrane with anticlastic double curvature" },
       { label: "Structural Columns", value: "Sculptural tree-form tubular steel with perforated lattice cladding" },
@@ -205,7 +208,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "tensile-canopy",
     title: "Coffee Shop Tensile Canopy",
-    category: "Commercial Architecture & Tensile Structures",
+    category: "Structural Design & Engineering",
     tag: "Commercial",
     image: "/images/tensile-canopy-1.jpg",
     gallery: [
@@ -215,8 +218,9 @@ export const showcaseItems: ShowcaseItem[] = [
       "/images/tensile-canopy-4.jpg",
     ],
     dimensions: "10.0m x 5.0m (50 m² / ~538 sq.ft)",
-    description: "Custom-engineered 10m x 5m cantilevered tensile fabric canopy designed for an outdoor rooftop coffee shop and alfresco seating area, integrated with a modular shipping-container café kiosk.",
+    description: "Custom structural engineering design for a 10m x 5m cantilevered tensile fabric canopy designed for an outdoor rooftop coffee shop and alfresco seating area, integrated with a modular shipping-container café kiosk.",
     specs: [
+      { label: "Engineering Scope", value: "Structural Frame Calculations, Cable Tensioning Design & 3D Modeling" },
       { label: "Span / Footprint", value: "10.0m x 5.0m (50 m² coverage)" },
       { label: "Structural Framing", value: "Heavy-gauge tubular steel columns with cantilevered tension struts" },
       { label: "Roofing Membrane", value: "Architectural PVDF tensile fabric (waterproof, UV & heat resistant)" },
@@ -228,7 +232,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "residential-stilt-canopy",
     title: "Residential Stilt Parking Canopy",
-    category: "Tensile Architecture & Parking Canopies",
+    category: "Structural Design & Engineering",
     tag: "Residential",
     image: "/images/residential-stilt-canopy-front.jpg",
     gallery: [
@@ -238,9 +242,10 @@ export const showcaseItems: ShowcaseItem[] = [
       "/images/residential-stilt-canopy-aerial.jpg",
     ],
     dimensions: "Modular Cantilever Driveway Span",
-    description: "Architectural cantilevered tensile membrane canopy engineered for residential apartment stilt-floor driveways and parking bays. Designed with seamless wall-anchored steel cantilever trusses and high-durability white PVDF fabric, it provides comprehensive sun and rain protection for vehicles while preserving clear driveway circulation without obstructing ground posts.",
+    description: "Structural engineering design for an architectural cantilevered tensile membrane canopy engineered for residential apartment stilt-floor driveways and parking bays, designed with seamless wall-anchored steel cantilever trusses and high-durability white PVDF fabric.",
     specs: [
-      { label: "Canopy Type", value: "Cantilevered Arch Tensile Membrane Canopy" },
+      { label: "Engineering Scope", value: "Structural Cantilever Calculation, Connection Detailing & Wind Deflection" },
+      { label: "Canopy Type", value: "Cantilevered Arch Tensile Membrane Canopy Design" },
       { label: "Application", value: "Apartment Stilt Floor & Driveway Vehicle Parking" },
       { label: "Membrane Material", value: "Architectural PVDF Tensile Fabric (UV-proof, Heat Deflective & Water Repellent)" },
       { label: "Frame & Structure", value: "Precision-curved tubular steel cantilever rafters anchored to RCC stilt columns" },
@@ -252,7 +257,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "3car-flat-carport",
     title: "3-Car Flat Roof Carport",
-    category: "Residential Parking Canopy",
+    category: "Structural Design & Engineering",
     tag: "Residential",
     image: "/images/carport-3car-front.jpg",
     gallery: [
@@ -262,8 +267,9 @@ export const showcaseItems: ShowcaseItem[] = [
       "/images/carport-3car-aerial.jpg",
     ],
     dimensions: "32' x 21' (672 sq.ft / ~62.4 m²)",
-    description: "A premium 3-car residential parking canopy with a sleek flat roof profile, ornamental gold geometric lattice brackets, and a minimalist steel frame — designed to complement modern villa and bungalow facades.",
+    description: "Structural steel design and architectural detailing for a premium 3-car residential parking canopy with a flat cantilever roof profile, ornamental geometric lattice brackets, and minimalist steel framework.",
     specs: [
+      { label: "Engineering Scope", value: "Steel Framework Engineering, Cantilever Moment Analysis & Detail Drawings" },
       { label: "Plot Footprint", value: "32.0ft x 21.0ft (672 sq.ft / ~62.4 m²) — 3-Car Capacity" },
       { label: "Roof Profile", value: "Flat cantilever roof with concealed drain channel" },
       { label: "Structural Columns", value: "Square hollow section (SHS) steel columns with decorative gold geometric lattice corbel brackets" },
@@ -276,19 +282,19 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "enscape-walkthrough-video",
     title: "Enscape 3D Walkthrough Video",
-    category: "3D Animation & Virtual Walkthrough",
+    category: "Structural Visualization & 3D Design",
     tag: "Residential",
     image: "/images/enscape-video-thumb.jpg",
     video: "/videos/enscape-walkthrough-web.mp4",
     gallery: ["/images/enscape-video-thumb.jpg"],
     dimensions: "Full HD Cinematic Walkthrough (01:53)",
-    description: "Photorealistic Enscape 3D cinematic walkthrough exploring the residential apartment stilt-floor canopy architecture, cantilevered parking bays, lighting conditions, and vehicular circulation in real-time.",
+    description: "3D architectural and structural design walkthrough exploring residential apartment stilt-floor canopy geometry, cantilevered parking bays, lighting conditions, and vehicular circulation in real-time.",
     specs: [
+      { label: "Engineering Scope", value: "Pre-Construction 3D Structural Walkthrough & Clearance Review" },
       { label: "Rendering Engine", value: "Enscape Real-Time Architectural Visualizer" },
       { label: "Walkthrough Scope", value: "Stilt-floor canopy, driveway navigation, lighting & parked vehicles" },
       { label: "Runtime Duration", value: "1 Minute 53 Seconds (Smooth Cinema FPS)" },
-      { label: "Project Focus", value: "Pre-construction client spatial walkthrough & structural review" },
-      { label: "Engineering Scope", value: "Driveway clearance, cantilever roof behavior & aesthetic coordination" },
+      { label: "Engineering Scope Details", value: "Driveway clearance, cantilever roof behavior & aesthetic coordination" },
     ],
     featured: true,
   },
