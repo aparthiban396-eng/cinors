@@ -104,7 +104,7 @@ export default function ShowcasePage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <Sparkles className="w-4 h-4 text-orange-500" />
-              Over 150+ Structures Built Across Tamil Nadu
+              150+ Structures Engineered Across Tamil Nadu
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -121,7 +121,7 @@ export default function ShowcasePage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Explore our completed commercial tensile canopies, residential carports, industrial PEB warehouses, and architectural structures across Tamil Nadu. Swipe through multi-angle views and 3D architectural renders.
+              Explore our tensile canopies, residential carports, industrial PEB frameworks, and architectural structures across Tamil Nadu.
             </motion.p>
 
             <motion.div

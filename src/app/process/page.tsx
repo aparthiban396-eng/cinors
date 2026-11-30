@@ -68,31 +68,31 @@ export default function ProcessPage() {
     },
     {
       step: "04",
-      title: "Weatherproofing Audit, Handover & Lifelong Support",
+      title: "Weatherproofing Audit, Handover & Ongoing Support",
       timeline: "Phase 4",
       icon: <FileText className="w-8 h-8 text-orange-500" />,
-      description: "We perform a comprehensive structural integrity audit, check weld connections, conduct water runoff leak tests, and provide warranty documentation plus scheduled maintenance support.",
+      description: "We perform a comprehensive structural integrity audit, check weld connections, verify water runoff slopes, and provide documentation plus ongoing maintenance guidance.",
       activities: [
         "Full structural bolt torque check and weld visual inspection",
-        "Water-flow gradient testing to verify zero ponding or gutter overflow",
-        "Project handover with warranty and material test certificates",
-        "Lifetime maintenance support, panel servicing & tensile re-tensioning",
+        "Water-flow gradient testing to verify proper drainage and gutter flow",
+        "Project handover with engineering documentation and maintenance guidelines",
+        "Scheduled maintenance support, panel servicing & tensile re-tensioning",
       ],
-      output: "Certified Project Handover & Maintenance Warranty",
+      output: "Completed Project Handover & Maintenance Support",
     },
   ];
 
   const packageDeliverables = [
-    "Certified Structural 2D/3D Engineering Blueprints",
-    "Factory-Fabricated High-Tensile Steel Framework",
+    "Structural 2D/3D Engineering Drawings & Details",
+    "Blueprint-Controlled High-Tensile Steel Framework",
     "Choice of Tensile, PUF, UPVC, Mangalore Tile, Pergola or GI Roofing",
     "IS 875 Wind-Load & Cyclone-Resistant Engineering",
-    "Epoxy Zinc Phosphate Anti-Corrosion Primer & PU Top Coat",
-    "Crane-Assisted On-Site Column & Truss Erection",
+    "Epoxy Zinc Phosphate Anti-Corrosion Primer & Top Coat",
+    "Safe On-Site Column & Framework Erection",
     "Engineered Box Gutters, Flashing & Downspout Integration",
-    "100% Leak-Proof Self-Drilling Fasteners with EPDM Washers",
-    "Dedicated Safety Rigging & Field Supervision",
-    "Direct Maintenance, Repair & Re-Tensioning Support",
+    "EPDM-Washer Sealed Fasteners with Weather Caps",
+    "Dedicated Site Safety & Engineering Supervision",
+    "Ongoing Maintenance, Repair & Re-Tensioning Support",
   ];
 
   return (
@@ -110,7 +110,7 @@ export default function ProcessPage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <Clock className="w-4 h-4 text-orange-500" />
-              Direct Turnkey Execution
+              Engineering-Led Execution
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -127,7 +127,7 @@ export default function ProcessPage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              From structural engineering calculations and factory fabrication to crane-assisted erection and lifelong maintenance — streamlined, transparent, and durable.
+              From structural engineering calculations and blueprint-controlled fabrication to safe on-site erection and scheduled maintenance — disciplined, transparent, and durable.
             </motion.p>
 
             <motion.div

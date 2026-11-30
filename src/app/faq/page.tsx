@@ -31,32 +31,32 @@ export default function FAQPage() {
     {
       category: "General",
       question: "How do I get started with CINORS?",
-      answer: "Getting started is simple! Click 'Book Free Consultation' or submit our online estimate form with your site dimensions and location in Tamil Nadu. Our structural engineering team will review your requirements, recommend the best roofing or steel structure system, and provide a clear turnkey proposal.",
+      answer: "Getting started is simple! Click 'Book Free Consultation' or submit our online estimate form with your site dimensions and location in Tamil Nadu. Our structural engineering team will review your requirements, recommend the best roofing or steel structure system, and provide a clear engineering and execution proposal.",
     },
     {
       category: "General",
-      question: "Do you execute projects across all districts in Tamil Nadu?",
-      answer: "Yes! CINORS directly handles fabrication and on-site crane erection across all 38 districts of Tamil Nadu (Chennai, Coimbatore, Trichy, Madurai, Salem, Tirunelveli, Thanjavur, Hosur, and surrounding regions) with dedicated mobile rigging crews.",
+      question: "Which areas in Tamil Nadu do you cover?",
+      answer: "We provide engineering design and on-site project execution across Tamil Nadu, focusing on major industrial and residential hubs including Chennai, Coimbatore, Trichy, Madurai, Salem, and surrounding regions.",
     },
     {
       category: "General",
-      question: "Do you directly undertake the entire project from start to finish?",
-      answer: "Yes! We eliminate the headache of dealing with multiple sub-contractors by undertaking the whole project directly: structural design, factory fabrication, precision on-site erection, leak-proof waterproofing, and lifelong maintenance.",
+      question: "How does CINORS handle the project from start to finish?",
+      answer: "We provide single-point accountability. Our qualified structural engineers calculate wind loads and connection details to IS codes, oversee blueprint-governed steel fabrication, and coordinate safe on-site erection and handover.",
     },
     {
       category: "General",
-      question: "How many structures has CINORS completed so far?",
-      answer: "We have successfully built over 150+ strong and durable structures across Tamil Nadu, ranging from commercial tensile canopies and vehicle parking bays to large industrial warehouses and residential pergolas.",
+      question: "How many structures has CINORS engineered so far?",
+      answer: "Our engineering team has calculated and designed over 150+ structures across Tamil Nadu, ranging from commercial tensile canopies and vehicle parking bays to industrial sheds and residential pergolas.",
     },
     {
       category: "Roofing",
       question: "What types of roofing systems do you provide?",
-      answer: "We design, fabricate, and install all types of roofing: architectural tensile membrane canopies, traditional Mangalore clay tiles, Galvalume colour-coated GI profile sheets, PUF insulated sandwich panels, multi-layer UPVC anti-corrosive sheets, bespoke pergolas, terracotta ceiling pergolas, and architectural asphalt shingles.",
+      answer: "We engineer and install all major roofing systems: architectural tensile membrane canopies, PUF insulated sandwich panels, multi-layer UPVC anti-corrosive sheets, traditional Mangalore clay tiles, Galvalume GI profile sheets, and steel pergolas.",
     },
     {
       category: "Roofing",
       question: "How durable are tensile fabric roofs in Tamil Nadu's monsoon and winds?",
-      answer: "Our tensile roofs use premium architectural PVDF membranes engineered to Indian Standard IS 875 wind velocity codes. They withstand heavy storms and cyclones, deflect harmful UV radiation, provide 100% waterproof protection, and feature self-cleaning surface coatings.",
+      answer: "Our tensile roofs use premium architectural PVDF membranes engineered to Indian Standard IS 875 wind velocity codes. They withstand monsoon storms, deflect harsh UV radiation, shed rainwater rapidly, and feature self-cleaning top coatings.",
     },
     {
       category: "Roofing",
@@ -66,22 +66,22 @@ export default function FAQPage() {
     {
       category: "Steel Buildings",
       question: "Do you construct commercial and industrial steel warehouses?",
-      answer: "Yes, we engineer, fabricate, and erect Pre-Engineered Buildings (PEB), factory sheds, industrial logistics warehouses, and large-span commercial vehicle parking bays with clear spans up to 40+ meters, gantry crane provisions, and mezzanine decks.",
+      answer: "Yes, we engineer structural drawings and coordinate erection for Pre-Engineered Buildings (PEB), factory sheds, industrial logistics warehouses, and large-span commercial vehicle parking bays with clear spans, gantry crane provisions, and mezzanine decks.",
     },
     {
       category: "Steel Buildings",
       question: "How do you protect steel structures from corrosion and rust?",
-      answer: "All structural steel components undergo mechanical surface preparation / sandblasting, followed by dual-coat epoxy zinc phosphate anti-corrosive primer and polyurethane (PU) or enamel top coating, guaranteeing decades of rust resistance even in coastal Tamil Nadu.",
+      answer: "All structural steel components undergo thorough surface preparation, followed by dual-coat anti-corrosive primer and polyurethane (PU) or enamel top coating, ensuring long-term rust resistance in Tamil Nadu's climate.",
     },
     {
       category: "Turnkey & Maintenance",
       question: "Do you provide repairs and maintenance for existing roofs?",
-      answer: "Yes! We offer dedicated maintenance services including tensile membrane re-tensioning, replacement of rusted or damaged roofing panels, gutter leak waterproofing, structural anti-rust recoating, and structural retrofitting.",
+      answer: "Yes! We offer dedicated structural maintenance services including tensile membrane re-tensioning, replacement of rusted or damaged roofing panels, gutter leak waterproofing, and anti-rust recoating.",
     },
     {
       category: "Turnkey & Maintenance",
       question: "How is pricing calculated for roofing and steel structures?",
-      answer: "Pricing is transparent and based on square footage, required clear span, steel tonnage, and selected roofing material (Tensile, PUF, UPVC, Tile, Pergola, or GI). Contact us with your dimensions for an immediate, all-inclusive quote with zero hidden charges.",
+      answer: "Pricing is transparent and based on square footage, required clear span, steel tonnage, and selected roofing material (Tensile, PUF, UPVC, Tile, Pergola, or GI). Contact us with your dimensions for an immediate, customized estimate.",
     },
   ];
 

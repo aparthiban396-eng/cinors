@@ -29,10 +29,10 @@ export default function ReviewsPage() {
   };
 
   const ratingCategories = [
-    { label: "Fabrication Precision & Weld Quality", rating: "5.0 / 5.0" },
+    { label: "Engineering Design & Calculation Precision", rating: "5.0 / 5.0" },
     { label: "Cyclone & Wind Durability (IS 875)", rating: "5.0 / 5.0" },
-    { label: "On-Time Erection & Project Delivery", rating: "4.9 / 5.0" },
-    { label: "Turnkey Maintenance & Leak-Proof Care", rating: "5.0 / 5.0" },
+    { label: "Technical Support & Coordination", rating: "4.9 / 5.0" },
+    { label: "Drainage Detailing & Maintenance Guidance", rating: "5.0 / 5.0" },
   ];
 
   return (
@@ -67,7 +67,7 @@ export default function ReviewsPage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Read authentic feedback from factory heads, commercial builders, and homeowners whose roofing and steel structures were designed, fabricated, and erected by CINORS.
+              Read feedback from commercial builders, facility managers, and homeowners who relied on CINORS for structural engineering calculations and project execution.
             </motion.p>
 
             <motion.div
@@ -114,7 +114,7 @@ export default function ReviewsPage() {
                       <Star key={i} className="w-6 h-6 text-orange-500 fill-orange-500" />
                     ))}
                   </div>
-                  <p className="text-xs sm:text-sm text-navy-900/60 font-semibold">Based on 150+ Structures Across Tamil Nadu</p>
+                  <p className="text-xs sm:text-sm text-navy-900/60 font-semibold">Based on 150+ Structures Engineered Across Tamil Nadu</p>
                   <div className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" /> <AnimatedCounter value={100} suffix="%" /> Recommendation Rate
                   </div>
