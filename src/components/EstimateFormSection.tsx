@@ -99,12 +99,12 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
               Get Your <span className="text-orange-500">Roofing &amp; Steel</span><br />Project Estimate — Today
             </h2>
             <p className="text-navy-200/65 text-sm sm:text-base leading-relaxed mb-8 max-w-md">
-              Share your project dimensions and site requirements. Our team directly undertakes complete design, fabrication, erection, and lifelong maintenance across Tamil Nadu.
+              Share your project dimensions and site requirements. Our structural engineering team provides complete design, blueprint-governed fabrication coordination, and on-site erection across Tamil Nadu.
             </p>
             <div className="space-y-3.5">
               {[
-                "150+ Strong & Durable Structures Built",
-                "Direct Turnkey: Design, Fabrication & Erection",
+                "150+ Structures Engineered Across Tamil Nadu",
+                "IS 875 & IS 800 Engineering Calculations",
                 "Tensile, Mangalore Tile, PUF, UPVC, Pergolas",
                 "Residential, Commercial & Industrial Projects",
               ].map((item) => (

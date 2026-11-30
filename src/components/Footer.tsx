@@ -15,11 +15,11 @@ export default function Footer() {
               <Image src="/images/cinors-logo.png" alt="CINORS Logo" fill className="object-contain brightness-0 invert" />
             </Link>
             <p className="text-xs text-navy-200/65 leading-relaxed max-w-sm">
-              Turnkey roofing &amp; structural steel construction firm. Over 150+ durable structures completed across Tamil Nadu. Directly undertaking complete projects: design, shop fabrication, on-site erection, maintenance, and repair for residential, commercial, and industrial sectors.
+              Structural engineering and roofing construction firm. Over 150+ structures engineered across Tamil Nadu. Bridging engineering calculations to blueprint-governed steel fabrication, on-site erection, and maintenance.
             </p>
             <div className="pt-2 flex items-center gap-3 text-xs text-orange-400 font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Serving All 38 Districts of Tamil Nadu
+              Serving Key Hubs Across Tamil Nadu
             </div>
           </div>
 
