@@ -851,7 +851,7 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-6">
             <div>
               <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-                Completed Projects
+                Engineered Projects
               </h2>
               <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
                 Roofing, Steel &amp; Architectural Showcase
