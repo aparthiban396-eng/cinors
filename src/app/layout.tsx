@@ -60,7 +60,7 @@ const jsonLd = {
   "image": "https://cinors.in/images/tensile-canopy-hero.jpg",
   "description": "Structural engineer-led tensile roofing, steel structure design, fabrication coordination, and on-site erection across Chennai and Tamil Nadu.",
   "url": "https://cinors.in",
-  "telephone": "+91-8248768635",
+  "telephone": "+91-9445095570",
   "email": "contact@cinors.in",
   "areaServed": [
     {

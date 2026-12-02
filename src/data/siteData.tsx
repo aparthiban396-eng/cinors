@@ -24,13 +24,13 @@ import {
 
 export const siteConfig = {
   name: "CINORS",
-  phone: "8248768635",
-  formattedPhone: "+91 82487 68635",
+  phone: "9445095570",
+  formattedPhone: "+91 94450 95570",
   email: "contact@cinors.in",
   office: "Tamil Nadu, Serving All Districts",
   getWhatsAppUrl: (msg?: string) => {
     const text = msg || "Hi CINORS, I would like to get a free consultation and quote for my roofing / steel structure project.";
-    return `https://wa.me/918248768635?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/919445095570?text=${encodeURIComponent(text)}`;
   },
 };
 
