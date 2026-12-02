@@ -96,6 +96,10 @@ const jsonLd = {
     "Structural Steel Fabrication",
     "All-Weather Roofing Systems"
   ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61596786736859",
+    "https://www.instagram.com/cinorsstructures/"
+  ],
   "priceRange": "$$"
 };
 

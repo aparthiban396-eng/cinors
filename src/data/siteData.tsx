@@ -28,6 +28,10 @@ export const siteConfig = {
   formattedPhone: "+91 94450 95570",
   email: "contact@cinors.in",
   office: "Tamil Nadu, Serving All Districts",
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61596786736859",
+    instagram: "https://www.instagram.com/cinorsstructures/",
+  },
   getWhatsAppUrl: (msg?: string) => {
     const text = msg || "Hi CINORS, I would like to get a free consultation and quote for my roofing / steel structure project.";
     return `https://wa.me/919445095570?text=${encodeURIComponent(text)}`;
