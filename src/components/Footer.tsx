@@ -88,7 +88,7 @@ export default function Footer() {
               <li><Link href="/services/#all-weather" className="hover:text-orange-400 transition-colors">PUF &amp; UPVC Insulated Roofing</Link></li>
               <li><Link href="/services/#all-weather" className="hover:text-orange-400 transition-colors">Mangalore Tile &amp; Shingles Roofing</Link></li>
               <li><Link href="/services/#pergolas" className="hover:text-orange-400 transition-colors">Terracotta Pergolas &amp; Patio Roofs</Link></li>
-              <li><Link href="/services/#fabrication" className="hover:text-orange-400 transition-colors">Steel Fabrication &amp; Crane Erection</Link></li>
+              <li><Link href="/services/#fabrication" className="hover:text-orange-400 transition-colors">Structural Fabrication &amp; Erection</Link></li>
               <li><Link href="/services/#maintenance" className="hover:text-orange-400 transition-colors">Roof Maintenance &amp; Leak Repairs</Link></li>
             </ul>
           </div>
@@ -119,8 +119,12 @@ export default function Footer() {
 
         <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-navy-200/40 font-semibold">
           <p>&copy; {new Date().getFullYear()} CINORS. All Rights Reserved.</p>
-          <div className="flex gap-4">
-            <span className="text-orange-500/70">Turnkey Steel &amp; Roofing Construction Firm</span>
+          <div className="flex flex-wrap justify-center gap-4">
+            <span className="text-orange-500/70">Engineering-Led Steel &amp; Roofing Firm</span>
+            <span>•</span>
+            <Link href="/privacy-policy/" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <span>•</span>
+            <Link href="/terms/" className="hover:text-white transition-colors">Terms</Link>
             <span>•</span>
             <Link href="/faq/" className="hover:text-white transition-colors">FAQ</Link>
             <span>•</span>

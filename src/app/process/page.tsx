@@ -29,38 +29,38 @@ export default function ProcessPage() {
       title: "Site Assessment & Structural Engineering Design",
       timeline: "Phase 1",
       icon: <Compass className="w-8 h-8 text-orange-500" />,
-      description: "We analyze your site dimensions, ground soil conditions, required clear spans, and wind load exposure. Our structural team models high-tensile steel frames and roofing geometries in certified 2D and 3D.",
+      description: "We analyze your site dimensions, ground conditions, required clear spans, and wind load exposure. Our structural team models high-tensile steel frames and roofing geometries in detailed 2D and 3D.",
       activities: [
         "Site span, clearance height & functional load analysis",
         "Wind speed & cyclone load calculations adhering to IS 875 & IS 800",
         "Foundation footing & anchor bolt baseplate detailing",
         "Roofing material selection (Tensile, PUF, UPVC, Tile, Pergola, GI)",
       ],
-      output: "Certified 2D & 3D Structural Engineering Blueprints",
+      output: "Detailed 2D & 3D Structural Engineering Drawings",
     },
     {
       step: "02",
-      title: "Precision In-House Factory Fabrication",
+      title: "Blueprint-Governed Structural Fabrication",
       timeline: "Phase 2",
       icon: <Layers className="w-8 h-8 text-orange-500" />,
-      description: "Your structural steel components are manufactured inside our dedicated workshop under strict quality control. Columns, rafters, trusses, and purlins are cut, welded, and anti-corrosion coated.",
+      description: "Structural steel components are fabricated under engineering oversight strictly matching our design drawings. Columns, rafters, trusses, and purlins are cut, welded, and anti-corrosion coated.",
       activities: [
-        "CNC profile plate cutting and precision hole drilling",
-        "Certified MIG and ARC structural joint welding",
-        "Mechanical sandblasting & dual-coat epoxy zinc phosphate primer application",
+        "Precision steel cutting and bolt-hole plate detailing",
+        "Structural welding inspected against IS 800 benchmarks",
+        "Mechanical surface prep & dual-coat anti-corrosive primer application",
         "Quality control inspection & dimension tolerance verification",
       ],
-      output: "Factory-Finished Structural Steel Ready for Site Delivery",
+      output: "Verified Structural Steel Ready for Site Erection",
     },
     {
       step: "03",
-      title: "On-Site Crane Erection & Roofing Installation",
+      title: "Supervised On-Site Erection & Roofing Installation",
       timeline: "Phase 3",
       icon: <Home className="w-8 h-8 text-orange-500" />,
-      description: "Our certified rigging and erection crew mobilizes to your site. With mobile cranes, we anchor steel columns, hoist roof trusses, torque connection bolts, and install the roofing system.",
+      description: "Coordinated rigging and erection teams mobilize to your site under engineering oversight to anchor steel columns, lift trusses, torque connection bolts, and install the roofing system.",
       activities: [
         "Foundation bolt setting & precision column plumb alignment",
-        "Crane-assisted truss lifting and purlin grid assembly",
+        "Coordinated truss lifting and purlin grid assembly",
         "Installation of roofing panels / tensile membrane with storm-safe fixings",
         "Heavy-duty box gutters, flashing, barge boards & ridge sealing",
       ],
@@ -225,7 +225,7 @@ export default function ProcessPage() {
                 Complete Deliverables
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950 mb-4">
-                What&apos;s Inside Your Blueprint Package
+                What&apos;s Included in Your Engineering &amp; Execution Scope
               </h2>
               <motion.div
                 initial={{ width: 0 }}
@@ -235,7 +235,7 @@ export default function ProcessPage() {
                 className="h-1 bg-orange-500 mx-auto mt-2 mb-4"
               />
               <p className="text-navy-900/60 text-sm sm:text-base">
-                You receive high-resolution, print-ready A3/A4 digital drawings formatted for clear understanding by masons, civil engineers, and local authorities.
+                You receive clear, print-ready structural drawings and detailing formatted for accurate execution by fabricators, site engineers, and erection crews.
               </p>
             </div>
 
@@ -273,7 +273,7 @@ export default function ProcessPage() {
                   What Information Do We Need From You?
                 </h3>
                 <p className="text-navy-200/60 text-sm">
-                  To prepare your blueprint swiftly, have these details ready when contacting us:
+                  To prepare your structural estimate and layout swiftly, share these details when contacting us:
                 </p>
               </div>
 

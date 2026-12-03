@@ -30,61 +30,61 @@ export default function ServicesPage() {
       title: "Architectural Tensile Roofing & Canopies",
       badge: "PVDF All-Weather Membrane",
       subtitle: "Iconic, lightweight shelter for carports, rooftop cafes, stadiums & commercial entrances",
-      description: "Custom-engineered architectural tensile fabric structures designed to span large open areas without cumbersome internal columns. Using European PVDF membranes and high-tensile steel frames, our tensile roofs deflect UV heat, withstand extreme wind gusts, and provide 100% waterproof protection.",
+      description: "Custom-engineered architectural tensile fabric structures designed to span large open areas without cumbersome internal columns. Using quality architectural PVDF membranes and high-tensile steel frames, our tensile roofs deflect UV heat, withstand high wind gusts, and provide reliable weather protection.",
       deliverables: [
         "3D membrane form-finding & non-linear wind-load structural analysis",
         "Tubular steel mast, boom & cantilever truss engineering",
         "High-tensile stainless steel tie-back cables & tension rigging hardware",
         "Self-cleaning PVDF membrane (waterproof, UV-resistant, flame-retardant)",
         "Perimeter water runoff gutters & rainwater deflection management",
-        "Complete crane-assisted installation & post-monsoon re-tensioning checks",
+        "Coordinated installation & post-monsoon re-tensioning checks",
       ],
       idealFor: "Commercial car parking bays, apartment stilt driveways, rooftop cafes, entrance porticos, stadium seating, and walkways.",
     },
     {
       id: "warehouses",
       icon: <FileText className="w-10 h-10 text-orange-500" />,
-      title: "Steel Buildings, Warehouses & Factory Sheds",
+      title: "Steel Buildings, Warehouses & Industrial Sheds",
       badge: "Heavy PEB Engineering",
-      subtitle: "Pre-Engineered Buildings built for maximum clear spans and heavy industrial use",
-      description: "Turnkey design, fabrication, and erection of industrial steel warehouses, manufacturing plants, logistics hubs, and commercial storage sheds. We engineer clear spans up to 40+ meters with integrated gantry crane provisions, mezzanine floors, and optimized ventilation.",
+      subtitle: "Pre-Engineered Buildings engineered for wide clear spans and heavy industrial use",
+      description: "Engineering design, blueprint-governed fabrication, and site erection of industrial steel warehouses, manufacturing plants, logistics hubs, and commercial storage sheds with wide clear spans, gantry crane provisions, mezzanine decks, and optimized ventilation.",
       deliverables: [
         "Primary steel portal frame & tapered built-up column engineering (IS 800 standards)",
         "Cold-formed Z & C secondary purlin grids with sag-rod bracings",
         "Heavy baseplate connection detailing with high-strength anchor bolts",
         "Galvalume / Pre-coated profile wall cladding & roof sheet installation",
         "Ridge ventilators, turbo vents & polycarbonate daylight strip panels",
-        "Crane beam runway design & structural stability certification",
+        "Crane beam runway design & structural stability calculations",
       ],
-      idealFor: "Logistics parks, manufacturing factories, rice mills, cold storages, workshops, and commercial showrooms.",
+      idealFor: "Logistics parks, manufacturing facilities, rice mills, cold storages, workshops, and commercial showrooms.",
     },
     {
       id: "all-weather",
       icon: <Home className="w-10 h-10 text-orange-500" />,
       title: "All-Weather Roofing Systems (PUF, UPVC, Tile, Shingles & GI)",
       badge: "Residential, Commercial & Industrial",
-      subtitle: "Thermal insulation, classic aesthetics, and heavy monsoon weatherproofing",
-      description: "From heat-insulated factory roofs to heritage villa rooftops, we supply and install all major roofing finishes. Choose PUF sandwich panels for 8-10°C interior heat reduction, UPVC for chemical/corrosion resistance, classic Mangalore tiles for traditional charm, or architectural asphalt shingles.",
+      subtitle: "Thermal insulation, classic aesthetics, and monsoon weatherproofing",
+      description: "From heat-insulated industrial roofs to residential rooftops, we engineer and coordinate major roofing finishes. Choose PUF sandwich panels for significant interior heat reduction, UPVC for chemical/corrosion resistance, classic Mangalore tiles, or architectural asphalt shingles.",
       deliverables: [
         "PUF / Rockwool insulated sandwich panels (30mm - 100mm core) for thermal comfort",
         "Multi-layer UPVC anti-corrosive roofing sheets for chemical & coastal zones",
         "Traditional Mangalore clay tiles with structural sub-framing and waterproofing",
         "High-grade architectural asphalt shingles with underlayment membranes",
         "Galvalume colour-coated GI profile sheets (0.45mm - 0.60mm thickness)",
-        "Flashing, barge boards, valley gutters, and leak-proof self-drilling fastener caps",
+        "Flashing, barge boards, valley gutters, and EPDM-sealed self-drilling fastener caps",
       ],
       idealFor: "Industrial facilities, residential bungalows, farmhouses, terrace sit-outs, and commercial resorts.",
     },
     {
       id: "pergolas",
       icon: <ArrowUpRight className="w-10 h-10 text-orange-500" />,
-      title: "Pergolas, Terracotta Structures & Patio Living Covers",
+      title: "Pergolas, Terracotta Structures & Patio Covers",
       badge: "Bespoke Architectural Style",
       subtitle: "Elevate outdoor sit-outs, terrace gardens, and courtyards",
-      description: "Transform open terraces, balconies, and garden lawns into shaded luxury living spaces. We fabricate contemporary hollow steel section pergolas with wood-grain powder coating, traditional terracotta clay tile pergolas, glass/polycarbonate canopies, and weather-tight patio roofs.",
+      description: "Transform open terraces, balconies, and garden lawns into shaded functional spaces. We engineer and coordinate contemporary hollow steel section pergolas with wood-grain powder coating, traditional terracotta clay tile pergolas, glass/polycarbonate canopies, and weather-resistant patio roofs.",
       deliverables: [
         "Custom steel SHS/RHS box section pergola framework with concealed joints",
-        "Traditional interlocking terracotta ceiling tiles with leak-proof flashing",
+        "Traditional interlocking terracotta ceiling tiles with weather-sealed flashing",
         "UV-coated multiwall or solid polycarbonate skylight sheet integration",
         "Wood-finish sublimated aluminium / ACP cladding options",
         "Integrated warm LED strip light channels & fan electrical conduits",
@@ -142,7 +142,7 @@ export default function ServicesPage() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-            Turnkey Roofing &amp; Steel Construction
+            Engineering-Led Roofing &amp; Steel Construction
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
@@ -227,7 +227,7 @@ export default function ServicesPage() {
                   </p>
                   <div className="pt-2">
                     <span className="text-xs font-bold text-navy-950 block mb-1 uppercase tracking-wider">
-                      Recommended Plot Scope:
+                      Recommended Applications:
                     </span>
                     <p className="text-xs text-navy-900/60 font-medium">
                       {service.idealFor}
@@ -277,7 +277,7 @@ export default function ServicesPage() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">Structural Engineering Standards</h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
-              Why Turnkey Steel &amp; Roofing Construction Saves You Lakhs
+              Why Engineering-Led Steel &amp; Roofing Construction Saves Money Long-Term
             </h3>
             <motion.div
               initial={{ width: 0 }}

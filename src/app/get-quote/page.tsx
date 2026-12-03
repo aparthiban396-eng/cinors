@@ -22,7 +22,7 @@ export default function GetQuotePage() {
       size: "20ft × 30ft",
       area: "600 sq.ft",
       type: "Residential Carport / Patio Canopy",
-      features: "Tensile membrane canopy, modern flat-roof steel carport, or terracotta pergola outdoor living roof.",
+      features: "Tensile membrane canopy, modern flat-roof steel carport, or terracotta pergola outdoor roof.",
     },
     {
       size: "40ft × 60ft",
@@ -33,14 +33,14 @@ export default function GetQuotePage() {
     {
       size: "80ft × 150ft",
       area: "12,000 sq.ft",
-      type: "Industrial Warehouse / Factory Shed",
+      type: "Industrial Warehouse / Storage Shed",
       features: "Heavy structural steel framing, clear portal frames, gantry crane beams, and PUF insulated panel roofing.",
     },
     {
       size: "Custom / Any Span",
       area: "Any Dimension",
       type: "Bespoke Engineering & Retrofit",
-      features: "Mangalore tiles, architectural shingles, skylights, or complete structural re-roofing and leak maintenance.",
+      features: "Mangalore tiles, architectural shingles, skylights, or structural re-roofing and drainage maintenance.",
     },
   ];
 
@@ -48,7 +48,7 @@ export default function GetQuotePage() {
     {
       step: "1",
       title: "Structural Scoping Review",
-      desc: "Within 2 hours, a senior structural engineer reviews your dimensions, site wind zone, and roofing preferences.",
+      desc: "Within 24 hours, a structural engineer reviews your dimensions, site wind zone, and roofing preferences.",
     },
     {
       step: "2",
@@ -57,8 +57,8 @@ export default function GetQuotePage() {
     },
     {
       step: "3",
-      title: "Transparent Turnkey Quotation",
-      desc: "You receive an exact, all-inclusive quote covering design, factory fabrication, crane erection, and warranty.",
+      title: "Itemized Engineering & Execution Quote",
+      desc: "You receive a clear, itemized quotation covering structural engineering scope, fabrication materials, and on-site installation.",
     },
   ];
 
@@ -77,7 +77,7 @@ export default function GetQuotePage() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-widest mb-5"
             >
               <Calculator className="w-4 h-4 text-orange-500" />
-              100% Free &amp; Transparent Quotation
+              Free Consultation &amp; Itemized Quotation
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
@@ -94,7 +94,7 @@ export default function GetQuotePage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Calculate the estimated turnkey construction cost for your residential, commercial, or industrial roofing project across Tamil Nadu. Fast response with zero obligations.
+              Request an engineering-backed cost estimate for your residential, commercial, or industrial roofing project across Tamil Nadu. Clear technical guidance with zero obligation.
             </motion.p>
 
             <motion.div
@@ -175,7 +175,7 @@ export default function GetQuotePage() {
                 Structure Reference
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950 mb-4">
-                Popular Structure Dimensions We Build
+                Typical Structure Dimensions We Engineer
               </h2>
               <motion.div
                 initial={{ width: 0 }}

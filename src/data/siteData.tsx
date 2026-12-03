@@ -27,7 +27,7 @@ export const siteConfig = {
   phone: "9445095570",
   formattedPhone: "+91 94450 95570",
   email: "contact@cinors.in",
-  office: "Tamil Nadu, Serving All Districts",
+  office: "Chennai & Key Hubs Across Tamil Nadu",
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61596786736859",
     instagram: "https://www.instagram.com/cinorsstructures/",
@@ -313,7 +313,7 @@ export const faqs: FAQItem[] = [
   {
     category: "Engineering to Execution",
     question: "How is CINORS different from a local fabrication contractor?",
-    answer: "Most local fabricators build using thumb-rules without wind load analysis or structural connection calculations. At CINORS, every project is planned and calculated by qualified structural engineers to Indian Standards (IS 875 & IS 800) before fabrication begins, guaranteeing safety, weather resistance, and proper water drainage.",
+    answer: "Most local fabricators build using thumb-rules without wind load analysis or structural connection calculations. At CINORS, every project is planned and calculated by qualified structural engineers to Indian Standards (IS 875 & IS 800) before fabrication begins, engineered for structural safety, weather resistance, and proper water drainage.",
   },
   {
     category: "Steel Buildings & Warehouses",

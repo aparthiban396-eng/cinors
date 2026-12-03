@@ -166,7 +166,7 @@ export default function WhyUsPage() {
                 className="h-1 bg-orange-500 mx-auto mt-2 mb-4"
               />
               <p className="text-navy-900/60 text-sm sm:text-base">
-                Every drawing that leaves our studio passes rigorous engineering and architectural checks to guarantee practical construction on your plot.
+                Every structural layout undergoes rigorous engineering calculations to ensure practical, code-compliant execution on your site.
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export default function WhyUsPage() {
                 Critical Comparison
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950 mb-4">
-                Local Uncertified Fabricators vs. CINORS Turnkey Engineering
+                Thumb-Rule Local Fabricators vs. CINORS Structural Engineering
               </h2>
               <motion.div
                 initial={{ width: 0 }}
@@ -212,7 +212,7 @@ export default function WhyUsPage() {
                 className="h-1 bg-orange-500 mx-auto mt-2 mb-4"
               />
               <p className="text-navy-900/60 text-sm sm:text-base">
-                A single structural shortcut during fabrication or anchoring can cause catastrophic storm damage or persistent roof leaks. See how turnkey engineering protects your project.
+                A single structural shortcut during fabrication or anchoring can cause severe storm damage or persistent roof leaks. See how disciplined engineering protects your project.
               </p>
             </div>
 

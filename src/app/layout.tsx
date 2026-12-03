@@ -15,8 +15,15 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Tensile Roofing & Steel Structures in Chennai & Tamil Nadu | CINORS",
+  metadataBase: new URL("https://www.cinors.in"),
+  title: {
+    default: "Tensile Roofing & Steel Structures in Chennai & Tamil Nadu | CINORS",
+    template: "%s | CINORS",
+  },
   description: "Structural engineer-led tensile roofing, canopy fabrication, and steel structure erection across Chennai and Tamil Nadu. 150+ structures engineered to IS standards. Get a free project estimate.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Tensile Roofing in Chennai",
     "Tensile Structure Manufacturers in Chennai",
@@ -40,16 +47,37 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "Tensile Roofing & Steel Structures in Tamil Nadu | CINORS",
-    description: "150+ structures engineered to IS standards. Direct engineering-led tensile canopy design, steel fabrication, and on-site erection across Tamil Nadu.",
-    url: "https://cinors.in",
+    title: "Tensile Roofing & Steel Structures in Chennai & Tamil Nadu | CINORS",
+    description: "150+ structures engineered to IS standards. Engineering-led tensile canopy design, blueprint-governed steel fabrication, and on-site erection across Tamil Nadu.",
+    url: "https://www.cinors.in",
     siteName: "CINORS",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/tensile-canopy-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Cantilever Tensile Carport Canopy Engineered by CINORS",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tensile Roofing & Steel Structures in Chennai & Tamil Nadu | CINORS",
+    description: "150+ structures engineered to IS standards across Tamil Nadu. Tensile canopies, PEB steel sheds & specialized roofing.",
+    images: ["/images/tensile-canopy-hero.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -57,9 +85,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "CINORS",
-  "image": "https://cinors.in/images/tensile-canopy-hero.jpg",
-  "description": "Structural engineer-led tensile roofing, steel structure design, fabrication coordination, and on-site erection across Chennai and Tamil Nadu.",
-  "url": "https://cinors.in",
+  "image": "https://www.cinors.in/images/tensile-canopy-hero.jpg",
+  "description": "Structural engineer-led tensile roofing, steel structure design, blueprint-governed fabrication, and on-site erection across Chennai and Tamil Nadu.",
+  "url": "https://www.cinors.in",
   "telephone": "+91-9445095570",
   "email": "contact@cinors.in",
   "areaServed": [

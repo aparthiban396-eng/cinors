@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle, ArrowRight, Loader2 } from "lucide-react";
 
@@ -20,7 +21,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     email: "",
     location: "",
     plotSize: "",
-    service: "Turnkey Steel & Roofing Project",
+    service: "Complete Steel & Roofing (Design + Execution)",
     stage: "Planning & Estimating",
   });
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -40,8 +41,8 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
           name: formData.name,
           phone: formData.phone,
           email: formData.email || "Not provided",
-          "Plot Location": formData.location,
-          "Plot Dimensions": formData.plotSize || "Not specified",
+          "Site Location": formData.location,
+          "Approx. Dimensions / Span": formData.plotSize || "Not specified",
           "Service Required": formData.service,
           "Current Stage": formData.stage,
           botcheck: "",
@@ -63,7 +64,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     onClose();
     setTimeout(() => {
       setStatus("idle");
-      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Turnkey Steel & Roofing Project", stage: "Planning & Estimating" });
+      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Complete Steel & Roofing (Design + Execution)", stage: "Planning & Estimating" });
     }, 400);
   };
 
@@ -105,7 +106,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                 </div>
                 <h3 className="text-2xl font-black text-navy-950 mb-2">Request Received!</h3>
                 <p className="text-sm text-navy-900/60 leading-relaxed mb-2">
-                  Thank you, <strong>{formData.name}</strong>. Our engineering team will review your plot details and contact you at <strong>{formData.phone}</strong> within 24 hours.
+                  Thank you, <strong>{formData.name}</strong>. Our engineering team will review your site details and contact you at <strong>{formData.phone}</strong> within 24 hours.
                 </p>
                 <p className="text-xs text-navy-900/40 mb-6">
                   A confirmation has been sent to our team at contact@cinors.in
@@ -128,7 +129,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                     Plan Your Roofing &amp; Steel Project
                   </h4>
                   <p className="text-xs text-navy-900/55 mt-1.5 leading-relaxed">
-                    Share your requirements — our structural engineers and fabrication team will connect with you within 24 hours.
+                    Share your requirements — our structural engineering team will connect with you within 24 hours.
                   </p>
                 </div>
 
@@ -189,20 +190,20 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                        Plot Location *
+                        Site / City Location *
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.location}
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        placeholder="e.g. Trichy / Madurai"
+                        placeholder="e.g. Chennai / Coimbatore"
                         className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-navy-900 uppercase tracking-wider mb-1.5">
-                        Plot Dimensions
+                        Approx. Dimensions / Span
                       </label>
                       <input
                         type="text"
@@ -224,7 +225,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                       className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 text-navy-950"
                     >
                       {[
-                        "Turnkey Steel & Roofing Project",
+                        "Complete Steel & Roofing (Design + Execution)",
                         "Tensile Roofing & Carport Canopy",
                         "Steel Warehouse / Industrial Shed",
                         "PUF Insulated Panel Roofing",
@@ -233,7 +234,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                         "Pergola & Terracotta Structure",
                         "Structural Steel Fabrication & Erection",
                         "Roof Maintenance & Leak Repair",
-                        "Architectural & Structural Design"
+                        "Structural Engineering Design"
                       ].map(s => (
                         <option key={s} value={s}>{s}</option>
                       ))}
@@ -278,7 +279,8 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   </button>
 
                   <p className="text-center text-[10px] text-navy-900/40 leading-relaxed">
-                    Your details are sent securely to contact@cinors.in. We never share your information.
+                    Your details are sent securely to contact@cinors.in. Read our{" "}
+                    <Link href="/privacy-policy/" onClick={handleClose} className="underline hover:text-orange-500">Privacy Policy</Link>.
                   </p>
                 </form>
               </div>

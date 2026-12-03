@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Loader2, CheckCircle, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/siteData";
@@ -20,7 +21,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
     email: "",
     location: "",
     plotSize: "",
-    service: "Turnkey Steel & Roofing Project",
+    service: "Complete Steel & Roofing (Design + Execution)",
     stage: "Planning & Estimating",
   });
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -40,8 +41,8 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
           name: formData.name,
           phone: formData.phone,
           email: formData.email || "Not provided",
-          "Plot Location": formData.location,
-          "Plot Dimensions": formData.plotSize || "Not specified",
+          "Site Location": formData.location,
+          "Approx. Dimensions / Span": formData.plotSize || "Not specified",
           "Service Required": formData.service,
           "Current Stage": formData.stage,
           botcheck: "",
@@ -93,7 +94,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
           >
             <span className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[11px] font-black uppercase tracking-widest px-4 py-2 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              100% Free Consultation
+              Free Engineering Consultation
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-5">
               Get Your <span className="text-orange-500">Roofing &amp; Steel</span><br />Project Estimate — Today
@@ -172,7 +173,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                   <button
                     onClick={() => {
                       setStatus("idle");
-                      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Turnkey Steel & Roofing Project", stage: "Planning & Estimating" });
+                      setFormData({ name: "", phone: "", email: "", location: "", plotSize: "", service: "Complete Steel & Roofing (Design + Execution)", stage: "Planning & Estimating" });
                     }}
                     className="mt-6 px-5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all"
                   >
@@ -215,8 +216,8 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                       />
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
-                      {field("Plot Location *", "location", "text", "e.g. Trichy / Madurai")}
-                      {field("Plot Dimensions", "plotSize", "text", "e.g. 30×40 ft")}
+                      {field("Site / City Location *", "location", "text", "e.g. Chennai / Coimbatore")}
+                      {field("Approx. Dimensions / Span", "plotSize", "text", "e.g. 30×40 ft")}
                     </div>
                     <div>
                       <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">Structure / Roofing Service Required</label>
@@ -226,7 +227,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                         className="w-full bg-navy-950 border border-white/10 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2.5 text-sm text-white outline-none transition-all"
                       >
                         {[
-                          "Turnkey Steel & Roofing Project",
+                          "Complete Steel & Roofing (Design + Execution)",
                           "Tensile Roofing & Carport Canopy",
                           "Steel Warehouse / Industrial Shed",
                           "PUF Insulated Panel Roofing",
@@ -235,7 +236,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                           "Pergola & Terracotta Structure",
                           "Structural Steel Fabrication & Erection",
                           "Roof Maintenance & Leak Repair",
-                          "Architectural & Structural Design"
+                          "Structural Engineering Design"
                         ].map(s => (
                           <option key={s} value={s}>{s}</option>
                         ))}
@@ -273,7 +274,8 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                     </button>
 
                     <p className="text-center text-[10px] text-white/25 pt-1 leading-relaxed">
-                      Your details are sent securely to contact@cinors.in. We never share your information with third parties.
+                      Your details are sent securely to contact@cinors.in. Read our{" "}
+                      <Link href="/privacy-policy/" className="underline hover:text-orange-400">Privacy Policy</Link>.
                     </p>
                   </form>
                 </>

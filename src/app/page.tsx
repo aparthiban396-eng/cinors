@@ -46,7 +46,7 @@ export default function HomePage() {
     email: "",
     location: "",
     plotSize: "",
-    service: "Turnkey Steel & Roofing Project",
+    service: "Complete Steel & Roofing (Design + Execution)",
     stage: "Planning & Estimating",
   });
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -74,8 +74,8 @@ export default function HomePage() {
           name: heroFormData.name,
           phone: heroFormData.phone,
           email: heroFormData.email || "Not provided",
-          "Plot Location": heroFormData.location,
-          "Plot Dimensions": heroFormData.plotSize || "Not specified",
+          "Site Location": heroFormData.location,
+          "Approx. Dimensions / Span": heroFormData.plotSize || "Not specified",
           "Service Required": heroFormData.service,
           "Current Stage": heroFormData.stage,
           botcheck: "",
@@ -333,7 +333,7 @@ export default function HomePage() {
                         email: "",
                         location: "",
                         plotSize: "",
-                        service: "Turnkey Steel & Roofing Project",
+                        service: "Complete Steel & Roofing (Design + Execution)",
                         stage: "Planning & Estimating",
                       });
                     }}
@@ -347,7 +347,7 @@ export default function HomePage() {
                   <div className="flex items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
                     <div>
                       <span className="text-[10px] font-black uppercase text-orange-500 tracking-wider block">
-                        Instant Response • Free Site Visit
+                        Free Estimate • Fast Engineering Review
                       </span>
                       <h3 className="text-xl sm:text-2xl font-black text-navy-950 tracking-tight">
                         Request Free Estimate
@@ -415,12 +415,12 @@ export default function HomePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                          Plot Location *
+                          Site / City Location *
                         </label>
                         <input
                           type="text"
                           required
-                          placeholder="e.g. Trichy / Madurai"
+                          placeholder="e.g. Chennai / Coimbatore"
                           value={heroFormData.location}
                           onChange={(e) => setHeroFormData({ ...heroFormData, location: e.target.value })}
                           className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 placeholder-navy-900/40 outline-none transition-all"
@@ -428,7 +428,7 @@ export default function HomePage() {
                       </div>
                       <div>
                         <label className="block text-[11px] font-bold text-navy-950 uppercase tracking-wider mb-1">
-                          Plot Dimensions
+                          Approx. Dimensions / Span
                         </label>
                         <input
                           type="text"
@@ -450,7 +450,7 @@ export default function HomePage() {
                         className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white focus:ring-1 focus:ring-orange-500/20 rounded-lg px-3.5 py-2 text-sm text-navy-950 outline-none transition-all"
                       >
                         {[
-                          "Turnkey Steel & Roofing Project",
+                          "Complete Steel & Roofing (Design + Execution)",
                           "Tensile Roofing & Carport Canopy",
                           "Steel Warehouse / Industrial Shed",
                           "PUF Insulated Panel Roofing",
@@ -459,7 +459,7 @@ export default function HomePage() {
                           "Pergola & Terracotta Structure",
                           "Structural Steel Fabrication & Erection",
                           "Roof Maintenance & Leak Repair",
-                          "Architectural & Structural Design"
+                          "Structural Engineering Design"
                         ].map(s => (
                           <option key={s} value={s}>{s}</option>
                         ))}
@@ -503,7 +503,8 @@ export default function HomePage() {
                     </button>
 
                     <p className="text-center text-[10px] text-navy-900/40 pt-1 leading-relaxed">
-                      Your details are sent securely to contact@cinors.in. We never share your information with third parties.
+                      Your details are sent securely to contact@cinors.in. Read our{" "}
+                      <Link href="/privacy-policy/" className="underline hover:text-orange-500">Privacy Policy</Link>.
                     </p>
                   </form>
                 </>
@@ -571,7 +572,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Turnkey Execution
+              Integrated Services
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
               Roofing, Steel Fabrication &amp; Erection Services
@@ -667,7 +668,7 @@ export default function HomePage() {
                   Critical Risks of Unplanned Fabrication
                 </h4>
                 <p className="text-xs sm:text-sm text-navy-900/70 mb-6 leading-relaxed">
-                  Building without certified structural load engineering leads to joint fatigue, roof detachment, water damage, and costly reworks.
+                  Building without proper structural load engineering leads to joint fatigue, roof detachment, water damage, and costly reworks.
                 </p>
                 <div className="space-y-3.5">
                   {[
@@ -791,7 +792,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-xs font-black uppercase text-orange-500 tracking-widest mb-3">
-              Turnkey 4 Steps
+              4-Stage Workflow
             </h2>
             <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy-950">
               How We Deliver Your Project
@@ -804,7 +805,7 @@ export default function HomePage() {
               className="h-1 bg-orange-500 mx-auto mt-4"
             />
             <p className="text-navy-900/60 mt-4 text-sm sm:text-base">
-              A proven, transparent workflow from initial site engineering to factory fabrication, crane erection, and handover.
+              A structured workflow from site engineering calculations to blueprint-governed fabrication, safe erection, and handover.
             </p>
           </div>
 

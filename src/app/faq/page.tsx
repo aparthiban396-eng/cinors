@@ -19,7 +19,7 @@ import { siteConfig } from "@/data/siteData";
 interface ExtendedFAQ {
   question: string;
   answer: string;
-  category: "General" | "Roofing" | "Steel Buildings" | "Turnkey & Maintenance";
+  category: "General" | "Roofing" | "Steel Buildings" | "Execution & Maintenance";
 }
 
 export default function FAQPage() {
@@ -74,18 +74,18 @@ export default function FAQPage() {
       answer: "All structural steel components undergo thorough surface preparation, followed by dual-coat anti-corrosive primer and polyurethane (PU) or enamel top coating, ensuring long-term rust resistance in Tamil Nadu's climate.",
     },
     {
-      category: "Turnkey & Maintenance",
+      category: "Execution & Maintenance",
       question: "Do you provide repairs and maintenance for existing roofs?",
       answer: "Yes! We offer dedicated structural maintenance services including tensile membrane re-tensioning, replacement of rusted or damaged roofing panels, gutter leak waterproofing, and anti-rust recoating.",
     },
     {
-      category: "Turnkey & Maintenance",
+      category: "Execution & Maintenance",
       question: "How is pricing calculated for roofing and steel structures?",
-      answer: "Pricing is transparent and based on square footage, required clear span, steel tonnage, and selected roofing material (Tensile, PUF, UPVC, Tile, Pergola, or GI). Contact us with your dimensions for an immediate, customized estimate.",
+      answer: "Pricing is transparent and based on square footage, required clear span, steel tonnage, and selected roofing material (Tensile, PUF, UPVC, Tile, Pergola, or GI). Contact us with your dimensions for a customized estimate.",
     },
   ];
 
-  const categories = ["All", "General", "Roofing", "Steel Buildings", "Turnkey & Maintenance"];
+  const categories = ["All", "General", "Roofing", "Steel Buildings", "Execution & Maintenance"];
 
   const filteredFaqs = allFaqs.filter((item) => {
     if (activeCategory === "All") return true;
@@ -124,7 +124,7 @@ export default function FAQPage() {
               transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="text-base sm:text-lg text-navy-900/70 leading-relaxed mb-8 max-w-2xl mx-auto"
             >
-              Find instant answers to common questions about roofing materials, steel building fabrication, turnkey erection, and maintenance support.
+              Find clear answers to common questions about roofing materials, structural steel engineering, coordinated erection, and maintenance support.
             </motion.p>
 
             <motion.div
@@ -225,9 +225,9 @@ export default function FAQPage() {
               transition={{ duration: 0.5 }}
               className="mt-16 bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 text-center shadow-lg"
             >
-              <h3 className="text-xl sm:text-2xl font-black text-navy-950 mb-2">Have a Custom Plot Requirement?</h3>
+              <h3 className="text-xl sm:text-2xl font-black text-navy-950 mb-2">Have a Custom Site or Span Requirement?</h3>
               <p className="text-navy-900/60 text-sm max-w-lg mx-auto mb-6">
-                Every land parcel is unique. Call our senior engineering desk directly or email us to get answers for your specific site conditions.
+                Every structure and site condition is unique. Call our engineering desk directly or email us to get clear technical guidance for your project.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
