@@ -38,6 +38,13 @@ export const siteConfig = {
   },
 };
 
+/** Fires the Google Ads Submit Lead Form conversion callback if loaded. */
+export function reportLeadConversion() {
+  if (typeof window === "undefined") return;
+  const win = window as Window & { gtag_report_conversion?: (url?: string) => boolean };
+  win.gtag_report_conversion?.();
+}
+
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services/" },

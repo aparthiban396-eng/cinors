@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle, ArrowRight, Loader2 } from "lucide-react";
+import { reportLeadConversion } from "@/data/siteData";
 
 const WEB3FORMS_KEY = "a479e76f-57bf-4088-822f-fbf39250b246";
 
@@ -52,6 +53,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
       const data = await response.json();
       if (data.success) {
         setStatus("success");
+        reportLeadConversion();
       } else {
         setStatus("error");
       }

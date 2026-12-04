@@ -158,6 +158,23 @@ export default function RootLayout({
   gtag('js', new Date());`,
           }}
         />
+        {/* Event snippet for Submit lead form conversion page */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18611738019/0PNvCKjslcUdEKOr4qpF',
+      'event_callback': callback
+  });
+  return false;
+}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Loader2, CheckCircle, ArrowRight } from "lucide-react";
-import { siteConfig } from "@/data/siteData";
+import { siteConfig, reportLeadConversion } from "@/data/siteData";
 
 const WEB3FORMS_KEY = "a479e76f-57bf-4088-822f-fbf39250b246";
 
@@ -52,6 +52,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
       const data = await response.json();
       if (data.success) {
         setStatus("success");
+        reportLeadConversion();
       } else {
         setStatus("error");
       }

@@ -33,6 +33,7 @@ import {
   showcaseItems,
   faqs,
   initialReviews,
+  reportLeadConversion,
 } from "@/data/siteData";
 import { ShowcaseItem, Review } from "@/types";
 
@@ -85,6 +86,7 @@ export default function HomePage() {
       const data = await response.json();
       if (data.success) {
         setHeroFormStatus("success");
+        reportLeadConversion();
       } else {
         setHeroFormStatus("error");
       }
