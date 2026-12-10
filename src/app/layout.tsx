@@ -192,7 +192,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1826506565298584');
+fbq('init', '1123179113682325');
 fbq('track', 'PageView');`,
           }}
         />
@@ -202,7 +202,7 @@ fbq('track', 'PageView');`,
       >
         <noscript
           dangerouslySetInnerHTML={{
-            __html: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1826506565298584&ev=PageView&noscript=1" alt="" />`,
+            __html: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1123179113682325&ev=PageView&noscript=1" alt="" />`,
           }}
         />
         {children}

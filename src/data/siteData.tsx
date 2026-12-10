@@ -38,11 +38,15 @@ export const siteConfig = {
   },
 };
 
-/** Fires the Google Ads Submit Lead Form conversion callback if loaded. */
+/** Fires Google Ads and Meta Pixel lead conversion events if loaded. */
 export function reportLeadConversion() {
   if (typeof window === "undefined") return;
-  const win = window as Window & { gtag_report_conversion?: (url?: string) => boolean };
+  const win = window as Window & {
+    gtag_report_conversion?: (url?: string) => boolean;
+    fbq?: (command: string, event: string, params?: Record<string, unknown>) => void;
+  };
   win.gtag_report_conversion?.();
+  win.fbq?.("track", "Lead");
 }
 
 export const navLinks = [
