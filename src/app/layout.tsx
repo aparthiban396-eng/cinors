@@ -146,16 +146,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${montserrat.variable} scroll-smooth`}>
       <head>
-        {/* Google tag */}
+        {/* Google tag (gtag.js) */}
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-56N56SM9"
+          src="https://www.googletagmanager.com/gtag/js?id=G-09GN25DPCY"
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());`,
+  gtag('js', new Date());
+  gtag('config', 'G-09GN25DPCY');
+  gtag('config', 'AW-18611738019');`,
           }}
         />
         {/* Event snippet for Submit lead form conversion page */}
