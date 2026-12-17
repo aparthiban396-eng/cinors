@@ -354,20 +354,20 @@ export const initialReviews: Review[] = [
     location: "Coimbatore",
     rating: 5,
     comment: "The structural drawings and steel calculation for our warehouse shed were spot-on. Every column base and truss connection was thoroughly detailed to IS standards, making site fabrication completely hassle-free.",
-    date: "March 2024",
+    date: "March 2026",
   },
   {
     name: "Selvi R.",
     location: "Madurai",
     rating: 5,
     comment: "We needed a modern curved tensile canopy for our commercial parking. CINORS calculated the wind loads and provided an exceptional design that withstands heavy monsoons beautifully.",
-    date: "January 2024",
+    date: "January 2026",
   },
   {
     name: "Dr. K. Vigneshwaran",
     location: "Trichy",
     rating: 5,
     comment: "Their engineering approach made all the difference for our residential terrace pergola and roof. Proper drainage slopes and robust steel detailing without unnecessary bulk.",
-    date: "February 2024",
+    date: "February 2026",
   },
 ];
