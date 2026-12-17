@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Calculator,
@@ -16,6 +16,10 @@ import { siteConfig } from "@/data/siteData";
 
 export default function GetQuotePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    setIsModalOpen(true);
+  }, []);
 
   const plotGuide = [
     {
