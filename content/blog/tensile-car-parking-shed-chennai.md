@@ -32,11 +32,11 @@ A car parked in the open in Chennai takes sun, monsoon rain and dust every day. 
 - **Wall-anchored cantilever.** For apartment stilt-floor driveways, steel cantilever trusses fixed to the building wall carry a white PVDF membrane, so the driveway stays free of columns.
 - **Long rows.** For offices and campuses, long canopies cover rows of cars and two-wheelers. Our commercial design covers 50 m by 7 m for about 20 cars, plus 25 m by 7 m for about 50 bikes.
 
-![Residential stilt parking canopy designed by CINORS](/images/residential-stilt-canopy-front.jpg)
-
 ## How much space do you need
 
 Plan about 2.5 m by 5 m per car and confirm turning room with your engineer. These are sizes from CINORS designs:
+
+![Diagram showing 2.5 m by 5 m space per car and turning room clearance for a tensile parking shed](/images/blog-parking-bay-dimensions.jpg)
 
 | Use | Covered area | Design |
 | --- | --- | --- |
@@ -44,8 +44,6 @@ Plan about 2.5 m by 5 m per car and confirm turning room with your engineer. The
 | 4 cars | 12 m by 6 m (72 m², about 775 sq ft) | Catenary tensile canopy |
 | About 20 cars | 50 m by 7 m (350 m²) | Commercial parking canopy |
 | About 50 two-wheelers | 25 m by 7 m (175 m²) | Commercial bike bay |
-
-![Commercial vehicle parking canopies, 50 m by 7 m for cars and 25 m by 7 m for bikes](/images/parking-tensile-overview.jpg)
 
 ## Checks before you order
 
@@ -55,6 +53,10 @@ Plan about 2.5 m by 5 m per car and confirm turning room with your engineer. The
 4. **Fabric.** Ask for the fabric type and weight. We use architectural PVDF membrane, which is waterproof, UV-resistant and self-cleaning. White and light colours reflect heat.
 5. **Corrosion protection.** Ask about the primer and paint on the steel, especially within a few kilometres of the coast.
 6. **Boundary and local rules.** Check setbacks and any society or local approval before you fix the site.
+
+![Diagram showing 2.4 m minimum clear height for a cantilever tensile car parking shed](/images/blog-clear-height.jpg)
+
+![Diagram showing rainwater drainage from tensile roof to gutter, downpipe and drain](/images/blog-rain-drainage.jpg)
 
 ## What it costs
 
