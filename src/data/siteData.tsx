@@ -39,14 +39,29 @@ export const siteConfig = {
 };
 
 /** Fires Google Ads and Meta Pixel lead conversion events if loaded. */
-export function reportLeadConversion() {
+export function reportLeadConversion(sourceUrl?: string) {
   if (typeof window === "undefined") return;
   const win = window as Window & {
+    gtag?: (command: string, event: string, params?: Record<string, unknown>) => void;
     gtag_report_conversion?: (url?: string) => boolean;
     fbq?: (command: string, event: string, params?: Record<string, unknown>) => void;
   };
   win.gtag_report_conversion?.();
   win.fbq?.("track", "Lead");
+  if (sourceUrl) {
+    win.gtag?.("event", "generate_lead", { page_location: sourceUrl });
+  }
+}
+
+/** Fires Meta Pixel Contact and GA4 contact events for blog CTA clicks. */
+export function reportContactConversion(method: "whatsapp" | "phone", sourceUrl?: string) {
+  if (typeof window === "undefined") return;
+  const win = window as Window & {
+    gtag?: (command: string, event: string, params?: Record<string, unknown>) => void;
+    fbq?: (command: string, event: string, params?: Record<string, unknown>) => void;
+  };
+  win.fbq?.("track", "Contact", { content_name: method, ...(sourceUrl ? { page_location: sourceUrl } : {}) });
+  win.gtag?.("event", "contact", { method, ...(sourceUrl ? { page_location: sourceUrl } : {}) });
 }
 
 export const navLinks = [
@@ -58,6 +73,7 @@ export const navLinks = [
   { label: "Get Quote", href: "/get-quote/" },
   { label: "Reviews", href: "/reviews/" },
   { label: "FAQ", href: "/faq/" },
+  { label: "Blog", href: "/blog/" },
 ];
 
 export const trustCards: TrustCard[] = [

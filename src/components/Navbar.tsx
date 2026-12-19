@@ -25,6 +25,9 @@ export default function Navbar({ onOpenConsultation, onOpenModal }: NavbarProps)
     }
     const cleanHref = href.replace(/\/$/, "");
     const cleanPath = (pathname || "").replace(/\/$/, "");
+    if (cleanHref === "/blog") {
+      return cleanPath === "/blog" || cleanPath.startsWith("/blog/");
+    }
     return cleanPath === cleanHref;
   };
 

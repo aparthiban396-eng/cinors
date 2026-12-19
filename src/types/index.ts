@@ -50,3 +50,31 @@ export interface Review {
   comment: string;
   date: string;
 }
+
+export interface BlogFAQItem {
+  q: string;
+  a: string;
+}
+
+export interface BlogPostFrontmatter {
+  title: string;
+  seoTitle: string;
+  description: string;
+  slug: string;
+  date: string;
+  updated: string;
+  category: string;
+  keyword: string;
+  heroImage: string;
+  heroAlt: string;
+  readTime: string;
+  whatsappText: string;
+  faq: BlogFAQItem[];
+  related: string[];
+}
+
+export interface BlogPost extends BlogPostFrontmatter {
+  content: string;
+  heroWidth: number;
+  heroHeight: number;
+}

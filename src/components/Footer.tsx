@@ -76,6 +76,7 @@ export default function Footer() {
               <li><Link href="/get-quote/" className="hover:text-orange-400 transition-colors">Get Free Quote</Link></li>
               <li><Link href="/reviews/" className="hover:text-orange-400 transition-colors">Client Reviews</Link></li>
               <li><Link href="/faq/" className="hover:text-orange-400 transition-colors">Frequently Asked</Link></li>
+              <li><Link href="/blog/" className="hover:text-orange-400 transition-colors">Blog</Link></li>
             </ul>
           </div>
 

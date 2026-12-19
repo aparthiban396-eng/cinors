@@ -10,11 +10,15 @@ const WEB3FORMS_KEY = "a479e76f-57bf-4088-822f-fbf39250b246";
 
 interface EstimateFormSectionProps {
   onOpenConsultation?: () => void;
+  sourcePageUrl?: string;
 }
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-export default function EstimateFormSection({ onOpenConsultation }: EstimateFormSectionProps = {}) {
+export default function EstimateFormSection({
+  onOpenConsultation,
+  sourcePageUrl,
+}: EstimateFormSectionProps = {}) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -45,6 +49,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
           "Approx. Dimensions / Span": formData.plotSize || "Not specified",
           "Service Required": formData.service,
           "Current Stage": formData.stage,
+          ...(sourcePageUrl ? { "Source Page": sourcePageUrl } : {}),
           botcheck: "",
         }),
       });
@@ -52,7 +57,7 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
       const data = await response.json();
       if (data.success) {
         setStatus("success");
-        reportLeadConversion();
+        reportLeadConversion(sourcePageUrl);
       } else {
         setStatus("error");
       }
@@ -199,6 +204,9 @@ export default function EstimateFormSection({ onOpenConsultation }: EstimateForm
                   <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Spam prevention */}
                     <input type="checkbox" name="botcheck" className="hidden" />
+                    {sourcePageUrl && (
+                      <input type="hidden" name="source_url" value={sourcePageUrl} />
+                    )}
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       {field("Your Name *", "name", "text", "e.g. Rajesh Kumar")}
