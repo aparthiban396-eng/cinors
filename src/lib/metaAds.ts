@@ -14,7 +14,6 @@ export interface MetaAdsReportData {
     ctr: number;
     cpc: number;
     leads: number;
-    formLeads: number;
     costPerLead: number;
   };
   daily: {
@@ -35,7 +34,6 @@ export interface MetaAdsReportData {
     clicks: number;
     ctr: number;
     leads: number;
-    formLeads: number;
     costPerLead: number;
   }[];
 }
@@ -67,22 +65,18 @@ interface MetaCampaignRow {
   objective?: string;
 }
 
-function extractActionValue(actions: MetaAction[] | undefined, type: string): number {
-  if (!actions || actions.length === 0) return 0;
-  const match = actions.find((a) => a.action_type === type);
-  return match ? Number(match.value || 0) : 0;
-}
-
 function extractLeadCount(actions?: MetaAction[]): number {
   if (!actions || actions.length === 0) return 0;
   const preferredOrder = [
     "lead",
-    "onsite_conversion.lead_grouped",
     "offsite_conversion.fb_pixel_lead",
+    "onsite_conversion.lead_grouped",
   ];
   for (const type of preferredOrder) {
-    const val = extractActionValue(actions, type);
-    if (val > 0) return val;
+    const match = actions.find((a) => a.action_type === type);
+    if (match && Number(match.value || 0) > 0) {
+      return Number(match.value);
+    }
   }
   return 0;
 }
@@ -130,11 +124,11 @@ export async function fetchMetaAdsAnalytics(
         accessToken
       ),
       metaGraphGet<{ data?: MetaInsightRow[] }>(
-        `act_${adAccountId}/insights?date_preset=${datePreset}&use_unified_attribution_setting=true&fields=spend,reach,impressions,clicks,ctr,cpc,actions`,
+        `act_${adAccountId}/insights?date_preset=${datePreset}&fields=spend,reach,impressions,clicks,ctr,cpc,actions`,
         accessToken
       ),
       metaGraphGet<{ data?: MetaInsightRow[] }>(
-        `act_${adAccountId}/insights?level=campaign&date_preset=${datePreset}&use_unified_attribution_setting=true&fields=${fields}&limit=25`,
+        `act_${adAccountId}/insights?level=campaign&date_preset=${datePreset}&fields=${fields}&limit=25`,
         accessToken
       ),
       metaGraphGet<{ data?: MetaCampaignRow[] }>(
@@ -142,7 +136,7 @@ export async function fetchMetaAdsAnalytics(
         accessToken
       ),
       metaGraphGet<{ data?: MetaInsightRow[] }>(
-        `act_${adAccountId}/insights?date_preset=${datePreset}&use_unified_attribution_setting=true&time_increment=1&fields=spend,impressions,clicks,actions&limit=90`,
+        `act_${adAccountId}/insights?date_preset=${datePreset}&time_increment=1&fields=spend,impressions,clicks,actions&limit=90`,
         accessToken
       ),
     ]);
@@ -150,10 +144,6 @@ export async function fetchMetaAdsAnalytics(
   const s = summaryRes.data?.[0] || {};
   const totalSpend = Number(s.spend || 0);
   const totalLeads = extractLeadCount(s.actions);
-  const totalFormLeads = extractActionValue(
-    s.actions,
-    "onsite_conversion.lead_grouped"
-  );
 
   const statusMap = new Map<string, MetaCampaignRow>();
   for (const c of campaignsMetaRes.data || []) {
@@ -164,10 +154,6 @@ export async function fetchMetaAdsAnalytics(
     .map((row) => {
       const spend = Number(row.spend || 0);
       const leads = extractLeadCount(row.actions);
-      const formLeads = extractActionValue(
-        row.actions,
-        "onsite_conversion.lead_grouped"
-      );
       const meta = row.campaign_id ? statusMap.get(row.campaign_id) : undefined;
       return {
         id: row.campaign_id || row.campaign_name || "unknown",
@@ -180,7 +166,6 @@ export async function fetchMetaAdsAnalytics(
         clicks: Number(row.clicks || 0),
         ctr: Number(row.ctr || 0),
         leads,
-        formLeads,
         costPerLead: leads > 0 ? spend / leads : 0,
       };
     })
@@ -207,7 +192,6 @@ export async function fetchMetaAdsAnalytics(
       ctr: Number(s.ctr || 0),
       cpc: Number(s.cpc || 0),
       leads: totalLeads,
-      formLeads: totalFormLeads,
       costPerLead: totalLeads > 0 ? totalSpend / totalLeads : 0,
     },
     daily,

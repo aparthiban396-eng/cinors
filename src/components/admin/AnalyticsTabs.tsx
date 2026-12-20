@@ -437,11 +437,7 @@ export function MetaAdsAnalyticsTab() {
                 label: "Clicks (CTR)",
                 value: `${data.totals.clicks.toLocaleString()} (${data.totals.ctr.toFixed(2)}%)`,
               },
-              {
-                label: "Form / Total Leads",
-                value: `${data.totals.formLeads} / ${data.totals.leads}`,
-                accent: "text-emerald-400",
-              },
+              { label: "Meta Leads", value: data.totals.leads.toLocaleString(), accent: "text-emerald-400" },
               {
                 label: "Cost / Lead",
                 value:
@@ -481,15 +477,14 @@ export function MetaAdsAnalyticsTab() {
                     <th className="py-3 px-4 text-right">Impr.</th>
                     <th className="py-3 px-4 text-right">Clicks</th>
                     <th className="py-3 px-4 text-right">CTR</th>
-                    <th className="py-3 px-4 text-right">Form Leads</th>
-                    <th className="py-3 px-4 text-right">Total Leads</th>
+                    <th className="py-3 px-4 text-right">Leads</th>
                     <th className="py-3 px-4 text-right">CPL</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {data.campaigns.length === 0 ? (
                     <tr>
-                      <td colSpan={10} className="py-10 text-center text-white/45">
+                      <td colSpan={9} className="py-10 text-center text-white/45">
                         No campaign insights found for this date range.
                       </td>
                     </tr>
@@ -525,9 +520,6 @@ export function MetaAdsAnalyticsTab() {
                         </td>
                         <td className="py-3 px-4 text-right text-white/75">
                           {c.ctr.toFixed(2)}%
-                        </td>
-                        <td className="py-3 px-4 text-right font-bold text-sky-400">
-                          {c.formLeads}
                         </td>
                         <td className="py-3 px-4 text-right font-bold text-emerald-400">
                           {c.leads}
