@@ -103,6 +103,7 @@ export default function AdminDashboardClient({
   const [leadAssigneeDraft, setLeadAssigneeDraft] = useState<string>("");
   const [leadNotesDraft, setLeadNotesDraft] = useState<string>("");
   const [savingLead, setSavingLead] = useState(false);
+  const [syncingMeta, setSyncingMeta] = useState(false);
 
   // Add user form
   const [newUserName, setNewUserName] = useState("");
@@ -179,6 +180,33 @@ export default function AdminDashboardClient({
   useEffect(() => {
     loadAll();
   }, [loadAll]);
+
+  const handleSyncMetaLeads = async () => {
+    if (!canEditLeads || syncingMeta) return;
+    setSyncingMeta(true);
+    try {
+      const res = await fetch("/api/leads/sync-meta/", { method: "POST" });
+      const data = (await res.json()) as {
+        error?: string;
+        formsChecked?: number;
+        leadsFetched?: number;
+        insertedCount?: number;
+      };
+      if (!res.ok) {
+        showBanner("error", data.error || "Meta lead sync failed.");
+        return;
+      }
+      showBanner(
+        "success",
+        `Meta sync complete: ${data.insertedCount ?? 0} new lead(s) imported (${data.leadsFetched ?? 0} checked across ${data.formsChecked ?? 0} form(s)).`
+      );
+      await Promise.all([fetchLeads(), fetchAudit()]);
+    } catch {
+      showBanner("error", "Network error syncing Meta leads.");
+    } finally {
+      setSyncingMeta(false);
+    }
+  };
 
   const openLeadModal = (lead: LeadRecord) => {
     setSelectedLead(lead);
@@ -725,6 +753,22 @@ export default function AdminDashboardClient({
                   </option>
                 ))}
               </select>
+
+              {canEditLeads && (
+                <button
+                  type="button"
+                  onClick={handleSyncMetaLeads}
+                  disabled={syncingMeta}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-bold text-sky-300 transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                >
+                  {syncingMeta ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Megaphone className="w-3.5 h-3.5" />
+                  )}
+                  Sync Meta Leads
+                </button>
+              )}
             </div>
 
             <div className="bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden">

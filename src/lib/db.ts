@@ -63,12 +63,15 @@ export async function ensureSchema(): Promise<void> {
           utm_source TEXT,
           utm_medium TEXT,
           utm_campaign TEXT,
+          external_id TEXT UNIQUE,
           status TEXT NOT NULL DEFAULT 'new',
           assigned_to INTEGER REFERENCES admin_users(id) ON DELETE SET NULL,
           notes TEXT NOT NULL DEFAULT '',
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
+
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS external_id TEXT UNIQUE;
 
         CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads (created_at DESC);
         CREATE INDEX IF NOT EXISTS idx_leads_status ON leads (status);
