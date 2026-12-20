@@ -28,6 +28,7 @@ import {
   Megaphone,
 } from "lucide-react";
 import { Ga4AnalyticsTab, MetaAdsAnalyticsTab } from "./AnalyticsTabs";
+import MobileBottomSheetMenu, { MobileMenuTile } from "./MobileBottomSheetMenu";
 import { SessionUser } from "@/lib/auth";
 import {
   AdminRole,
@@ -408,56 +409,67 @@ export default function AdminDashboardClient({
     label: string;
     icon: React.ComponentType<{ className?: string }>;
     visible: boolean;
-  }[] = [
-    { id: "overview", label: "Overview", icon: LayoutDashboard, visible: true },
-    { id: "leads", label: "Form Leads", icon: Inbox, visible: true },
-    { id: "ga4", label: "Google Analytics", icon: BarChart3, visible: true },
-    { id: "meta", label: "Meta Ads", icon: Megaphone, visible: true },
-    {
-      id: "users",
-      label: "Users & RBAC",
-      icon: Users,
-      visible: canManageUsers,
-    },
-    { id: "audit", label: "Audit Log", icon: History, visible: canViewAudit },
-  ];
+  }[] = useMemo(
+    () => [
+      { id: "overview", label: "Overview", icon: LayoutDashboard, visible: true },
+      { id: "leads", label: "Form Leads", icon: Inbox, visible: true },
+      { id: "ga4", label: "Google Analytics", icon: BarChart3, visible: true },
+      { id: "meta", label: "Meta Ads", icon: Megaphone, visible: true },
+      {
+        id: "users",
+        label: "Users & RBAC",
+        icon: Users,
+        visible: canManageUsers,
+      },
+      { id: "audit", label: "Audit Log", icon: History, visible: canViewAudit },
+    ],
+    [canManageUsers, canViewAudit]
+  );
 
   const winRate =
     summary.total > 0
       ? Math.round((summary.won_count / summary.total) * 100)
       : 0;
 
+  const mobileMenuTiles: MobileMenuTile[] = useMemo(
+    () =>
+      navItems
+        .filter((item) => item.visible)
+        .map((item) => ({
+          id: item.id,
+          label: item.label,
+          icon: item.icon,
+          badge: item.id === "leads" ? summary.new_count : undefined,
+          active: activeTab === item.id,
+          onSelect: () => setActiveTab(item.id),
+        })),
+    [activeTab, navItems, summary.new_count]
+  );
+
   return (
-    <div className="min-h-screen bg-navy-950 text-white flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-navy-950 text-white flex flex-col lg:flex-row overflow-x-hidden">
       {/* Mobile top bar */}
-      <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/10 bg-navy-900/90 sticky top-0 z-30">
-        <div className="flex items-center gap-2.5">
+      <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/10 bg-navy-900/95 backdrop-blur-md sticky top-0 z-30">
+        <div className="flex items-center gap-2.5 min-w-0">
           <span className="font-black tracking-tight text-lg text-white">
             CINORS
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30">
+          <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 shrink-0">
             Admin
           </span>
         </div>
         <button
-          onClick={() => setMobileMenuOpen((v) => !v)}
-          className="p-2 rounded-lg bg-white/5 border border-white/10 text-white"
-          aria-label="Toggle menu"
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+          aria-label="Open menu"
         >
-          {mobileMenuOpen ? (
-            <X className="w-5 h-5" />
-          ) : (
-            <Menu className="w-5 h-5" />
-          )}
+          <Menu className="w-5 h-5" />
         </button>
       </header>
 
-      {/* Sidebar */}
-      <aside
-        className={`${
-          mobileMenuOpen ? "flex" : "hidden"
-        } lg:flex flex-col justify-between w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-white/10 bg-navy-900/60 p-4 lg:sticky lg:top-0 lg:h-screen z-20`}
-      >
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-white/10 bg-navy-900/60 p-4 sticky top-0 h-screen z-20">
         <div>
           <div className="hidden lg:flex items-center justify-between px-2 py-3 mb-5 border-b border-white/10">
             <div>
@@ -547,22 +559,22 @@ export default function AdminDashboardClient({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+      <main className="flex-1 min-w-0 p-4 pb-28 sm:p-6 sm:pb-28 lg:p-8 lg:pb-8 space-y-6">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-black tracking-tight text-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white truncate">
               {navItems.find((n) => n.id === activeTab)?.label}
             </h1>
             <p className="text-xs text-white/50 mt-0.5">
               CINORS Engineering &amp; Roofing — Live Lead Pipeline &amp; Team Control
             </p>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <button
               onClick={loadAll}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/80 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl lg:rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/80 transition-all cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -572,7 +584,7 @@ export default function AdminDashboardClient({
             {canExportLeads && (
               <a
                 href={exportUrl}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-xs font-bold text-white transition-all shadow-lg shadow-orange-500/20"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl lg:rounded-lg bg-orange-500 hover:bg-orange-600 text-xs font-bold text-white transition-all shadow-lg shadow-orange-500/20"
               >
                 <Download className="w-3.5 h-3.5" />
                 Export CSV
@@ -602,7 +614,7 @@ export default function AdminDashboardClient({
         {/* TAB 1: OVERVIEW */}
         {activeTab === "overview" && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {[
                 { label: "Total Leads", value: summary.total, accent: "text-white" },
                 { label: "New / Unread", value: summary.new_count, accent: "text-orange-400" },
@@ -621,12 +633,12 @@ export default function AdminDashboardClient({
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="bg-white/[0.03] border border-white/10 rounded-2xl p-4"
+                  className="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 sm:p-4 min-w-0"
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-white/45">
+                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/45 truncate">
                     {card.label}
                   </p>
-                  <p className={`text-xl sm:text-2xl font-black mt-1 ${card.accent}`}>
+                  <p className={`text-lg sm:text-2xl font-black mt-1 break-words tabular-nums ${card.accent}`}>
                     {card.value}
                   </p>
                 </div>
@@ -768,22 +780,22 @@ export default function AdminDashboardClient({
         {/* TAB 2: FORM MANAGEMENT */}
         {activeTab === "leads" && (
           <div className="space-y-4">
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 flex flex-col md:flex-row gap-3">
-              <div className="relative flex-1">
+            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-3">
+              <div className="relative sm:col-span-2 lg:flex-1">
                 <Search className="w-4 h-4 text-white/35 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Search name, phone, city, email, or service..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-xl pl-10 pr-3.5 py-2 text-sm text-white placeholder-white/30 outline-none"
+                  className="w-full min-h-[44px] lg:min-h-0 bg-white/5 border border-white/10 focus:border-orange-500 rounded-xl pl-10 pr-3.5 py-2 text-sm text-white placeholder-white/30 outline-none"
                 />
               </div>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
+                className="min-h-[44px] lg:min-h-0 bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
               >
                 <option value="all">All Statuses</option>
                 {LEAD_STATUSES.map((s) => (
@@ -796,7 +808,7 @@ export default function AdminDashboardClient({
               <select
                 value={serviceFilter}
                 onChange={(e) => setServiceFilter(e.target.value)}
-                className="bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none max-w-xs"
+                className="min-h-[44px] lg:min-h-0 bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none lg:max-w-xs"
               >
                 <option value="all">All Services</option>
                 {uniqueServices.map((svc) => (
@@ -809,7 +821,7 @@ export default function AdminDashboardClient({
               <select
                 value={followUpFilter}
                 onChange={(e) => setFollowUpFilter(e.target.value)}
-                className="bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
+                className="min-h-[44px] lg:min-h-0 bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
               >
                 <option value="all">All Follow-Ups</option>
                 <option value="due_today">Due Today</option>
@@ -822,7 +834,7 @@ export default function AdminDashboardClient({
                   type="button"
                   onClick={handleSyncMetaLeads}
                   disabled={syncingMeta}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-bold text-sky-300 transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-bold text-sky-300 transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
                 >
                   {syncingMeta ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -834,7 +846,97 @@ export default function AdminDashboardClient({
               )}
             </div>
 
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden">
+            {/* Mobile Leads Card List */}
+            <div className="md:hidden space-y-3">
+              {leads.length === 0 ? (
+                <div className="bg-white/[0.03] border border-white/10 rounded-2xl py-10 px-4 text-center text-xs text-white/45">
+                  {loading ? "Loading leads..." : "No matching leads found."}
+                </div>
+              ) : (
+                leads.map((lead) => {
+                  const todayIso = new Date().toISOString().slice(0, 10);
+                  const isClosed =
+                    lead.status === "won" || lead.status === "lost";
+                  const isOverdue =
+                    Boolean(lead.follow_up_date) &&
+                    !isClosed &&
+                    lead.follow_up_date! < todayIso;
+                  const isDueToday =
+                    Boolean(lead.follow_up_date) &&
+                    !isClosed &&
+                    lead.follow_up_date === todayIso;
+                  return (
+                    <div
+                      key={lead.id}
+                      onClick={() => openLeadModal(lead)}
+                      className="bg-white/[0.03] active:bg-white/[0.06] border border-white/10 rounded-2xl p-4 space-y-3 cursor-pointer transition-colors"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <p className="font-bold text-sm text-white truncate">
+                              {lead.name}
+                            </p>
+                            {lead.duplicate_count > 1 && (
+                              <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[9px] font-bold text-amber-300">
+                                {lead.duplicate_count}x
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-orange-400 font-semibold mt-0.5">
+                            {lead.phone} &bull;{" "}
+                            <span className="text-white/65 font-normal">
+                              {lead.location}
+                            </span>
+                          </p>
+                        </div>
+                        <span
+                          className={`shrink-0 px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase ${
+                            LEAD_STATUS_META[lead.status]?.badgeClass ||
+                            LEAD_STATUS_META.new.badgeClass
+                          }`}
+                        >
+                          {LEAD_STATUS_META[lead.status]?.label || lead.status}
+                        </span>
+                      </div>
+
+                      <div className="text-xs text-white/75 space-y-1">
+                        <p className="truncate font-medium">{lead.service}</p>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/50">
+                          <span>{lead.source_form}</span>
+                          {lead.follow_up_date && (
+                            <span
+                              className={
+                                isOverdue
+                                  ? "text-rose-400 font-semibold"
+                                  : isDueToday
+                                  ? "text-amber-300 font-semibold"
+                                  : "text-white/70"
+                              }
+                            >
+                              Follow-up: {lead.follow_up_date}
+                            </span>
+                          )}
+                          {lead.estimated_value != null && (
+                            <span className="text-emerald-400 font-bold">
+                              ₹{lead.estimated_value.toLocaleString("en-IN")}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-white/50">
+                        <span>{lead.assigned_to_name || "Unassigned"}</span>
+                        <span>{formatDateTime(lead.created_at)}</span>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Desktop Leads Table */}
+            <div className="hidden md:block bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -1239,10 +1341,73 @@ export default function AdminDashboardClient({
         )}
       </main>
 
+      {/* Thumb-Friendly Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile quick navigation"
+        style={{
+          paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)",
+        }}
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-navy-900/95 backdrop-blur-lg border-t border-white/15 px-3 pt-2"
+      >
+        <div className="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
+          {[
+            { id: "overview" as const, label: "Overview", icon: LayoutDashboard },
+            { id: "leads" as const, label: "Leads", icon: Inbox, badge: summary.new_count },
+            { id: "meta" as const, label: "Meta Ads", icon: Megaphone },
+          ].map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                className={`relative min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-all active:scale-95 cursor-pointer ${
+                  isActive
+                    ? "bg-orange-500/15 text-orange-400"
+                    : "text-white/65 hover:text-white"
+                }`}
+              >
+                {typeof item.badge === "number" && item.badge > 0 && (
+                  <span className="absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-orange-500 text-white text-[9px] font-black flex items-center justify-center">
+                    {item.badge}
+                  </span>
+                )}
+                <Icon className="w-4 h-4" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-white/80 hover:text-white bg-white/[0.04] active:scale-95 transition-all cursor-pointer"
+          >
+            <Menu className="w-4 h-4 text-orange-400" />
+            <span>Menu</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* CRED-Inspired Bottom-Sheet Menu (Mobile Only, No Logout) */}
+      <MobileBottomSheetMenu
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        tiles={mobileMenuTiles}
+        userName={initialUser.name}
+        userRoleLabel={ROLE_META[initialUser.role].label}
+      />
+
       {/* LEAD DETAIL MODAL */}
       {selectedLead && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-navy-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm">
+          <div
+            style={{
+              paddingBottom: "env(safe-area-inset-bottom, 0px)",
+            }}
+            className="w-full sm:max-w-lg bg-navy-900 border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col"
+          >
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-orange-400">
@@ -1434,7 +1599,7 @@ export default function AdminDashboardClient({
                 <p className="text-[10px] font-black text-white/50 uppercase tracking-widest mb-2">
                   Engineering &amp; Site Checklist
                 </p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-2">
                   {[
                     {
                       label: "Photos Received",
@@ -1483,12 +1648,12 @@ export default function AdminDashboardClient({
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 {canDeleteLeads ? (
                   <button
                     type="button"
                     onClick={() => handleDeleteLead(selectedLead.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-semibold cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-xl sm:rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-semibold cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Delete
@@ -1497,11 +1662,11 @@ export default function AdminDashboardClient({
                   <span />
                 )}
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 ml-auto">
                   <button
                     type="button"
                     onClick={() => setSelectedLead(null)}
-                    className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/75 font-semibold cursor-pointer"
+                    className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg bg-white/5 hover:bg-white/10 text-white/75 font-semibold cursor-pointer"
                   >
                     Close
                   </button>
@@ -1509,7 +1674,7 @@ export default function AdminDashboardClient({
                     <button
                       type="submit"
                       disabled={savingLead}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-bold cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-bold cursor-pointer disabled:opacity-60"
                     >
                       {savingLead && (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
