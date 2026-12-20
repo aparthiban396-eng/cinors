@@ -24,6 +24,12 @@ export interface LeadRecord {
   utm_source: string | null;
   utm_medium: string | null;
   utm_campaign: string | null;
+  follow_up_date: string | null;
+  estimated_value: number | null;
+  photos_received: boolean;
+  site_visit_done: boolean;
+  drawing_issued: boolean;
+  duplicate_count: number;
   status: LeadStatus;
   assigned_to: number | null;
   assigned_to_name: string | null;
@@ -41,6 +47,10 @@ export interface LeadsSummary {
   lost_count: number;
   last_7_days: number;
   last_30_days: number;
+  due_today_count: number;
+  overdue_count: number;
+  pipeline_value: number;
+  won_value: number;
 }
 
 export interface ServiceCount {

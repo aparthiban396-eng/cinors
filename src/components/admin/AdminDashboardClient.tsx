@@ -82,6 +82,10 @@ export default function AdminDashboardClient({
     lost_count: 0,
     last_7_days: 0,
     last_30_days: 0,
+    due_today_count: 0,
+    overdue_count: 0,
+    pipeline_value: 0,
+    won_value: 0,
   });
   const [byService, setByService] = useState<ServiceCount[]>([]);
   const [byDay, setByDay] = useState<DayCount[]>([]);
@@ -98,10 +102,16 @@ export default function AdminDashboardClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [serviceFilter, setServiceFilter] = useState<string>("all");
+  const [followUpFilter, setFollowUpFilter] = useState<string>("all");
   const [selectedLead, setSelectedLead] = useState<LeadRecord | null>(null);
   const [leadStatusDraft, setLeadStatusDraft] = useState<LeadStatus>("new");
   const [leadAssigneeDraft, setLeadAssigneeDraft] = useState<string>("");
   const [leadNotesDraft, setLeadNotesDraft] = useState<string>("");
+  const [leadFollowUpDraft, setLeadFollowUpDraft] = useState<string>("");
+  const [leadValueDraft, setLeadValueDraft] = useState<string>("");
+  const [leadPhotosDraft, setLeadPhotosDraft] = useState<boolean>(false);
+  const [leadVisitDraft, setLeadVisitDraft] = useState<boolean>(false);
+  const [leadDrawingDraft, setLeadDrawingDraft] = useState<boolean>(false);
   const [savingLead, setSavingLead] = useState(false);
   const [syncingMeta, setSyncingMeta] = useState(false);
 
@@ -129,6 +139,7 @@ export default function AdminDashboardClient({
     const params = new URLSearchParams();
     if (statusFilter !== "all") params.set("status", statusFilter);
     if (serviceFilter !== "all") params.set("service", serviceFilter);
+    if (followUpFilter !== "all") params.set("followUp", followUpFilter);
     if (searchQuery.trim()) params.set("search", searchQuery.trim());
 
     const res = await fetch(`/api/leads/?${params.toString()}`);
@@ -149,7 +160,7 @@ export default function AdminDashboardClient({
     if (data.summary) setSummary(data.summary);
     setByService(data.byService || []);
     setByDay(data.byDay || []);
-  }, [router, searchQuery, serviceFilter, statusFilter]);
+  }, [followUpFilter, router, searchQuery, serviceFilter, statusFilter]);
 
   const fetchUsers = useCallback(async () => {
     const res = await fetch("/api/admin/users/");
@@ -213,6 +224,13 @@ export default function AdminDashboardClient({
     setLeadStatusDraft(lead.status);
     setLeadAssigneeDraft(lead.assigned_to ? String(lead.assigned_to) : "");
     setLeadNotesDraft(lead.notes || "");
+    setLeadFollowUpDraft(lead.follow_up_date || "");
+    setLeadValueDraft(
+      lead.estimated_value != null ? String(lead.estimated_value) : ""
+    );
+    setLeadPhotosDraft(Boolean(lead.photos_received));
+    setLeadVisitDraft(Boolean(lead.site_visit_done));
+    setLeadDrawingDraft(Boolean(lead.drawing_issued));
   };
 
   const handleSaveLead = async (e: React.FormEvent) => {
@@ -227,6 +245,11 @@ export default function AdminDashboardClient({
           status: leadStatusDraft,
           assignedTo: leadAssigneeDraft ? Number(leadAssigneeDraft) : null,
           notes: leadNotesDraft,
+          followUpDate: leadFollowUpDraft || null,
+          estimatedValue: leadValueDraft.trim() ? Number(leadValueDraft) : null,
+          photosReceived: leadPhotosDraft,
+          siteVisitDone: leadVisitDraft,
+          drawingIssued: leadDrawingDraft,
         }),
       });
       const data = (await res.json()) as { error?: string };
@@ -579,13 +602,22 @@ export default function AdminDashboardClient({
         {/* TAB 1: OVERVIEW */}
         {activeTab === "overview" && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
               {[
                 { label: "Total Leads", value: summary.total, accent: "text-white" },
                 { label: "New / Unread", value: summary.new_count, accent: "text-orange-400" },
-                { label: "Last 7 Days", value: summary.last_7_days, accent: "text-sky-400" },
+                { label: "Due / Overdue", value: `${summary.due_today_count} / ${summary.overdue_count}`, accent: summary.overdue_count > 0 ? "text-rose-400" : "text-sky-400" },
                 { label: "Quoted", value: summary.quoted_count, accent: "text-violet-400" },
-                { label: "Won Rate", value: `${winRate}%`, accent: "text-emerald-400" },
+                {
+                  label: "Pipeline (₹)",
+                  value: `₹${Number(summary.pipeline_value || 0).toLocaleString("en-IN")}`,
+                  accent: "text-amber-400",
+                },
+                {
+                  label: `Won (${winRate}%)`,
+                  value: `₹${Number(summary.won_value || 0).toLocaleString("en-IN")}`,
+                  accent: "text-emerald-400",
+                },
               ].map((card) => (
                 <div
                   key={card.label}
@@ -594,12 +626,32 @@ export default function AdminDashboardClient({
                   <p className="text-[11px] font-bold uppercase tracking-wider text-white/45">
                     {card.label}
                   </p>
-                  <p className={`text-2xl sm:text-3xl font-black mt-1 ${card.accent}`}>
+                  <p className={`text-xl sm:text-2xl font-black mt-1 ${card.accent}`}>
                     {card.value}
                   </p>
                 </div>
               ))}
             </div>
+
+            {(summary.overdue_count > 0 || summary.due_today_count > 0) && (
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-3 text-xs">
+                <span className="text-amber-200 font-medium">
+                  Follow-up reminder:{" "}
+                  <strong>{summary.due_today_count}</strong> due today,{" "}
+                  <strong className="text-rose-300">{summary.overdue_count}</strong> overdue.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFollowUpFilter(summary.overdue_count > 0 ? "overdue" : "due_today");
+                    setActiveTab("leads");
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold cursor-pointer"
+                >
+                  View Follow-Ups
+                </button>
+              </div>
+            )}
 
             <div className="grid lg:grid-cols-3 gap-6">
               {/* 14-day Lead Trend */}
@@ -754,6 +806,17 @@ export default function AdminDashboardClient({
                 ))}
               </select>
 
+              <select
+                value={followUpFilter}
+                onChange={(e) => setFollowUpFilter(e.target.value)}
+                className="bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
+              >
+                <option value="all">All Follow-Ups</option>
+                <option value="due_today">Due Today</option>
+                <option value="overdue">Overdue</option>
+                <option value="scheduled">Scheduled</option>
+              </select>
+
               {canEditLeads && (
                 <button
                   type="button"
@@ -781,6 +844,7 @@ export default function AdminDashboardClient({
                       <th className="py-3.5 px-4">Service</th>
                       <th className="py-3.5 px-4">Source</th>
                       <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-4">Follow-Up / Value</th>
                       <th className="py-3.5 px-4">Assigned</th>
                       <th className="py-3.5 px-4">Received</th>
                     </tr>
@@ -789,7 +853,7 @@ export default function AdminDashboardClient({
                     {leads.length === 0 ? (
                       <tr>
                         <td
-                          colSpan={7}
+                          colSpan={8}
                           className="py-10 text-center text-white/45"
                         >
                           {loading
@@ -798,59 +862,106 @@ export default function AdminDashboardClient({
                         </td>
                       </tr>
                     ) : (
-                      leads.map((lead) => (
-                        <tr
-                          key={lead.id}
-                          onClick={() => openLeadModal(lead)}
-                          className="hover:bg-white/[0.04] transition-colors cursor-pointer"
-                        >
-                          <td className="py-3.5 px-4">
-                            <p className="font-bold text-white">{lead.name}</p>
-                            <p className="text-orange-400 font-medium">
-                              {lead.phone}
-                            </p>
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <p className="text-white/85">{lead.location}</p>
-                            <p className="text-white/40">
-                              {lead.dimensions || "—"}
-                            </p>
-                          </td>
-                          <td className="py-3.5 px-4 max-w-[220px]">
-                            <p className="text-white/85 truncate">
-                              {lead.service}
-                            </p>
-                            <p className="text-white/40 truncate">
-                              {lead.stage}
-                            </p>
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <p className="text-white/75">{lead.source_form}</p>
-                            {lead.utm_source && (
-                              <p className="text-[10px] text-sky-400">
-                                utm: {lead.utm_source}
+                      leads.map((lead) => {
+                        const todayIso = new Date().toISOString().slice(0, 10);
+                        const isClosed =
+                          lead.status === "won" || lead.status === "lost";
+                        const isOverdue =
+                          Boolean(lead.follow_up_date) &&
+                          !isClosed &&
+                          lead.follow_up_date! < todayIso;
+                        const isDueToday =
+                          Boolean(lead.follow_up_date) &&
+                          !isClosed &&
+                          lead.follow_up_date === todayIso;
+                        return (
+                          <tr
+                            key={lead.id}
+                            onClick={() => openLeadModal(lead)}
+                            className="hover:bg-white/[0.04] transition-colors cursor-pointer"
+                          >
+                            <td className="py-3.5 px-4">
+                              <div className="flex items-center gap-1.5">
+                                <p className="font-bold text-white">{lead.name}</p>
+                                {lead.duplicate_count > 1 && (
+                                  <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[9px] font-bold text-amber-300">
+                                    {lead.duplicate_count}x
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-orange-400 font-medium">
+                                {lead.phone}
                               </p>
-                            )}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <span
-                              className={`inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase ${
-                                LEAD_STATUS_META[lead.status]?.badgeClass ||
-                                LEAD_STATUS_META.new.badgeClass
-                              }`}
-                            >
-                              {LEAD_STATUS_META[lead.status]?.label ||
-                                lead.status}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-4 text-white/70">
-                            {lead.assigned_to_name || "Unassigned"}
-                          </td>
-                          <td className="py-3.5 px-4 text-white/50 whitespace-nowrap">
-                            {formatDateTime(lead.created_at)}
-                          </td>
-                        </tr>
-                      ))
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <p className="text-white/85">{lead.location}</p>
+                              <p className="text-white/40">
+                                {lead.dimensions || "—"}
+                              </p>
+                            </td>
+                            <td className="py-3.5 px-4 max-w-[220px]">
+                              <p className="text-white/85 truncate">
+                                {lead.service}
+                              </p>
+                              <p className="text-white/40 truncate">
+                                {lead.stage}
+                              </p>
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <p className="text-white/75">{lead.source_form}</p>
+                              {lead.utm_source && (
+                                <p className="text-[10px] text-sky-400">
+                                  utm: {lead.utm_source}
+                                </p>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <span
+                                className={`inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase ${
+                                  LEAD_STATUS_META[lead.status]?.badgeClass ||
+                                  LEAD_STATUS_META.new.badgeClass
+                                }`}
+                              >
+                                {LEAD_STATUS_META[lead.status]?.label ||
+                                  lead.status}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4 whitespace-nowrap">
+                              {lead.follow_up_date ? (
+                                <p
+                                  className={`font-semibold ${
+                                    isOverdue
+                                      ? "text-rose-400"
+                                      : isDueToday
+                                      ? "text-amber-300"
+                                      : "text-white/75"
+                                  }`}
+                                >
+                                  {lead.follow_up_date}
+                                  {isOverdue
+                                    ? " (Overdue)"
+                                    : isDueToday
+                                    ? " (Today)"
+                                    : ""}
+                                </p>
+                              ) : (
+                                <p className="text-white/35">No follow-up</p>
+                              )}
+                              {lead.estimated_value != null && (
+                                <p className="text-[10px] text-emerald-400 font-bold">
+                                  ₹{lead.estimated_value.toLocaleString("en-IN")}
+                                </p>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4 text-white/70">
+                              {lead.assigned_to_name || "Unassigned"}
+                            </td>
+                            <td className="py-3.5 px-4 text-white/50 whitespace-nowrap">
+                              {formatDateTime(lead.created_at)}
+                            </td>
+                          </tr>
+                        );
+                      })
                     )}
                   </tbody>
                 </table>
@@ -1153,6 +1264,26 @@ export default function AdminDashboardClient({
               onSubmit={handleSaveLead}
               className="p-6 space-y-4 overflow-y-auto text-xs"
             >
+              {selectedLead.duplicate_count > 1 && (
+                <div className="flex items-center justify-between gap-2 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-amber-200">
+                  <span>
+                    Duplicate phone: <strong>{selectedLead.duplicate_count}</strong> enquiries share this number.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const digits = selectedLead.phone.replace(/\D/g, "").slice(-10);
+                      setSearchQuery(digits || selectedLead.phone);
+                      setSelectedLead(null);
+                      setActiveTab("leads");
+                    }}
+                    className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold cursor-pointer"
+                  >
+                    Filter All
+                  </button>
+                </div>
+              )}
+
               <div className="flex flex-wrap gap-2">
                 <a
                   href={`tel:${selectedLead.phone}`}
@@ -1266,6 +1397,75 @@ export default function AdminDashboardClient({
                       </option>
                     ))}
                   </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                    Follow-Up Date
+                  </label>
+                  <input
+                    type="date"
+                    disabled={!canEditLeads}
+                    value={leadFollowUpDraft}
+                    onChange={(e) => setLeadFollowUpDraft(e.target.value)}
+                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none disabled:opacity-60"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                    Estimated Value (₹)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    disabled={!canEditLeads}
+                    value={leadValueDraft}
+                    onChange={(e) => setLeadValueDraft(e.target.value)}
+                    placeholder="e.g. 150000"
+                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-white/25 outline-none disabled:opacity-60"
+                  />
+                </div>
+              </div>
+
+              <div className="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+                <p className="text-[10px] font-black text-white/50 uppercase tracking-widest mb-2">
+                  Engineering &amp; Site Checklist
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    {
+                      label: "Photos Received",
+                      checked: leadPhotosDraft,
+                      onChange: setLeadPhotosDraft,
+                    },
+                    {
+                      label: "Site Visit Done",
+                      checked: leadVisitDraft,
+                      onChange: setLeadVisitDraft,
+                    },
+                    {
+                      label: "Drawing Issued",
+                      checked: leadDrawingDraft,
+                      onChange: setLeadDrawingDraft,
+                    },
+                  ].map((item) => (
+                    <label
+                      key={item.label}
+                      className="flex items-center gap-2 text-[11px] text-white/85 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        disabled={!canEditLeads}
+                        checked={item.checked}
+                        onChange={(e) => item.onChange(e.target.checked)}
+                        className="rounded border-white/20 bg-navy-950 text-orange-500"
+                      />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
 

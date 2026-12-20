@@ -64,6 +64,12 @@ export async function ensureSchema(): Promise<void> {
           utm_medium TEXT,
           utm_campaign TEXT,
           external_id TEXT UNIQUE,
+          phone_normalized TEXT,
+          follow_up_date DATE,
+          estimated_value INTEGER,
+          photos_received BOOLEAN NOT NULL DEFAULT FALSE,
+          site_visit_done BOOLEAN NOT NULL DEFAULT FALSE,
+          drawing_issued BOOLEAN NOT NULL DEFAULT FALSE,
           status TEXT NOT NULL DEFAULT 'new',
           assigned_to INTEGER REFERENCES admin_users(id) ON DELETE SET NULL,
           notes TEXT NOT NULL DEFAULT '',
@@ -72,9 +78,17 @@ export async function ensureSchema(): Promise<void> {
         );
 
         ALTER TABLE leads ADD COLUMN IF NOT EXISTS external_id TEXT UNIQUE;
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS phone_normalized TEXT;
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS follow_up_date DATE;
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS estimated_value INTEGER;
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS photos_received BOOLEAN NOT NULL DEFAULT FALSE;
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS site_visit_done BOOLEAN NOT NULL DEFAULT FALSE;
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS drawing_issued BOOLEAN NOT NULL DEFAULT FALSE;
 
         CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads (created_at DESC);
         CREATE INDEX IF NOT EXISTS idx_leads_status ON leads (status);
+        CREATE INDEX IF NOT EXISTS idx_leads_phone_normalized ON leads (phone_normalized);
+        CREATE INDEX IF NOT EXISTS idx_leads_follow_up_date ON leads (follow_up_date);
 
         CREATE TABLE IF NOT EXISTS audit_logs (
           id SERIAL PRIMARY KEY,

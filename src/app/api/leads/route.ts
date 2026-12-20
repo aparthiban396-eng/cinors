@@ -6,6 +6,7 @@ import {
   getPool,
 } from "@/lib/db";
 import { isValidLeadStatus } from "@/lib/rbac";
+import { normalizePhone } from "@/lib/phone";
 
 const WEB3FORMS_KEY = "a479e76f-57bf-4088-822f-fbf39250b246";
 
@@ -61,15 +62,17 @@ export async function POST(req: Request) {
     try {
       await ensureSchema();
       const pool = getPool();
+      const phoneNormalized = normalizePhone(phone);
       const insertRes = await pool.query<{ id: number }>(
         `INSERT INTO leads (
-          name, phone, email, location, dimensions, service, stage,
+          name, phone, phone_normalized, email, location, dimensions, service, stage,
           source_form, source_page_url, utm_source, utm_medium, utm_campaign, status
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'new')
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, 'new')
         RETURNING id`,
         [
           name,
           phone,
+          phoneNormalized,
           email || null,
           location,
           dimensions || null,
@@ -147,6 +150,7 @@ export async function GET(req: Request) {
 
     const status = searchParams.get("status")?.trim() || "";
     const service = searchParams.get("service")?.trim() || "";
+    const followUp = searchParams.get("followUp")?.trim() || "";
     const search = searchParams.get("search")?.trim() || "";
     const limitParam = Number(searchParams.get("limit") || "100");
     const limit = Number.isFinite(limitParam)
@@ -166,11 +170,19 @@ export async function GET(req: Request) {
       conditions.push(`l.service = $${values.length}`);
     }
 
+    if (followUp === "due_today") {
+      conditions.push(`l.follow_up_date = CURRENT_DATE AND l.status NOT IN ('won', 'lost')`);
+    } else if (followUp === "overdue") {
+      conditions.push(`l.follow_up_date < CURRENT_DATE AND l.status NOT IN ('won', 'lost')`);
+    } else if (followUp === "scheduled") {
+      conditions.push(`l.follow_up_date IS NOT NULL AND l.status NOT IN ('won', 'lost')`);
+    }
+
     if (search) {
       values.push(`%${search}%`);
       const idx = values.length;
       conditions.push(
-        `(l.name ILIKE $${idx} OR l.phone ILIKE $${idx} OR l.location ILIKE $${idx} OR COALESCE(l.email, '') ILIKE $${idx} OR l.service ILIKE $${idx})`
+        `(l.name ILIKE $${idx} OR l.phone ILIKE $${idx} OR COALESCE(l.phone_normalized, '') ILIKE $${idx} OR l.location ILIKE $${idx} OR COALESCE(l.email, '') ILIKE $${idx} OR l.service ILIKE $${idx})`
       );
     }
 
@@ -179,14 +191,27 @@ export async function GET(req: Request) {
 
     values.push(limit);
     const leadsQuery = `
+      WITH dup_counts AS (
+        SELECT
+          COALESCE(phone_normalized, NULLIF(RIGHT(REGEXP_REPLACE(phone, '\\D', '', 'g'), 10), '')) AS norm_phone,
+          COUNT(*)::int AS cnt
+        FROM leads
+        GROUP BY 1
+      )
       SELECT
         l.id, l.name, l.phone, l.email, l.location, l.dimensions,
         l.service, l.stage, l.source_form, l.source_page_url,
         l.utm_source, l.utm_medium, l.utm_campaign,
+        TO_CHAR(l.follow_up_date, 'YYYY-MM-DD') AS follow_up_date,
+        l.estimated_value,
+        l.photos_received, l.site_visit_done, l.drawing_issued,
+        COALESCE(dc.cnt, 1)::int AS duplicate_count,
         l.status, l.assigned_to, u.name AS assigned_to_name,
         l.notes, l.created_at, l.updated_at
       FROM leads l
       LEFT JOIN admin_users u ON u.id = l.assigned_to
+      LEFT JOIN dup_counts dc
+        ON dc.norm_phone = COALESCE(l.phone_normalized, NULLIF(RIGHT(REGEXP_REPLACE(l.phone, '\\D', '', 'g'), 10), ''))
       ${whereClause}
       ORDER BY l.created_at DESC
       LIMIT $${values.length}
@@ -203,7 +228,11 @@ export async function GET(req: Request) {
           COUNT(*) FILTER (WHERE status = 'won')::int AS won_count,
           COUNT(*) FILTER (WHERE status = 'lost')::int AS lost_count,
           COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '7 days')::int AS last_7_days,
-          COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '30 days')::int AS last_30_days
+          COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '30 days')::int AS last_30_days,
+          COUNT(*) FILTER (WHERE follow_up_date = CURRENT_DATE AND status NOT IN ('won', 'lost'))::int AS due_today_count,
+          COUNT(*) FILTER (WHERE follow_up_date < CURRENT_DATE AND status NOT IN ('won', 'lost'))::int AS overdue_count,
+          COALESCE(SUM(estimated_value) FILTER (WHERE status IN ('new', 'contacted', 'quoted')), 0)::bigint AS pipeline_value,
+          COALESCE(SUM(estimated_value) FILTER (WHERE status = 'won'), 0)::bigint AS won_value
         FROM leads
       `),
       pool.query(`

@@ -22,6 +22,11 @@ export async function PATCH(
       status?: string;
       notes?: string;
       assignedTo?: number | null;
+      followUpDate?: string | null;
+      estimatedValue?: number | null;
+      photosReceived?: boolean;
+      siteVisitDone?: boolean;
+      drawingIssued?: boolean;
     };
 
     const updates: string[] = [];
@@ -54,6 +59,46 @@ export async function PATCH(
       }
       values.push(assignedVal);
       updates.push(`assigned_to = $${values.length}`);
+    }
+
+    if (body.followUpDate !== undefined) {
+      const val = body.followUpDate ? body.followUpDate.trim() : null;
+      if (val !== null && !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        return NextResponse.json(
+          { error: "Invalid follow-up date (expected YYYY-MM-DD)" },
+          { status: 400 }
+        );
+      }
+      values.push(val);
+      updates.push(`follow_up_date = $${values.length}`);
+    }
+
+    if (body.estimatedValue !== undefined) {
+      const val =
+        body.estimatedValue === null ? null : Math.round(Number(body.estimatedValue));
+      if (val !== null && (!Number.isFinite(val) || val < 0)) {
+        return NextResponse.json(
+          { error: "Invalid estimated value" },
+          { status: 400 }
+        );
+      }
+      values.push(val);
+      updates.push(`estimated_value = $${values.length}`);
+    }
+
+    if (body.photosReceived !== undefined) {
+      values.push(Boolean(body.photosReceived));
+      updates.push(`photos_received = $${values.length}`);
+    }
+
+    if (body.siteVisitDone !== undefined) {
+      values.push(Boolean(body.siteVisitDone));
+      updates.push(`site_visit_done = $${values.length}`);
+    }
+
+    if (body.drawingIssued !== undefined) {
+      values.push(Boolean(body.drawingIssued));
+      updates.push(`drawing_issued = $${values.length}`);
     }
 
     if (updates.length === 0) {

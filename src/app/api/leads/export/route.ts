@@ -45,7 +45,10 @@ export async function GET(req: Request) {
       `SELECT
         l.id, l.created_at, l.status, l.name, l.phone, l.email, l.location,
         l.dimensions, l.service, l.stage, l.source_form, l.source_page_url,
-        l.utm_source, l.utm_campaign, u.name AS assigned_to, l.notes
+        l.utm_source, l.utm_campaign, u.name AS assigned_to,
+        TO_CHAR(l.follow_up_date, 'YYYY-MM-DD') AS follow_up_date,
+        l.estimated_value, l.photos_received, l.site_visit_done, l.drawing_issued,
+        l.notes
        FROM leads l
        LEFT JOIN admin_users u ON u.id = l.assigned_to
        ${whereClause}
@@ -69,6 +72,11 @@ export async function GET(req: Request) {
       "UTM Source",
       "UTM Campaign",
       "Assigned To",
+      "Follow-Up Date",
+      "Estimated Value (INR)",
+      "Photos Received",
+      "Site Visit Done",
+      "Drawing Issued",
       "Notes",
     ];
 
@@ -91,6 +99,11 @@ export async function GET(req: Request) {
           row.utm_source,
           row.utm_campaign,
           row.assigned_to,
+          row.follow_up_date,
+          row.estimated_value,
+          row.photos_received ? "Yes" : "No",
+          row.site_visit_done ? "Yes" : "No",
+          row.drawing_issued ? "Yes" : "No",
           row.notes,
         ]
           .map(escapeCsvCell)

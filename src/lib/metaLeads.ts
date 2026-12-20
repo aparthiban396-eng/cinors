@@ -1,4 +1,5 @@
 import { ensureSchema, getPool } from "./db";
+import { normalizePhone } from "./phone";
 
 const META_GRAPH_VERSION = "v21.0";
 const DEFAULT_META_PAGE_ID = "61596786736859";
@@ -155,17 +156,20 @@ export async function insertMetaLeadIntoDb(
   const pool = getPool();
   const mapped = mapMetaFieldData(lead, formName);
 
+  const phoneNormalized = normalizePhone(mapped.phone);
+
   const res = await pool.query(
     `INSERT INTO leads (
-      name, phone, email, location, dimensions, service, stage,
+      name, phone, phone_normalized, email, location, dimensions, service, stage,
       source_form, utm_source, utm_medium, utm_campaign, external_id,
       status, notes, created_at
-    ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'meta_instant_form', 'meta', 'lead_ad', $8, $9, 'new', $10, $11)
+    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'meta_instant_form', 'meta', 'lead_ad', $9, $10, 'new', $11, $12)
     ON CONFLICT (external_id) DO NOTHING
     RETURNING id`,
     [
       mapped.name,
       mapped.phone,
+      phoneNormalized,
       mapped.email,
       mapped.location,
       mapped.dimensions,
