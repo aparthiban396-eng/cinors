@@ -25,7 +25,9 @@ import {
   Loader2,
   KeyRound,
   Shield,
+  Megaphone,
 } from "lucide-react";
+import { Ga4AnalyticsTab, MetaAdsAnalyticsTab } from "./AnalyticsTabs";
 import { SessionUser } from "@/lib/auth";
 import {
   AdminRole,
@@ -44,7 +46,7 @@ import {
   ServiceCount,
 } from "./types";
 
-type AdminTab = "overview" | "leads" | "users" | "integrations" | "audit";
+type AdminTab = "overview" | "leads" | "ga4" | "meta" | "users" | "audit";
 
 interface AdminDashboardClientProps {
   initialUser: SessionUser;
@@ -358,17 +360,13 @@ export default function AdminDashboardClient({
   }[] = [
     { id: "overview", label: "Overview", icon: LayoutDashboard, visible: true },
     { id: "leads", label: "Form Leads", icon: Inbox, visible: true },
+    { id: "ga4", label: "Google Analytics", icon: BarChart3, visible: true },
+    { id: "meta", label: "Meta Ads", icon: Megaphone, visible: true },
     {
       id: "users",
       label: "Users & RBAC",
       icon: Users,
       visible: canManageUsers,
-    },
-    {
-      id: "integrations",
-      label: "GA4 & Meta Ads",
-      icon: BarChart3,
-      visible: true,
     },
     { id: "audit", label: "Audit Log", icon: History, visible: canViewAudit },
   ];
@@ -1024,78 +1022,11 @@ export default function AdminDashboardClient({
           </div>
         )}
 
-        {/* TAB 4: GA4 & META ADS */}
-        {activeTab === "integrations" && (
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-white">
-                  Google Analytics 4 &amp; Google Ads
-                </h2>
-                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                  Tags Live on Site
-                </span>
-              </div>
-              <div className="space-y-2 text-xs text-white/70">
-                <p>
-                  GA4 Measurement ID:{" "}
-                  <code className="text-orange-400">G-09GN25DPCY</code>
-                </p>
-                <p>
-                  Google Ads Conversion ID:{" "}
-                  <code className="text-orange-400">
-                    AW-18611738019/0PNvCKjslcUdEKOr4qpF
-                  </code>
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 text-xs text-white/60 space-y-1.5">
-                <p className="font-bold text-white">
-                  Phase 2 (Live GA4 Charts inside Admin)
-                </p>
-                <p>
-                  Ready to connect via Google Analytics Data API once{" "}
-                  <code>GA4_PROPERTY_ID</code> and{" "}
-                  <code>GOOGLE_SERVICE_ACCOUNT_JSON</code> are added to Vercel.
-                </p>
-              </div>
-            </div>
+        {/* TAB 4: GOOGLE ANALYTICS (GA4) */}
+        {activeTab === "ga4" && <Ga4AnalyticsTab />}
 
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-white">
-                  Meta Pixel &amp; Meta Ads
-                </h2>
-                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                  Pixel Live on Site
-                </span>
-              </div>
-              <div className="space-y-2 text-xs text-white/70">
-                <p>
-                  Meta Pixel ID:{" "}
-                  <code className="text-orange-400">1123179113682325</code>
-                </p>
-                <p>
-                  Meta Ad Account ID:{" "}
-                  <code className="text-orange-400">1444694454502505</code>
-                </p>
-                <p>
-                  Events Tracked:{" "}
-                  <code className="text-white/90">PageView, Lead, Contact</code>
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 text-xs text-white/60 space-y-1.5">
-                <p className="font-bold text-white">
-                  Phase 3 (Campaign Spend &amp; CPL inside Admin)
-                </p>
-                <p>
-                  Ready to connect via Meta Marketing API once{" "}
-                  <code>META_ACCESS_TOKEN</code> and{" "}
-                  <code>META_AD_ACCOUNT_ID</code> are added to Vercel.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* TAB 5: META ADS */}
+        {activeTab === "meta" && <MetaAdsAnalyticsTab />}
 
         {/* TAB 5: AUDIT LOG */}
         {activeTab === "audit" && canViewAudit && (
