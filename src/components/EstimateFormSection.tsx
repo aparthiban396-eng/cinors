@@ -5,8 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Loader2, CheckCircle, ArrowRight } from "lucide-react";
 import { siteConfig, reportLeadConversion } from "@/data/siteData";
-
-const WEB3FORMS_KEY = "a479e76f-57bf-4088-822f-fbf39250b246";
+import { submitWebsiteLead } from "@/lib/submitLead";
 
 interface EstimateFormSectionProps {
   onOpenConsultation?: () => void;
@@ -35,27 +34,19 @@ export default function EstimateFormSection({
     setStatus("submitting");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `New Estimate Request — ${formData.name} | ${formData.service} | ${formData.location}`,
-          from_name: "CINORS Website",
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email || "Not provided",
-          "Site Location": formData.location,
-          "Approx. Dimensions / Span": formData.plotSize || "Not specified",
-          "Service Required": formData.service,
-          "Current Stage": formData.stage,
-          ...(sourcePageUrl ? { "Source Page": sourcePageUrl } : {}),
-          botcheck: "",
-        }),
+      const ok = await submitWebsiteLead({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        location: formData.location,
+        dimensions: formData.plotSize,
+        service: formData.service,
+        stage: formData.stage,
+        sourceForm: "estimate_section",
+        sourcePageUrl,
       });
 
-      const data = await response.json();
-      if (data.success) {
+      if (ok) {
         setStatus("success");
         reportLeadConversion(sourcePageUrl);
       } else {

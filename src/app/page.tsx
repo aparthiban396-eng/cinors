@@ -24,6 +24,7 @@ import ShowcaseModal from "@/components/ShowcaseModal";
 import { ShowcaseCardItem } from "@/components/ShowcaseCardItem";
 import EstimateFormSection from "@/components/EstimateFormSection";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import { submitWebsiteLead } from "@/lib/submitLead";
 
 import {
   siteConfig,
@@ -65,26 +66,18 @@ export default function HomePage() {
     setHeroFormStatus("submitting");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: "a479e76f-57bf-4088-822f-fbf39250b246",
-          subject: `New Estimate Request — ${heroFormData.name} | ${heroFormData.service} | ${heroFormData.location}`,
-          from_name: "CINORS Website",
-          name: heroFormData.name,
-          phone: heroFormData.phone,
-          email: heroFormData.email || "Not provided",
-          "Site Location": heroFormData.location,
-          "Approx. Dimensions / Span": heroFormData.plotSize || "Not specified",
-          "Service Required": heroFormData.service,
-          "Current Stage": heroFormData.stage,
-          botcheck: "",
-        }),
+      const ok = await submitWebsiteLead({
+        name: heroFormData.name,
+        phone: heroFormData.phone,
+        email: heroFormData.email,
+        location: heroFormData.location,
+        dimensions: heroFormData.plotSize,
+        service: heroFormData.service,
+        stage: heroFormData.stage,
+        sourceForm: "hero_form",
       });
 
-      const data = await response.json();
-      if (data.success) {
+      if (ok) {
         setHeroFormStatus("success");
         reportLeadConversion();
       } else {
