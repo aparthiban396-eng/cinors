@@ -39,15 +39,21 @@ export default function AdminLoginPage() {
     let active = true;
     fetch("/api/admin/bootstrap/")
       .then((res) => res.json())
-      .then((data: { dbConfigured?: boolean; needsSetup?: boolean; message?: string }) => {
-        if (!active) return;
-        setBootstrap({
-          loading: false,
-          dbConfigured: Boolean(data.dbConfigured),
-          needsSetup: Boolean(data.needsSetup),
-          message: data.message,
-        });
-      })
+      .then(
+        (data: {
+          dbConfigured?: boolean;
+          needsSetup?: boolean;
+          message?: string;
+        }) => {
+          if (!active) return;
+          setBootstrap({
+            loading: false,
+            dbConfigured: Boolean(data.dbConfigured),
+            needsSetup: Boolean(data.needsSetup),
+            message: data.message,
+          });
+        }
+      )
       .catch(() => {
         if (!active) return;
         setBootstrap({
@@ -97,31 +103,31 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy-950 via-navy-900 to-[#111936] flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-b from-navy-50/70 via-slate-50 to-white flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-5 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/60 hover:text-orange-400 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900/65 hover:text-orange-600 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to www.cinors.in
           </Link>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-orange-400 bg-orange-500/10 border border-orange-500/20 px-2.5 py-1 rounded-full">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-orange-600 bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-full">
             Admin Portal
           </span>
         </div>
 
-        <div className="bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl shadow-navy-950/5">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6 text-orange-400" />
+            <div className="w-11 h-11 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center">
+              <ShieldCheck className="w-6 h-6 text-orange-500" />
             </div>
             <div>
-              <h1 className="text-xl font-black tracking-tight text-white">
+              <h1 className="text-xl font-black tracking-tight text-navy-950">
                 {bootstrap.needsSetup ? "Setup Super Admin" : "CINORS Admin"}
               </h1>
-              <p className="text-xs text-white/55">
+              <p className="text-xs text-navy-900/60">
                 {bootstrap.needsSetup
                   ? "Create your first Super Admin account to initialize RBAC."
                   : "Sign in to manage leads, analytics, and team access."}
@@ -130,21 +136,21 @@ export default function AdminLoginPage() {
           </div>
 
           {bootstrap.loading ? (
-            <div className="py-10 flex items-center justify-center gap-2 text-sm text-white/60">
-              <Loader2 className="w-4 h-4 animate-spin text-orange-400" />
+            <div className="py-10 flex items-center justify-center gap-2 text-sm text-navy-900/60">
+              <Loader2 className="w-4 h-4 animate-spin text-orange-500" />
               Checking server configuration...
             </div>
           ) : !bootstrap.dbConfigured ? (
-            <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 text-xs text-amber-200 space-y-2">
-              <div className="flex items-center gap-2 font-bold text-amber-300">
+            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
+              <div className="flex items-center gap-2 font-bold text-amber-800">
                 <Database className="w-4 h-4 shrink-0" />
                 Database Connection Required
               </div>
-              <p className="leading-relaxed text-amber-100/80">
+              <p className="leading-relaxed text-amber-800/90">
                 {bootstrap.message ||
                   "Add DATABASE_URL (Neon Postgres) and AUTH_SECRET to your .env.local or Vercel Environment Variables, then reload."}
               </p>
-              <pre className="bg-navy-950/80 border border-white/10 rounded-lg p-2.5 text-[11px] text-white/80 overflow-x-auto">
+              <pre className="bg-slate-900 text-slate-100 rounded-lg p-2.5 text-[11px] overflow-x-auto">
 {`DATABASE_URL=postgresql://...
 AUTH_SECRET=replace-with-32-char-random-secret`}
               </pre>
@@ -152,54 +158,54 @@ AUTH_SECRET=replace-with-32-char-random-secret`}
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="flex items-start gap-2 bg-rose-500/10 border border-rose-500/30 text-rose-200 rounded-xl px-3.5 py-3 text-xs">
-                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-3.5 py-3 text-xs font-medium">
+                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
 
               {bootstrap.needsSetup && (
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1.5">
                     Full Name
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-white/35 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Parthiban"
+                      placeholder="e.g. CINORS"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none"
+                      className="w-full min-h-[44px] bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-navy-950 placeholder-slate-400 outline-none transition-colors"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">
+                <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-white/35 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     placeholder="admin@cinors.in"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none"
+                    className="w-full min-h-[44px] bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-navy-950 placeholder-slate-400 outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1.5">
+                <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1.5">
                   Password {bootstrap.needsSetup && "(min 8 characters)"}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-white/35 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
@@ -207,7 +213,7 @@ AUTH_SECRET=replace-with-32-char-random-secret`}
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none"
+                    className="w-full min-h-[44px] bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-navy-950 placeholder-slate-400 outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -215,7 +221,7 @@ AUTH_SECRET=replace-with-32-char-random-secret`}
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-orange-500/20 text-sm cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[46px] flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-orange-500/20 text-sm cursor-pointer disabled:opacity-60"
               >
                 {submitting ? (
                   <>

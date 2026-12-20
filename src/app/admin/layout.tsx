@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import AdminPwaRegister from "@/components/admin/AdminPwaRegister";
 
 export const viewport: Viewport = {
-  themeColor: "#081c3a",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   title: "CINORS Admin Dashboard",
   description: "Internal lead, analytics, and RBAC administration for CINORS.",
   manifest: "/admin-manifest.webmanifest",
-  appleWebApp: {
+    appleWebApp: {
     capable: true,
     title: "CINORS Admin",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
   icons: {
     icon: [
@@ -38,7 +38,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-navy-950 text-white overflow-x-hidden">
+    <div className="min-h-screen bg-slate-50 text-navy-950 overflow-x-hidden">
       <AdminPwaRegister />
       {children}
     </div>

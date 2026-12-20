@@ -447,21 +447,21 @@ export default function AdminDashboardClient({
   );
 
   return (
-    <div className="min-h-screen bg-navy-950 text-white flex flex-col lg:flex-row overflow-x-hidden">
+    <div className="min-h-screen bg-slate-50 text-navy-950 flex flex-col lg:flex-row overflow-x-hidden">
       {/* Mobile top bar */}
-      <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/10 bg-navy-900/95 backdrop-blur-md sticky top-0 z-30">
+      <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-black tracking-tight text-lg text-white">
+          <span className="font-black tracking-tight text-lg text-navy-950">
             CINORS
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 shrink-0">
+          <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200 shrink-0">
             Admin
           </span>
         </div>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="w-11 h-11 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+          className="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-navy-950 flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
           aria-label="Open menu"
         >
           <Menu className="w-5 h-5" />
@@ -469,16 +469,16 @@ export default function AdminDashboardClient({
       </header>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-white/10 bg-navy-900/60 p-4 sticky top-0 h-screen z-20">
+      <aside className="hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-slate-200 bg-white p-4 sticky top-0 h-screen z-20">
         <div>
-          <div className="hidden lg:flex items-center justify-between px-2 py-3 mb-5 border-b border-white/10">
+          <div className="hidden lg:flex items-center justify-between px-2 py-3 mb-5 border-b border-slate-200">
             <div>
-              <span className="font-black tracking-tight text-xl text-white">
+              <span className="font-black tracking-tight text-xl text-navy-950">
                 CINORS
               </span>
-              <p className="text-[11px] text-white/45">Lead &amp; Admin Portal</p>
+              <p className="text-[11px] text-navy-900/50">Lead &amp; Admin Portal</p>
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30">
+            <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200">
               v1
             </span>
           </div>
@@ -498,8 +498,8 @@ export default function AdminDashboardClient({
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                       active
-                        ? "bg-orange-500 text-white shadow-lg shadow-orange-500/20"
-                        : "text-white/70 hover:text-white hover:bg-white/5"
+                        ? "bg-orange-500 text-white shadow-md shadow-orange-500/20"
+                        : "text-navy-900/70 hover:text-navy-950 hover:bg-slate-100"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -510,8 +510,8 @@ export default function AdminDashboardClient({
                       <span
                         className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
                           active
-                            ? "bg-white/20 text-white"
-                            : "bg-orange-500/20 text-orange-300"
+                            ? "bg-white/25 text-white"
+                            : "bg-orange-50 text-orange-600 border border-orange-200"
                         }`}
                       >
                         {summary.new_count}
@@ -523,12 +523,12 @@ export default function AdminDashboardClient({
           </nav>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-white/10 space-y-3">
-          <div className="bg-white/[0.03] border border-white/10 rounded-xl p-3">
-            <p className="text-xs font-bold text-white truncate">
+        <div className="pt-4 mt-4 border-t border-slate-200 space-y-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p className="text-xs font-bold text-navy-950 truncate">
               {initialUser.name}
             </p>
-            <p className="text-[11px] text-white/45 truncate mb-2">
+            <p className="text-[11px] text-navy-900/55 truncate mb-2">
               {initialUser.email}
             </p>
             <span
@@ -543,13 +543,13 @@ export default function AdminDashboardClient({
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex-1 text-center text-xs font-semibold text-white/65 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-2 transition-all"
+              className="flex-1 text-center text-xs font-semibold text-navy-900/75 hover:text-navy-950 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg py-2 transition-all"
             >
               View Site
             </Link>
             <button
               onClick={handleLogout}
-              className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-300 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-lg transition-all cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-all cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Logout
@@ -563,10 +563,10 @@ export default function AdminDashboardClient({
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white truncate">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-navy-950 truncate">
               {navItems.find((n) => n.id === activeTab)?.label}
             </h1>
-            <p className="text-xs text-white/50 mt-0.5">
+            <p className="text-xs text-navy-900/55 mt-0.5">
               CINORS Engineering &amp; Roofing — Live Lead Pipeline &amp; Team Control
             </p>
           </div>
@@ -574,7 +574,7 @@ export default function AdminDashboardClient({
             <button
               onClick={loadAll}
               disabled={loading}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl lg:rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/80 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl lg:rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-900 shadow-sm transition-all cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -584,7 +584,7 @@ export default function AdminDashboardClient({
             {canExportLeads && (
               <a
                 href={exportUrl}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl lg:rounded-lg bg-orange-500 hover:bg-orange-600 text-xs font-bold text-white transition-all shadow-lg shadow-orange-500/20"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl lg:rounded-lg bg-orange-500 hover:bg-orange-600 text-xs font-bold text-white transition-all shadow-md shadow-orange-500/20"
               >
                 <Download className="w-3.5 h-3.5" />
                 Export CSV
@@ -598,14 +598,14 @@ export default function AdminDashboardClient({
           <div
             className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border text-xs font-medium ${
               banner.type === "success"
-                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
-                : "bg-rose-500/10 border-rose-500/30 text-rose-200"
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-rose-50 border-rose-200 text-rose-800"
             }`}
           >
             {banner.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             )}
             <span>{banner.text}</span>
           </div>
@@ -616,26 +616,26 @@ export default function AdminDashboardClient({
           <div className="space-y-6">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {[
-                { label: "Total Leads", value: summary.total, accent: "text-white" },
-                { label: "New / Unread", value: summary.new_count, accent: "text-orange-400" },
-                { label: "Due / Overdue", value: `${summary.due_today_count} / ${summary.overdue_count}`, accent: summary.overdue_count > 0 ? "text-rose-400" : "text-sky-400" },
-                { label: "Quoted", value: summary.quoted_count, accent: "text-violet-400" },
+                { label: "Total Leads", value: summary.total, accent: "text-navy-950" },
+                { label: "New / Unread", value: summary.new_count, accent: "text-orange-600" },
+                { label: "Due / Overdue", value: `${summary.due_today_count} / ${summary.overdue_count}`, accent: summary.overdue_count > 0 ? "text-rose-600" : "text-sky-600" },
+                { label: "Quoted", value: summary.quoted_count, accent: "text-violet-600" },
                 {
                   label: "Pipeline (₹)",
                   value: `₹${Number(summary.pipeline_value || 0).toLocaleString("en-IN")}`,
-                  accent: "text-amber-400",
+                  accent: "text-amber-600",
                 },
                 {
                   label: `Won (${winRate}%)`,
                   value: `₹${Number(summary.won_value || 0).toLocaleString("en-IN")}`,
-                  accent: "text-emerald-400",
+                  accent: "text-emerald-600",
                 },
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 sm:p-4 min-w-0"
+                  className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 min-w-0 shadow-sm"
                 >
-                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/45 truncate">
+                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-navy-900/50 truncate">
                     {card.label}
                   </p>
                   <p className={`text-lg sm:text-2xl font-black mt-1 break-words tabular-nums ${card.accent}`}>
@@ -646,11 +646,11 @@ export default function AdminDashboardClient({
             </div>
 
             {(summary.overdue_count > 0 || summary.due_today_count > 0) && (
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-3 text-xs">
-                <span className="text-amber-200 font-medium">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-xs">
+                <span className="text-amber-900 font-medium">
                   Follow-up reminder:{" "}
                   <strong>{summary.due_today_count}</strong> due today,{" "}
-                  <strong className="text-rose-300">{summary.overdue_count}</strong> overdue.
+                  <strong className="text-rose-600">{summary.overdue_count}</strong> overdue.
                 </span>
                 <button
                   type="button"
@@ -658,7 +658,7 @@ export default function AdminDashboardClient({
                     setFollowUpFilter(summary.overdue_count > 0 ? "overdue" : "due_today");
                     setActiveTab("leads");
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold cursor-pointer"
                 >
                   View Follow-Ups
                 </button>
@@ -667,27 +667,27 @@ export default function AdminDashboardClient({
 
             <div className="grid lg:grid-cols-3 gap-6">
               {/* 14-day Lead Trend */}
-              <div className="lg:col-span-2 bg-white/[0.03] border border-white/10 rounded-2xl p-5">
+              <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h2 className="text-sm font-bold text-white">
+                    <h2 className="text-sm font-bold text-navy-950">
                       14-Day Lead Volume
                     </h2>
-                    <p className="text-xs text-white/45">
+                    <p className="text-xs text-navy-900/55">
                       Daily enquiries captured across all website forms
                     </p>
                   </div>
-                  <span className="text-xs text-white/50">
-                    30d total: <strong className="text-white">{summary.last_30_days}</strong>
+                  <span className="text-xs text-navy-900/60">
+                    30d total: <strong className="text-navy-950">{summary.last_30_days}</strong>
                   </span>
                 </div>
 
                 {byDay.length === 0 ? (
-                  <div className="h-40 flex items-center justify-center text-xs text-white/40">
+                  <div className="h-40 flex items-center justify-center text-xs text-navy-900/45">
                     No form submissions recorded yet.
                   </div>
                 ) : (
-                  <div className="h-44 flex items-end gap-2 pt-4">
+                  <div className="h-44 flex items-end gap-1.5 sm:gap-2 pt-4">
                     {byDay.map((d) => {
                       const heightPct = Math.max(
                         10,
@@ -698,16 +698,16 @@ export default function AdminDashboardClient({
                           key={d.day}
                           className="flex-1 flex flex-col items-center gap-1.5 min-w-0"
                         >
-                          <span className="text-[10px] font-bold text-white/75">
+                          <span className="text-[10px] font-bold text-navy-900/80">
                             {d.count}
                           </span>
-                          <div className="w-full bg-white/5 rounded-t-md h-28 flex items-end overflow-hidden">
+                          <div className="w-full bg-slate-100 rounded-t-md h-28 flex items-end overflow-hidden">
                             <div
                               style={{ height: `${heightPct}%` }}
                               className="w-full bg-gradient-to-t from-orange-600 to-orange-400 rounded-t-md"
                             />
                           </div>
-                          <span className="text-[9px] text-white/40 truncate w-full text-center">
+                          <span className="text-[9px] text-navy-900/45 truncate w-full text-center">
                             {d.day.slice(5)}
                           </span>
                         </div>
@@ -718,9 +718,9 @@ export default function AdminDashboardClient({
               </div>
 
               {/* Pipeline & Top Services */}
-              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 space-y-5">
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-5 shadow-sm">
                 <div>
-                  <h2 className="text-sm font-bold text-white mb-3">
+                  <h2 className="text-sm font-bold text-navy-950 mb-3">
                     Pipeline Breakdown
                   </h2>
                   <div className="space-y-2.5 text-xs">
@@ -742,18 +742,18 @@ export default function AdminDashboardClient({
                         >
                           {LEAD_STATUS_META[statusKey].label}
                         </span>
-                        <span className="font-bold text-white">{count}</span>
+                        <span className="font-bold text-navy-950">{count}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
-                  <h2 className="text-sm font-bold text-white mb-3">
+                <div className="pt-4 border-t border-slate-200">
+                  <h2 className="text-sm font-bold text-navy-950 mb-3">
                     Top Requested Services
                   </h2>
                   {byService.length === 0 ? (
-                    <p className="text-xs text-white/40">No service data yet.</p>
+                    <p className="text-xs text-navy-900/45">No service data yet.</p>
                   ) : (
                     <div className="space-y-2">
                       {byService.slice(0, 5).map((item) => (
@@ -761,10 +761,10 @@ export default function AdminDashboardClient({
                           key={item.service}
                           className="flex items-center justify-between gap-2 text-xs"
                         >
-                          <span className="text-white/75 truncate">
+                          <span className="text-navy-900/80 truncate">
                             {item.service}
                           </span>
-                          <span className="font-bold text-orange-400 shrink-0">
+                          <span className="font-bold text-orange-600 shrink-0">
                             {item.count}
                           </span>
                         </div>
@@ -780,22 +780,22 @@ export default function AdminDashboardClient({
         {/* TAB 2: FORM MANAGEMENT */}
         {activeTab === "leads" && (
           <div className="space-y-4">
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-3">
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-3 shadow-sm">
               <div className="relative sm:col-span-2 lg:flex-1">
-                <Search className="w-4 h-4 text-white/35 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Search name, phone, city, email, or service..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full min-h-[44px] lg:min-h-0 bg-white/5 border border-white/10 focus:border-orange-500 rounded-xl pl-10 pr-3.5 py-2 text-sm text-white placeholder-white/30 outline-none"
+                  className="w-full min-h-[44px] lg:min-h-0 bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-xl pl-10 pr-3.5 py-2 text-sm text-navy-950 placeholder-slate-400 outline-none"
                 />
               </div>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="min-h-[44px] lg:min-h-0 bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
+                className="min-h-[44px] lg:min-h-0 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-navy-950 outline-none"
               >
                 <option value="all">All Statuses</option>
                 {LEAD_STATUSES.map((s) => (
@@ -808,7 +808,7 @@ export default function AdminDashboardClient({
               <select
                 value={serviceFilter}
                 onChange={(e) => setServiceFilter(e.target.value)}
-                className="min-h-[44px] lg:min-h-0 bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none lg:max-w-xs"
+                className="min-h-[44px] lg:min-h-0 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-navy-950 outline-none lg:max-w-xs"
               >
                 <option value="all">All Services</option>
                 {uniqueServices.map((svc) => (
@@ -821,7 +821,7 @@ export default function AdminDashboardClient({
               <select
                 value={followUpFilter}
                 onChange={(e) => setFollowUpFilter(e.target.value)}
-                className="min-h-[44px] lg:min-h-0 bg-navy-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs font-semibold text-white outline-none"
+                className="min-h-[44px] lg:min-h-0 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-navy-950 outline-none"
               >
                 <option value="all">All Follow-Ups</option>
                 <option value="due_today">Due Today</option>
@@ -834,7 +834,7 @@ export default function AdminDashboardClient({
                   type="button"
                   onClick={handleSyncMetaLeads}
                   disabled={syncingMeta}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-bold text-sky-300 transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap"
                 >
                   {syncingMeta ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -849,7 +849,7 @@ export default function AdminDashboardClient({
             {/* Mobile Leads Card List */}
             <div className="md:hidden space-y-3">
               {leads.length === 0 ? (
-                <div className="bg-white/[0.03] border border-white/10 rounded-2xl py-10 px-4 text-center text-xs text-white/45">
+                <div className="bg-white border border-slate-200 rounded-2xl py-10 px-4 text-center text-xs text-navy-900/50">
                   {loading ? "Loading leads..." : "No matching leads found."}
                 </div>
               ) : (
@@ -869,23 +869,23 @@ export default function AdminDashboardClient({
                     <div
                       key={lead.id}
                       onClick={() => openLeadModal(lead)}
-                      className="bg-white/[0.03] active:bg-white/[0.06] border border-white/10 rounded-2xl p-4 space-y-3 cursor-pointer transition-colors"
+                      className="bg-white active:bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 cursor-pointer shadow-sm transition-colors"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <p className="font-bold text-sm text-white truncate">
+                            <p className="font-bold text-sm text-navy-950 truncate">
                               {lead.name}
                             </p>
                             {lead.duplicate_count > 1 && (
-                              <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[9px] font-bold text-amber-300">
+                              <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[9px] font-bold text-amber-700">
                                 {lead.duplicate_count}x
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-orange-400 font-semibold mt-0.5">
+                          <p className="text-xs text-orange-600 font-semibold mt-0.5">
                             {lead.phone} &bull;{" "}
-                            <span className="text-white/65 font-normal">
+                            <span className="text-navy-900/65 font-normal">
                               {lead.location}
                             </span>
                           </p>
@@ -900,32 +900,32 @@ export default function AdminDashboardClient({
                         </span>
                       </div>
 
-                      <div className="text-xs text-white/75 space-y-1">
+                      <div className="text-xs text-navy-900/80 space-y-1">
                         <p className="truncate font-medium">{lead.service}</p>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/50">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-navy-900/55">
                           <span>{lead.source_form}</span>
                           {lead.follow_up_date && (
                             <span
                               className={
                                 isOverdue
-                                  ? "text-rose-400 font-semibold"
+                                  ? "text-rose-600 font-semibold"
                                   : isDueToday
-                                  ? "text-amber-300 font-semibold"
-                                  : "text-white/70"
+                                  ? "text-amber-700 font-semibold"
+                                  : "text-navy-900/75"
                               }
                             >
                               Follow-up: {lead.follow_up_date}
                             </span>
                           )}
                           {lead.estimated_value != null && (
-                            <span className="text-emerald-400 font-bold">
+                            <span className="text-emerald-600 font-bold">
                               ₹{lead.estimated_value.toLocaleString("en-IN")}
                             </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-white/50">
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-navy-900/55">
                         <span>{lead.assigned_to_name || "Unassigned"}</span>
                         <span>{formatDateTime(lead.created_at)}</span>
                       </div>
@@ -936,11 +936,11 @@ export default function AdminDashboardClient({
             </div>
 
             {/* Desktop Leads Table */}
-            <div className="hidden md:block bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden">
+            <div className="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 text-[10px] font-black uppercase tracking-wider text-white/45 bg-white/[0.02]">
+                    <tr className="border-b border-slate-200 text-[10px] font-black uppercase tracking-wider text-navy-900/50 bg-slate-50">
                       <th className="py-3.5 px-4">Lead</th>
                       <th className="py-3.5 px-4">Location &amp; Span</th>
                       <th className="py-3.5 px-4">Service</th>
@@ -951,12 +951,12 @@ export default function AdminDashboardClient({
                       <th className="py-3.5 px-4">Received</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-slate-100">
                     {leads.length === 0 ? (
                       <tr>
                         <td
                           colSpan={8}
-                          className="py-10 text-center text-white/45"
+                          className="py-10 text-center text-navy-900/45"
                         >
                           {loading
                             ? "Loading leads..."
@@ -980,39 +980,39 @@ export default function AdminDashboardClient({
                           <tr
                             key={lead.id}
                             onClick={() => openLeadModal(lead)}
-                            className="hover:bg-white/[0.04] transition-colors cursor-pointer"
+                            className="hover:bg-slate-50 transition-colors cursor-pointer"
                           >
                             <td className="py-3.5 px-4">
                               <div className="flex items-center gap-1.5">
-                                <p className="font-bold text-white">{lead.name}</p>
+                                <p className="font-bold text-navy-950">{lead.name}</p>
                                 {lead.duplicate_count > 1 && (
-                                  <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[9px] font-bold text-amber-300">
+                                  <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[9px] font-bold text-amber-700">
                                     {lead.duplicate_count}x
                                   </span>
                                 )}
                               </div>
-                              <p className="text-orange-400 font-medium">
+                              <p className="text-orange-600 font-medium">
                                 {lead.phone}
                               </p>
                             </td>
                             <td className="py-3.5 px-4">
-                              <p className="text-white/85">{lead.location}</p>
-                              <p className="text-white/40">
+                              <p className="text-navy-900">{lead.location}</p>
+                              <p className="text-navy-900/45">
                                 {lead.dimensions || "—"}
                               </p>
                             </td>
                             <td className="py-3.5 px-4 max-w-[220px]">
-                              <p className="text-white/85 truncate">
+                              <p className="text-navy-900 truncate">
                                 {lead.service}
                               </p>
-                              <p className="text-white/40 truncate">
+                              <p className="text-navy-900/45 truncate">
                                 {lead.stage}
                               </p>
                             </td>
                             <td className="py-3.5 px-4">
-                              <p className="text-white/75">{lead.source_form}</p>
+                              <p className="text-navy-900/75">{lead.source_form}</p>
                               {lead.utm_source && (
-                                <p className="text-[10px] text-sky-400">
+                                <p className="text-[10px] text-sky-600">
                                   utm: {lead.utm_source}
                                 </p>
                               )}
@@ -1033,10 +1033,10 @@ export default function AdminDashboardClient({
                                 <p
                                   className={`font-semibold ${
                                     isOverdue
-                                      ? "text-rose-400"
+                                      ? "text-rose-600"
                                       : isDueToday
-                                      ? "text-amber-300"
-                                      : "text-white/75"
+                                      ? "text-amber-700"
+                                      : "text-navy-900/75"
                                   }`}
                                 >
                                   {lead.follow_up_date}
@@ -1047,18 +1047,18 @@ export default function AdminDashboardClient({
                                     : ""}
                                 </p>
                               ) : (
-                                <p className="text-white/35">No follow-up</p>
+                                <p className="text-navy-900/35">No follow-up</p>
                               )}
                               {lead.estimated_value != null && (
-                                <p className="text-[10px] text-emerald-400 font-bold">
+                                <p className="text-[10px] text-emerald-600 font-bold">
                                   ₹{lead.estimated_value.toLocaleString("en-IN")}
                                 </p>
                               )}
                             </td>
-                            <td className="py-3.5 px-4 text-white/70">
+                            <td className="py-3.5 px-4 text-navy-900/75">
                               {lead.assigned_to_name || "Unassigned"}
                             </td>
-                            <td className="py-3.5 px-4 text-white/50 whitespace-nowrap">
+                            <td className="py-3.5 px-4 text-navy-900/55 whitespace-nowrap">
                               {formatDateTime(lead.created_at)}
                             </td>
                           </tr>
@@ -1080,14 +1080,14 @@ export default function AdminDashboardClient({
               {(Object.keys(ROLE_META) as AdminRole[]).map((roleKey) => (
                 <div
                   key={roleKey}
-                  className="bg-white/[0.03] border border-white/10 rounded-2xl p-4"
+                  className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm"
                 >
                   <span
                     className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border mb-2 ${ROLE_META[roleKey].badgeClass}`}
                   >
                     {ROLE_META[roleKey].label}
                   </span>
-                  <p className="text-xs text-white/65 leading-relaxed">
+                  <p className="text-xs text-navy-900/70 leading-relaxed">
                     {ROLE_META[roleKey].description}
                   </p>
                 </div>
@@ -1098,17 +1098,17 @@ export default function AdminDashboardClient({
               {/* Add User Form */}
               <form
                 onSubmit={handleCreateUser}
-                className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 space-y-4 h-fit"
+                className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 h-fit shadow-sm"
               >
                 <div className="flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-orange-400" />
-                  <h2 className="text-sm font-bold text-white">
+                  <UserPlus className="w-4 h-4 text-orange-500" />
+                  <h2 className="text-sm font-bold text-navy-950">
                     Add Team Member
                   </h2>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Full Name
                   </label>
                   <input
@@ -1117,12 +1117,12 @@ export default function AdminDashboardClient({
                     value={newUserName}
                     onChange={(e) => setNewUserName(e.target.value)}
                     placeholder="e.g. Karthik R"
-                    className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                    className="w-full min-h-[42px] bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-lg px-3 py-2 text-sm text-navy-950 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Email
                   </label>
                   <input
@@ -1131,12 +1131,12 @@ export default function AdminDashboardClient({
                     value={newUserEmail}
                     onChange={(e) => setNewUserEmail(e.target.value)}
                     placeholder="karthik@cinors.in"
-                    className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                    className="w-full min-h-[42px] bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-lg px-3 py-2 text-sm text-navy-950 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Password (min 8 chars)
                   </label>
                   <input
@@ -1146,18 +1146,18 @@ export default function AdminDashboardClient({
                     value={newUserPassword}
                     onChange={(e) => setNewUserPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                    className="w-full min-h-[42px] bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-lg px-3 py-2 text-sm text-navy-950 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Role
                   </label>
                   <select
                     value={newUserRole}
                     onChange={(e) => setNewUserRole(e.target.value as AdminRole)}
-                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                    className="w-full min-h-[42px] bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-navy-950 outline-none"
                   >
                     <option value="sales_bd">Sales / BD</option>
                     <option value="viewer">Viewer</option>
@@ -1168,7 +1168,7 @@ export default function AdminDashboardClient({
                 <button
                   type="submit"
                   disabled={creatingUser}
-                  className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-xs transition-all cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-xs transition-all cursor-pointer disabled:opacity-60 shadow-sm shadow-orange-500/20"
                 >
                   {creatingUser ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1180,11 +1180,11 @@ export default function AdminDashboardClient({
               </form>
 
               {/* Users List */}
-              <div className="lg:col-span-2 bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden">
+              <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-white/10 text-[10px] font-black uppercase tracking-wider text-white/45 bg-white/[0.02]">
+                      <tr className="border-b border-slate-200 text-[10px] font-black uppercase tracking-wider text-navy-900/50 bg-slate-50">
                         <th className="py-3.5 px-4">User</th>
                         <th className="py-3.5 px-4">Role</th>
                         <th className="py-3.5 px-4">Status</th>
@@ -1192,21 +1192,21 @@ export default function AdminDashboardClient({
                         <th className="py-3.5 px-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-slate-100">
                       {users.map((u) => {
                         const isSelf = u.id === initialUser.id;
                         return (
-                          <tr key={u.id}>
+                          <tr key={u.id} className="hover:bg-slate-50">
                             <td className="py-3.5 px-4">
-                              <p className="font-bold text-white">
+                              <p className="font-bold text-navy-950">
                                 {u.name}{" "}
                                 {isSelf && (
-                                  <span className="text-[10px] text-orange-400">
+                                  <span className="text-[10px] text-orange-600">
                                     (You)
                                   </span>
                                 )}
                               </p>
-                              <p className="text-white/45">{u.email}</p>
+                              <p className="text-navy-900/55">{u.email}</p>
                             </td>
                             <td className="py-3.5 px-4">
                               <select
@@ -1217,7 +1217,7 @@ export default function AdminDashboardClient({
                                     role: e.target.value as AdminRole,
                                   })
                                 }
-                                className="bg-navy-950 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-white outline-none disabled:opacity-50"
+                                className="bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-navy-950 outline-none disabled:opacity-50"
                               >
                                 <option value="super_admin">Super Admin</option>
                                 <option value="sales_bd">Sales / BD</option>
@@ -1234,14 +1234,14 @@ export default function AdminDashboardClient({
                                 }
                                 className={`px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase cursor-pointer disabled:opacity-50 ${
                                   u.is_active
-                                    ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-                                    : "bg-rose-500/15 text-rose-400 border-rose-500/30"
+                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                    : "bg-rose-50 text-rose-700 border-rose-200"
                                 }`}
                               >
                                 {u.is_active ? "Active" : "Disabled"}
                               </button>
                             </td>
-                            <td className="py-3.5 px-4 text-white/50">
+                            <td className="py-3.5 px-4 text-navy-900/55">
                               {formatDateTime(u.last_login_at)}
                             </td>
                             <td className="py-3.5 px-4 text-right">
@@ -1251,7 +1251,7 @@ export default function AdminDashboardClient({
                                     handleResetPassword(u.id, u.email)
                                   }
                                   title="Reset password"
-                                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white cursor-pointer"
+                                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900/75 hover:text-navy-950 cursor-pointer"
                                 >
                                   <KeyRound className="w-3.5 h-3.5" />
                                 </button>
@@ -1261,7 +1261,7 @@ export default function AdminDashboardClient({
                                       handleDeleteUser(u.id, u.email)
                                     }
                                     title="Delete user"
-                                    className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -1287,11 +1287,11 @@ export default function AdminDashboardClient({
 
         {/* TAB 5: AUDIT LOG */}
         {activeTab === "audit" && canViewAudit && (
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-[10px] font-black uppercase tracking-wider text-white/45 bg-white/[0.02]">
+                  <tr className="border-b border-slate-200 text-[10px] font-black uppercase tracking-wider text-navy-900/50 bg-slate-50">
                     <th className="py-3.5 px-4">Timestamp</th>
                     <th className="py-3.5 px-4">Actor</th>
                     <th className="py-3.5 px-4">Action</th>
@@ -1299,36 +1299,36 @@ export default function AdminDashboardClient({
                     <th className="py-3.5 px-4">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-slate-100">
                   {auditLogs.length === 0 ? (
                     <tr>
                       <td
                         colSpan={5}
-                        className="py-10 text-center text-white/45"
+                        className="py-10 text-center text-navy-900/45"
                       >
                         No audit events recorded yet.
                       </td>
                     </tr>
                   ) : (
                     auditLogs.map((log) => (
-                      <tr key={log.id}>
-                        <td className="py-3 px-4 text-white/50 whitespace-nowrap">
+                      <tr key={log.id} className="hover:bg-slate-50">
+                        <td className="py-3 px-4 text-navy-900/55 whitespace-nowrap">
                           {formatDateTime(log.created_at)}
                         </td>
-                        <td className="py-3 px-4 text-white/85">
+                        <td className="py-3 px-4 text-navy-950 font-medium">
                           {log.actor_email || "System"}
                         </td>
                         <td className="py-3 px-4">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-orange-300">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-orange-50 border border-orange-200 text-[10px] font-mono text-orange-700">
                             <Shield className="w-3 h-3" />
                             {log.action}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-white/70">
+                        <td className="py-3 px-4 text-navy-900/75">
                           {log.target_type}
                           {log.target_id ? ` #${log.target_id}` : ""}
                         </td>
-                        <td className="py-3 px-4 text-white/45 font-mono text-[11px] max-w-xs truncate">
+                        <td className="py-3 px-4 text-navy-900/50 font-mono text-[11px] max-w-xs truncate">
                           {log.details ? JSON.stringify(log.details) : "—"}
                         </td>
                       </tr>
@@ -1347,7 +1347,7 @@ export default function AdminDashboardClient({
         style={{
           paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)",
         }}
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-navy-900/95 backdrop-blur-lg border-t border-white/15 px-3 pt-2"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(8,28,58,0.06)] px-3 pt-2"
       >
         <div className="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
           {[
@@ -1364,8 +1364,8 @@ export default function AdminDashboardClient({
                 onClick={() => setActiveTab(item.id)}
                 className={`relative min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-all active:scale-95 cursor-pointer ${
                   isActive
-                    ? "bg-orange-500/15 text-orange-400"
-                    : "text-white/65 hover:text-white"
+                    ? "bg-orange-50 text-orange-600"
+                    : "text-navy-900/60 hover:text-navy-950"
                 }`}
               >
                 {typeof item.badge === "number" && item.badge > 0 && (
@@ -1382,9 +1382,9 @@ export default function AdminDashboardClient({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-white/80 hover:text-white bg-white/[0.04] active:scale-95 transition-all cursor-pointer"
+            className="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-navy-950 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all cursor-pointer"
           >
-            <Menu className="w-4 h-4 text-orange-400" />
+            <Menu className="w-4 h-4 text-orange-500" />
             <span>Menu</span>
           </button>
         </div>
@@ -1401,25 +1401,25 @@ export default function AdminDashboardClient({
 
       {/* LEAD DETAIL MODAL */}
       {selectedLead && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-navy-950/50 backdrop-blur-sm">
           <div
             style={{
               paddingBottom: "env(safe-area-inset-bottom, 0px)",
             }}
-            className="w-full sm:max-w-lg bg-navy-900 border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col"
+            className="w-full sm:max-w-lg bg-white border-t sm:border border-slate-200 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-orange-400">
+                <span className="text-[10px] font-black uppercase tracking-widest text-orange-600">
                   Lead #{selectedLead.id}
                 </span>
-                <h3 className="text-lg font-black text-white">
+                <h3 className="text-lg font-black text-navy-950">
                   {selectedLead.name}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedLead(null)}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 cursor-pointer"
+                className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900/70 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1430,7 +1430,7 @@ export default function AdminDashboardClient({
               className="p-6 space-y-4 overflow-y-auto text-xs"
             >
               {selectedLead.duplicate_count > 1 && (
-                <div className="flex items-center justify-between gap-2 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-amber-200">
+                <div className="flex items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-amber-900">
                   <span>
                     Duplicate phone: <strong>{selectedLead.duplicate_count}</strong> enquiries share this number.
                   </span>
@@ -1442,7 +1442,7 @@ export default function AdminDashboardClient({
                       setSelectedLead(null);
                       setActiveTab("leads");
                     }}
-                    className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-600 text-white font-bold cursor-pointer"
                   >
                     Filter All
                   </button>
@@ -1452,16 +1452,16 @@ export default function AdminDashboardClient({
               <div className="flex flex-wrap gap-2">
                 <a
                   href={`tel:${selectedLead.phone}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-navy-950 font-semibold"
                 >
-                  <Phone className="w-3.5 h-3.5 text-orange-400" />
+                  <Phone className="w-3.5 h-3.5 text-orange-500" />
                   {selectedLead.phone}
                 </a>
                 <a
                   href={`https://wa.me/91${selectedLead.phone.replace(/\D/g, "").slice(-10)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-semibold"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   WhatsApp
@@ -1471,7 +1471,7 @@ export default function AdminDashboardClient({
                     href={selectedLead.source_page_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/75"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-navy-900/80"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Source Page
@@ -1479,40 +1479,40 @@ export default function AdminDashboardClient({
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-3 bg-white/[0.03] border border-white/10 rounded-xl p-3.5">
+              <div className="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                 <div>
-                  <p className="text-white/45">Location</p>
-                  <p className="font-semibold text-white">
+                  <p className="text-navy-900/50">Location</p>
+                  <p className="font-semibold text-navy-950">
                     {selectedLead.location}
                   </p>
                 </div>
                 <div>
-                  <p className="text-white/45">Dimensions / Span</p>
-                  <p className="font-semibold text-white">
+                  <p className="text-navy-900/50">Dimensions / Span</p>
+                  <p className="font-semibold text-navy-950">
                     {selectedLead.dimensions || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-white/45">Service</p>
-                  <p className="font-semibold text-white">
+                  <p className="text-navy-900/50">Service</p>
+                  <p className="font-semibold text-navy-950">
                     {selectedLead.service}
                   </p>
                 </div>
                 <div>
-                  <p className="text-white/45">Project Stage</p>
-                  <p className="font-semibold text-white">
+                  <p className="text-navy-900/50">Project Stage</p>
+                  <p className="font-semibold text-navy-950">
                     {selectedLead.stage}
                   </p>
                 </div>
                 <div>
-                  <p className="text-white/45">Email</p>
-                  <p className="font-semibold text-white">
+                  <p className="text-navy-900/50">Email</p>
+                  <p className="font-semibold text-navy-950">
                     {selectedLead.email || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-white/45">Attribution</p>
-                  <p className="font-semibold text-white">
+                  <p className="text-navy-900/50">Attribution</p>
+                  <p className="font-semibold text-navy-950">
                     {selectedLead.utm_source
                       ? `${selectedLead.utm_source}${
                           selectedLead.utm_campaign
@@ -1526,7 +1526,7 @@ export default function AdminDashboardClient({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Pipeline Status
                   </label>
                   <select
@@ -1535,7 +1535,7 @@ export default function AdminDashboardClient({
                     onChange={(e) =>
                       setLeadStatusDraft(e.target.value as LeadStatus)
                     }
-                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none disabled:opacity-60"
+                    className="w-full min-h-[42px] bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-navy-950 outline-none disabled:opacity-60"
                   >
                     {LEAD_STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -1546,14 +1546,14 @@ export default function AdminDashboardClient({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Assigned To
                   </label>
                   <select
                     value={leadAssigneeDraft}
                     disabled={!canEditLeads}
                     onChange={(e) => setLeadAssigneeDraft(e.target.value)}
-                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none disabled:opacity-60"
+                    className="w-full min-h-[42px] bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-navy-950 outline-none disabled:opacity-60"
                   >
                     <option value="">Unassigned</option>
                     {users.map((u) => (
@@ -1567,7 +1567,7 @@ export default function AdminDashboardClient({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Follow-Up Date
                   </label>
                   <input
@@ -1575,12 +1575,12 @@ export default function AdminDashboardClient({
                     disabled={!canEditLeads}
                     value={leadFollowUpDraft}
                     onChange={(e) => setLeadFollowUpDraft(e.target.value)}
-                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none disabled:opacity-60"
+                    className="w-full min-h-[42px] bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-navy-950 outline-none disabled:opacity-60"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                  <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                     Estimated Value (₹)
                   </label>
                   <input
@@ -1590,13 +1590,13 @@ export default function AdminDashboardClient({
                     value={leadValueDraft}
                     onChange={(e) => setLeadValueDraft(e.target.value)}
                     placeholder="e.g. 150000"
-                    className="w-full bg-navy-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-white/25 outline-none disabled:opacity-60"
+                    className="w-full min-h-[42px] bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-navy-950 placeholder-slate-400 outline-none disabled:opacity-60"
                   />
                 </div>
               </div>
 
-              <div className="bg-white/[0.03] border border-white/10 rounded-xl p-3">
-                <p className="text-[10px] font-black text-white/50 uppercase tracking-widest mb-2">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p className="text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-2">
                   Engineering &amp; Site Checklist
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-2">
@@ -1619,14 +1619,14 @@ export default function AdminDashboardClient({
                   ].map((item) => (
                     <label
                       key={item.label}
-                      className="flex items-center gap-2 text-[11px] text-white/85 cursor-pointer"
+                      className="flex items-center gap-2 text-[11px] text-navy-950 font-medium cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         disabled={!canEditLeads}
                         checked={item.checked}
                         onChange={(e) => item.onChange(e.target.checked)}
-                        className="rounded border-white/20 bg-navy-950 text-orange-500"
+                        className="rounded border-slate-300 bg-white text-orange-500"
                       />
                       <span>{item.label}</span>
                     </label>
@@ -1635,7 +1635,7 @@ export default function AdminDashboardClient({
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-white/50 uppercase tracking-widest mb-1">
+                <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
                   Internal Notes / Follow-up Summary
                 </label>
                 <textarea
@@ -1644,7 +1644,7 @@ export default function AdminDashboardClient({
                   value={leadNotesDraft}
                   onChange={(e) => setLeadNotesDraft(e.target.value)}
                   placeholder="Call outcome, site visit date, quoted amount..."
-                  className="w-full bg-white/5 border border-white/10 focus:border-orange-500 rounded-lg p-3 text-xs text-white placeholder-white/30 outline-none disabled:opacity-60"
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-lg p-3 text-xs text-navy-950 placeholder-slate-400 outline-none disabled:opacity-60"
                 />
               </div>
 
@@ -1653,7 +1653,7 @@ export default function AdminDashboardClient({
                   <button
                     type="button"
                     onClick={() => handleDeleteLead(selectedLead.id)}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-xl sm:rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-semibold cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-xl sm:rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-semibold cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Delete
@@ -1666,7 +1666,7 @@ export default function AdminDashboardClient({
                   <button
                     type="button"
                     onClick={() => setSelectedLead(null)}
-                    className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg bg-white/5 hover:bg-white/10 text-white/75 font-semibold cursor-pointer"
+                    className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold cursor-pointer"
                   >
                     Close
                   </button>
@@ -1674,7 +1674,7 @@ export default function AdminDashboardClient({
                     <button
                       type="submit"
                       disabled={savingLead}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-bold cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-bold cursor-pointer disabled:opacity-60 shadow-sm shadow-orange-500/20"
                     >
                       {savingLead && (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />

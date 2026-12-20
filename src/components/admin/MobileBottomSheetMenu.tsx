@@ -54,10 +54,10 @@ export default function MobileBottomSheetMenu({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/65 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-navy-950/45 backdrop-blur-[3px]"
           />
 
-          {/* CRED-inspired Bottom Sheet */}
+          {/* CRED-inspired Light Bottom Sheet */}
           <motion.div
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
@@ -70,22 +70,22 @@ export default function MobileBottomSheetMenu({
             style={{
               paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1.25rem)",
             }}
-            className="relative z-10 w-full bg-[#0b1f3d] border-t border-white/15 rounded-t-[28px] shadow-[0_-18px_50px_rgba(0,0,0,0.65)] px-5 pt-3 touch-pan-x"
+            className="relative z-10 w-full bg-white border-t border-slate-200 rounded-t-[28px] shadow-[0_-18px_50px_rgba(8,28,58,0.18)] px-5 pt-3 touch-pan-x"
           >
             {/* Drag handle */}
             <div className="flex justify-center pb-3">
-              <span className="w-11 h-1.5 rounded-full bg-white/25" />
+              <span className="w-11 h-1.5 rounded-full bg-slate-300" />
             </div>
 
             {/* Header */}
             <div className="flex items-center justify-between mb-4 px-1">
               <div className="min-w-0">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-400">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-600">
                   CINORS Admin
                 </p>
-                <p className="text-sm font-bold text-white truncate">
+                <p className="text-sm font-bold text-navy-950 truncate">
                   {userName}{" "}
-                  <span className="text-white/45 font-medium">
+                  <span className="text-navy-900/50 font-medium">
                     &bull; {userRoleLabel}
                   </span>
                 </p>
@@ -94,7 +94,7 @@ export default function MobileBottomSheetMenu({
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="w-11 h-11 rounded-2xl bg-white/[0.06] hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 active:scale-95 transition-transform cursor-pointer shrink-0"
+                className="w-11 h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-navy-950 active:scale-95 transition-transform cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -114,8 +114,8 @@ export default function MobileBottomSheetMenu({
                     }}
                     className={`relative aspect-square rounded-2xl border p-3 flex flex-col items-center justify-center gap-2.5 text-center transition-all active:scale-95 cursor-pointer ${
                       tile.active
-                        ? "bg-orange-500/15 border-orange-500/60 text-white shadow-[0_8px_24px_rgba(249,115,22,0.18)]"
-                        : "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-white/80"
+                        ? "bg-orange-50 border-orange-400 text-navy-950 shadow-[0_8px_20px_rgba(249,115,22,0.14)]"
+                        : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-navy-950"
                     }`}
                   >
                     {typeof tile.badge === "number" && tile.badge > 0 && (
@@ -126,13 +126,13 @@ export default function MobileBottomSheetMenu({
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center ${
                         tile.active
-                          ? "bg-orange-500 text-white"
-                          : "bg-white/[0.06] text-orange-400"
+                          ? "bg-orange-500 text-white shadow-sm shadow-orange-500/30"
+                          : "bg-white border border-slate-200 text-orange-500"
                       }`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-bold leading-tight line-clamp-2">
+                    <span className="text-xs font-bold leading-tight line-clamp-2 text-navy-950">
                       {tile.label}
                     </span>
                   </button>
@@ -143,12 +143,12 @@ export default function MobileBottomSheetMenu({
               <Link
                 href="/"
                 onClick={onClose}
-                className="aspect-square rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] p-3 flex flex-col items-center justify-center gap-2.5 text-center text-white/80 transition-all active:scale-95"
+                className="aspect-square rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 p-3 flex flex-col items-center justify-center gap-2.5 text-center text-navy-950 transition-all active:scale-95"
               >
-                <div className="w-11 h-11 rounded-xl bg-white/[0.06] text-sky-400 flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 text-navy-700 flex items-center justify-center">
                   <ExternalLink className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-bold leading-tight">
+                <span className="text-xs font-bold leading-tight text-navy-950">
                   Public Site
                 </span>
               </Link>
