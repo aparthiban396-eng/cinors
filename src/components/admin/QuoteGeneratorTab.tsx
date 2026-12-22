@@ -482,7 +482,8 @@ export default function QuoteGeneratorTab({
   const renderPageFrame = (
     key: string,
     pageNum: number,
-    body: React.ReactNode
+    body: React.ReactNode,
+    bodyPaddingClass = "px-[56px]"
   ) => (
     <ScaledA4Page key={key} scale={previewScale}>
       {/* Top-right Orange L-Corner Accent */}
@@ -497,14 +498,20 @@ export default function QuoteGeneratorTab({
             alt="CINORS Structures"
             className="w-[220px] h-[52px] object-contain object-left"
           />
-          <div className="text-[24px] font-bold tracking-[6px] leading-none text-[#0A1624]">
-            QUOTATION
-          </div>
+          {pageNum === 1 ? (
+            <div className="text-[24px] font-bold tracking-[6px] leading-none text-[#0A1624]">
+              QUOTATION
+            </div>
+          ) : (
+            <div className="text-[12px] font-semibold text-[#0A1624]">
+              Ref. {state.qNo || "CIN/[TYPE]/[000]"}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Body */}
-      <div className="px-[56px] py-7 flex-1">{body}</div>
+      <div className={`${bodyPaddingClass} py-7 flex-1`}>{body}</div>
 
       {/* Dark Navy Footer Bar */}
       <div className="relative mt-auto h-[82px] px-[56px] bg-[#0A1624] text-white flex flex-col justify-center gap-1 text-[12px]">
@@ -1434,24 +1441,40 @@ export default function QuoteGeneratorTab({
           {renderPageFrame(
             "p2",
             2,
-            <>
-              <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00] mb-2">
-                COMMERCIAL PROPOSAL
+            <div className="flex flex-col gap-[14px]">
+              <div className="flex flex-col gap-0.5">
+                <h1 className="m-0 text-[18px] font-bold tracking-[1px] text-[#0A1624]">
+                  DETAILED COST ESTIMATION
+                </h1>
+                <div className="text-[12px]">
+                  Area: {state.qTitle || "[Area name, e.g. Skylight Lobby]"}
+                </div>
               </div>
-              <h3 className="mb-3 text-[12px] font-bold bg-[#0A1624] text-white px-3 py-2">
-                DETAILED COST ESTIMATION — {state.qTitle.toUpperCase()}
-              </h3>
-              <table className="w-full border-collapse text-[12px]">
+
+              <table className="w-full border-separate border-spacing-0 text-[12px] leading-[1.5]">
                 <thead>
-                  <tr className="bg-[#13244a] text-white text-[11px]">
-                    <th className="text-left px-2.5 py-2 w-8">Sl.</th>
-                    <th className="text-left px-2.5 py-2">
-                      Description &amp; specification
+                  <tr>
+                    <th className="w-[5%] text-left bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Sl
                     </th>
-                    <th className="text-left px-2.5 py-2">Unit</th>
-                    <th className="text-right px-2.5 py-2">Qty</th>
-                    <th className="text-right px-2.5 py-2">Rate (₹)</th>
-                    <th className="text-right px-2.5 py-2">Amount (₹)</th>
+                    <th className="w-[20%] text-left bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Description
+                    </th>
+                    <th className="w-[31%] text-left bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Specification
+                    </th>
+                    <th className="w-[8%] text-left bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Unit
+                    </th>
+                    <th className="w-[8%] text-right bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Qty
+                    </th>
+                    <th className="w-[12%] text-right bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Rate (₹)
+                    </th>
+                    <th className="w-[16%] text-right bg-[#0A1624] text-white border-b-[3px] border-[#FF9322] px-[6px] py-[10px] font-semibold">
+                      Amount (₹)
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1459,26 +1482,34 @@ export default function QuoteGeneratorTab({
                     const specLines = parseLines(it.spec);
                     const amount = (Number(it.qty) || 0) * (Number(it.rate) || 0);
                     return (
-                      <tr key={idx} className="border-b border-slate-200 align-top">
-                        <td className="px-2.5 py-2">{idx + 1}</td>
-                        <td className="px-2.5 py-2">
-                          <b>{it.desc}</b>
-                          {specLines.length > 0 && (
-                            <ul className="list-disc pl-4 mt-1 text-[#33405a] space-y-0.5 text-[11.5px]">
+                      <tr key={idx}>
+                        <td className="border-b border-r border-l border-[#C9CED6] px-[6px] py-[11px] align-top">
+                          {idx + 1}
+                        </td>
+                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top font-semibold">
+                          {it.desc}
+                        </td>
+                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
+                          {specLines.length <= 1 ? (
+                            <span>{specLines[0] || "—"}</span>
+                          ) : (
+                            <ul className="m-0 list-disc pl-4 space-y-0.5">
                               {specLines.map((line, lIdx) => (
                                 <li key={lIdx}>{line}</li>
                               ))}
                             </ul>
                           )}
                         </td>
-                        <td className="px-2.5 py-2">{it.unit}</td>
-                        <td className="px-2.5 py-2 text-right whitespace-nowrap">
+                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
+                          {it.unit}
+                        </td>
+                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
                           {formatInr(it.qty)}
                         </td>
-                        <td className="px-2.5 py-2 text-right whitespace-nowrap">
+                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
                           {formatInr(it.rate)}
                         </td>
-                        <td className="px-2.5 py-2 text-right whitespace-nowrap font-bold">
+                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap font-semibold">
                           {formatInr(amount)}
                         </td>
                       </tr>
@@ -1487,39 +1518,33 @@ export default function QuoteGeneratorTab({
                 </tbody>
               </table>
 
-              <table className="w-full border-collapse mt-3 text-[12px]">
-                <tbody>
-                  <tr>
-                    <td className="text-right px-2.5 py-1.5 text-[#55606E]">
-                      Total (basic)
-                    </td>
-                    <td className="text-right px-2.5 py-1.5 w-36 font-bold">
-                      ₹ {formatInr(totals.sub)}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="text-right px-2.5 py-1.5 text-[#55606E]">
-                      GST @ {state.gst}%
-                    </td>
-                    <td className="text-right px-2.5 py-1.5">
-                      ₹ {formatInr(totals.gstAmount)}
-                    </td>
-                  </tr>
-                  <tr className="bg-[#0A1624] text-white font-bold text-[13px]">
-                    <td className="text-right px-2.5 py-2.5">
-                      Total including GST
-                    </td>
-                    <td className="text-right px-2.5 py-2.5 whitespace-nowrap text-[#FF9322]">
-                      ₹ {formatInr(totals.total)}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div className="mt-3 bg-[#F5F6F8] px-3.5 py-2 text-[12px] italic text-[#55606E]">
-                Amount in words: <b>Rupees {amountInWords(totals.total)} only</b>
+              <div className="self-end w-[320px] flex flex-col text-[13px]">
+                <div className="flex justify-between px-3 py-2">
+                  <span>Total amount</span>
+                  <span className="font-semibold">₹ {formatInr(totals.sub)}</span>
+                </div>
+                <div className="flex justify-between px-3 py-2 border-t border-[#C9CED6]">
+                  <span>GST @ {state.gst}%</span>
+                  <span className="font-semibold">
+                    ₹ {formatInr(totals.gstAmount)}
+                  </span>
+                </div>
+                <div className="flex justify-between p-3 bg-[#FF9322] text-[#0A1624] text-[15px] font-bold">
+                  <span>Grand total</span>
+                  <span>₹ {formatInr(totals.total)}</span>
+                </div>
               </div>
-            </>
+
+              <div className="text-[12px]">
+                Amount in words: Rupees {amountInWords(totals.total)} only
+              </div>
+              <div className="bg-[#F5F6F8] px-[14px] py-[10px] text-[12px]">
+                <span className="font-bold">Note: </span>Scaffolding is in the
+                client&apos;s scope. Final billing is based on actual site
+                measurements.
+              </div>
+            </div>,
+            "px-[40px]"
           )}
 
           {/* Page 3 (optional): Material Specification & Design Criteria */}
@@ -1595,89 +1620,101 @@ export default function QuoteGeneratorTab({
           {renderPageFrame(
             "p3",
             hasSpecPage ? 4 : 3,
-            <>
-              <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00] mb-1">
-                COMMERCIAL TERMS
-              </div>
-              <h4 className="mb-3 text-[13px] font-bold text-[#0A1624] border-b-2 border-[#0A1624] pb-1">
-                PAYMENT TERMS &amp; CONDITIONS
-              </h4>
-              <ul className="space-y-2 pl-0 list-none text-[12px]">
-                {termsList.map(([label, text], idx) => (
-                  <li key={idx} className="relative pl-4">
-                    <span className="absolute left-0 top-2 w-1.5 h-1.5 bg-[#FF9322]" />
-                    {label && <b>{renderBoldText(substituteTokens(label))}: </b>}
-                    {renderBoldText(substituteTokens(text))}
-                    {label.trim() === "Payment Schedule" &&
-                      schedRows.length > 0 && (
-                        <table className="mt-1.5 ml-4 border-collapse">
-                          <tbody>
-                            {schedRows.map((r, sIdx) => (
-                              <tr key={sIdx}>
-                                <td className="font-bold text-[#0A1624] pr-3 py-0.5">
-                                  {r[0]}
-                                </td>
-                                <td className="py-0.5">– {r[1] || ""}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      )}
-                  </li>
-                ))}
-              </ul>
+            <div className="flex flex-col gap-5">
+              {schedRows.length > 0 && (
+                <div className="flex flex-col gap-[14px] text-[14px]">
+                  <h1 className="m-0 flex items-center gap-3 text-[16px] font-bold text-[#0A1624]">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      aria-hidden="true"
+                    >
+                      <path d="M1 1 L13 7 L1 13 L5 7 Z" fill="#FF9322" />
+                    </svg>
+                    <span>Payment Schedule:</span>
+                  </h1>
+                  <div className="flex flex-col gap-[14px] pl-[26px]">
+                    {schedRows.map((r, sIdx) => (
+                      <div key={sIdx}>
+                        <b>{r[0]}</b> – {r[1] || ""}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-              {validityLines.length > 0 && (
-                <>
-                  <h4 className="mt-6 mb-2 text-[13px] font-bold text-[#0A1624] border-b-2 border-[#0A1624] pb-1">
-                    PROPOSAL VALIDITY
-                  </h4>
-                  <ul className="space-y-1.5 pl-0 list-none text-[12px]">
-                    {validityLines.map((line, idx) => (
-                      <li key={idx} className="relative pl-4">
-                        <span className="absolute left-0 top-2 w-1.5 h-1.5 bg-[#FF9322]" />
-                        {renderBoldText(substituteTokens(line))}
+              <div className="flex flex-col gap-1.5">
+                <h2 className="m-0 text-[16px] font-bold tracking-[1px] text-[#0A1624]">
+                  TERMS AND CONDITIONS
+                </h2>
+                <ul className="m-0 pl-[18px] list-disc flex flex-col gap-1 text-[12px] leading-[1.6]">
+                  {termsList
+                    .filter(([label]) => label.trim() !== "Payment Schedule")
+                    .map(([label, text], idx) => (
+                      <li key={idx}>
+                        {label && (
+                          <b>{renderBoldText(substituteTokens(label))}: </b>
+                        )}
+                        {renderBoldText(substituteTokens(text))}
                       </li>
                     ))}
-                  </ul>
-                </>
-              )}
-
-              {bankEntries.length > 0 && (
-                <>
-                  <h4 className="mt-6 mb-2 text-[13px] font-bold text-[#0A1624] border-b-2 border-[#0A1624] pb-1">
-                    BANK ACCOUNT DETAILS
-                  </h4>
-                  <table className="w-full border-collapse text-[12px]">
-                    <tbody>
-                      {bankEntries.map(([k, v]) => (
-                        <tr key={k} className="border-b border-slate-200">
-                          <td className="w-[38%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-1.5">
-                            {k}
-                          </td>
-                          <td className="px-2.5 py-1.5">{v}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </>
-              )}
-
-              <div className="cinors-sign-block flex flex-col gap-0.5 mt-7">
-                <div>Best regards,</div>
-                <div className="h-[44px]" />
-                <div className="font-bold text-[#0A1624]">
-                  {state.signName || "[Authorised signatory name]"}
-                </div>
-                <div>
-                  {state.signTitle || "[Designation]"},{" "}
-                  {state.company || "CINORS Structures"}
-                </div>
-                {(state.signMobile || state.phone) && (
-                  <div>{state.signMobile || state.phone}</div>
-                )}
+                </ul>
               </div>
-            </>
+
+              {validityLines.length > 0 && (
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="m-0 text-[16px] font-bold tracking-[1px] text-[#0A1624]">
+                    PROPOSAL VALIDITY
+                  </h2>
+                  <div className="text-[12px] leading-[1.6] space-y-1">
+                    {validityLines.map((line, idx) => (
+                      <div key={idx}>
+                        {renderBoldText(substituteTokens(line))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="bg-[#0A1624] text-white px-5 py-4 flex flex-col gap-2 text-[12px]">
+                <h2 className="m-0 text-[14px] font-bold tracking-[1px] text-[#FF9322]">
+                  BANK ACCOUNT DETAILS
+                </h2>
+                <div className="grid grid-cols-2 gap-x-5 gap-y-1">
+                  <div>Bank: {state.bName || "[Bank name]"}</div>
+                  <div>Account holder: {state.bHolder || "[Name]"}</div>
+                  <div>Account no.: {state.bAcc || "[Number]"}</div>
+                  <div>IFSC: {state.bIfsc || "[Code]"}</div>
+                  <div>Branch: {state.bBranch || "[Branch]"}</div>
+                  <div>GSTIN: {state.bGstin || "[GSTIN]"}</div>
+                </div>
+              </div>
+
+              <div className="cinors-sign-block grid grid-cols-2 gap-[56px] mt-2 text-[12px]">
+                <div className="flex flex-col">
+                  <div className="font-bold">
+                    For {state.company || "CINORS Structures"}
+                  </div>
+                  <div className="h-[60px] border-b border-[#0A1624]" />
+                  <div className="pt-1.5">
+                    {state.signName || "[Name]"},{" "}
+                    {state.signTitle || "[Designation]"}
+                    <br />
+                    {state.signMobile || state.phone || "[Mobile number]"}
+                  </div>
+                </div>
+                <div className="flex flex-col">
+                  <div className="font-bold">Accepted by client</div>
+                  <div className="h-[60px] border-b border-[#0A1624]" />
+                  <div className="pt-1.5">
+                    Name and signature
+                    <br />
+                    Date
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
 
           {/* Optional Split Page */}
