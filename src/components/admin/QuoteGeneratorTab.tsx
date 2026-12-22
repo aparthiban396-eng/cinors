@@ -404,30 +404,55 @@ export default function QuoteGeneratorTab({
     [state.bAcc, state.bBranch, state.bGstin, state.bHolder, state.bIfsc, state.bName]
   );
 
-  const renderPageFrame = (key: string, body: React.ReactNode) => (
+  const hasSpecPage =
+    state.incSpec && (state.matRows.length > 0 || critRows.length > 0);
+  const totalPages = 3 + (hasSpecPage ? 1 : 0) + (state.incSplit ? 1 : 0);
+
+  const renderPageFrame = (
+    key: string,
+    pageNum: number,
+    body: React.ReactNode
+  ) => (
     <div
       key={key}
-      className="cinors-quote-page bg-white w-full max-w-[794px] mx-auto mb-5 border border-slate-200 rounded-lg px-6 py-7 sm:px-10 sm:py-8 shadow-md text-[12px] leading-relaxed text-[#1c2740] flex flex-col"
+      style={{ fontFamily: "var(--font-display), Montserrat, sans-serif" }}
+      className="cinors-quote-page relative bg-white w-full max-w-[794px] min-h-[1123px] mx-auto mb-6 border border-slate-200 shadow-lg text-[13px] leading-[1.65] text-[#0A1624] flex flex-col overflow-hidden"
     >
-      <div className="flex justify-between items-center border-b-[3px] border-orange-500 pb-3 mb-5">
-        <img
-          src="/images/cinors-logo.png"
-          alt="CINORS"
-          className="h-8 w-auto object-contain"
-        />
-        <div className="text-right text-[11px] text-slate-500">
-          <div>Ref: {state.qNo}</div>
-          <div>{formattedDate}</div>
+      {/* Top-right Orange L-Corner Accent */}
+      <div className="absolute top-0 right-0 w-[100px] h-[8px] bg-[#FF9322] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[8px] h-[100px] bg-[#FF9322] pointer-events-none" />
+
+      {/* Header */}
+      <div className="px-7 sm:px-[56px] pt-[34px]">
+        <div className="flex justify-between items-end pb-[14px] border-b-2 border-[#0A1624]">
+          <img
+            src="/images/cinors-quote-logo.png"
+            alt="CINORS Structures"
+            className="w-[180px] sm:w-[220px] h-[44px] sm:h-[52px] object-contain object-left"
+          />
+          <div className="text-[18px] sm:text-[24px] font-bold tracking-[4px] sm:tracking-[6px] leading-none text-[#0A1624]">
+            QUOTATION
+          </div>
         </div>
       </div>
 
-      <div className="pb-4 flex-1">{body}</div>
+      {/* Body */}
+      <div className="px-7 sm:px-[56px] py-7 flex-1">{body}</div>
 
-      <div className="mt-auto pt-2.5 border-t border-slate-200 text-slate-500 text-[10.5px] flex flex-wrap gap-x-4 gap-y-1 justify-center text-center">
-        {[state.web, state.email, state.phone].filter(Boolean).map((v) => (
-          <span key={v}>{v}</span>
-        ))}
-        {state.addr && <span className="basis-full">{state.addr}</span>}
+      {/* Dark Navy Footer Bar */}
+      <div className="relative mt-auto h-[82px] px-7 sm:px-[56px] bg-[#0A1624] text-white flex flex-col justify-center gap-1 text-[11px] sm:text-[12px]">
+        <div className="absolute top-0 left-7 sm:left-[56px] w-[64px] h-[6px] bg-[#FF9322]" />
+        <div className="flex flex-wrap justify-between gap-x-4 font-semibold">
+          <span>{state.web || "www.cinors.in"}</span>
+          <span>{state.email || "contact@cinors.in"}</span>
+          <span>{state.phone || "94450 95570"}</span>
+        </div>
+        <div className="flex justify-between gap-x-4 text-[#C3CAD4]">
+          <span className="truncate">{state.addr || "Sri Om Nagar, Sriperumbudur – 602105"}</span>
+          <span className="shrink-0">
+            Page {pageNum} of {totalPages}
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -465,8 +490,8 @@ export default function QuoteGeneratorTab({
             margin: 0 !important;
             max-width: none !important;
             width: 210mm !important;
-            min-height: 296mm !important;
-            padding: 12mm 14mm 9mm !important;
+            min-height: 297mm !important;
+            padding: 0 !important;
             break-after: page;
           }
           .cinors-quote-page:last-child {
@@ -1266,96 +1291,92 @@ export default function QuoteGeneratorTab({
           {/* Page 1: Cover Letter */}
           {renderPageFrame(
             "p1",
-            <>
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr>
-                    <th
-                      colSpan={2}
-                      className="bg-[#13244a] text-white font-semibold text-left px-2.5 py-1.5 text-[11px]"
-                    >
-                      CLIENT DETAILS
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-slate-200">
-                    <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2.5 py-1.5">
-                      Client name
-                    </td>
-                    <td className="px-2.5 py-1.5">{state.cName || "—"}</td>
-                  </tr>
-                  <tr className="border-b border-slate-200">
-                    <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2.5 py-1.5">
-                      Place
-                    </td>
-                    <td className="px-2.5 py-1.5">{state.cSite || "—"}</td>
-                  </tr>
-                  <tr className="border-b border-slate-200">
-                    <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2.5 py-1.5">
-                      Reference code
-                    </td>
-                    <td className="px-2.5 py-1.5">{state.qNo}</td>
-                  </tr>
-                  {state.cPhone && (
-                    <tr className="border-b border-slate-200">
-                      <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2.5 py-1.5">
-                        Phone
-                      </td>
-                      <td className="px-2.5 py-1.5">{state.cPhone}</td>
-                    </tr>
-                  )}
-                  {state.cEmail && (
-                    <tr className="border-b border-slate-200">
-                      <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2.5 py-1.5">
-                        Email
-                      </td>
-                      <td className="px-2.5 py-1.5">{state.cEmail}</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-
-              <div className="text-[14px] font-bold text-[#0a1730] my-6 underline decoration-orange-500 underline-offset-4">
-                Subject: {state.subject}
+            1,
+            <div className="flex flex-col gap-[22px]">
+              <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-6 bg-[#F5F6F8] px-[22px] py-[18px]">
+                <div className="flex flex-col gap-0.5">
+                  <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00]">
+                    CLIENT DETAILS
+                  </div>
+                  <div className="text-[17px] font-bold text-[#0A1624]">
+                    {state.cName || "[Client name]"}
+                  </div>
+                  <div>{state.cSite || "[Place / Site address]"}</div>
+                  <div>{state.cPhone || "[Client phone]"}</div>
+                  {state.cEmail && <div>{state.cEmail}</div>}
+                </div>
+                <div className="flex flex-col gap-1 sm:text-right shrink-0">
+                  <div>
+                    <span className="text-[#55606E]">Date </span>
+                    <span className="font-semibold">
+                      {formattedDate || "[DD-MMM-YYYY]"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[#55606E]">Ref. code </span>
+                    <span className="font-semibold">{state.qNo}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#55606E]">Valid for </span>
+                    <span className="font-semibold">{state.qValid} days</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-3">
-                <p>Dear Sir/Madam,</p>
+              <h1 className="m-0 text-[16px] leading-[1.5] font-bold text-[#0A1624]">
+                Subject: {state.subject}
+              </h1>
+
+              <div className="flex flex-col gap-[14px]">
+                <div>Dear Sir/Madam,</div>
                 {String(state.letter || "")
                   .split(/\n\s*\n/)
                   .map((p) => p.trim())
                   .filter(Boolean)
                   .map((p, idx) => (
-                    <p key={idx}>{renderBoldText(p)}</p>
+                    <div key={idx}>{renderBoldText(p)}</div>
                   ))}
-                <p className="pt-2">
-                  Best regards,
-                  <br />
-                  <b>{state.signName || state.company}</b>
-                </p>
               </div>
-            </>
+
+              <div className="cinors-sign-block flex flex-col gap-0.5 mt-[14px]">
+                <div>Best regards,</div>
+                <div className="h-[48px]" />
+                <div className="font-bold text-[#0A1624]">
+                  {state.signName || "[Authorised signatory name]"}
+                </div>
+                <div>
+                  {state.signTitle || "[Designation]"},{" "}
+                  {state.company || "CINORS Structures"}
+                </div>
+                {(state.signMobile || state.phone) && (
+                  <div>{state.signMobile || state.phone}</div>
+                )}
+              </div>
+            </div>
           )}
 
           {/* Page 2: Cost Estimation */}
           {renderPageFrame(
             "p2",
+            2,
             <>
-              <h3 className="mb-2 text-[12px] font-bold bg-[#0a1730] text-white px-2.5 py-1.5 rounded-[3px]">
-                DETAILED COST ESTIMATION
+              <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00] mb-2">
+                COMMERCIAL PROPOSAL
+              </div>
+              <h3 className="mb-3 text-[12px] font-bold bg-[#0A1624] text-white px-3 py-2">
+                DETAILED COST ESTIMATION — {state.qTitle.toUpperCase()}
               </h3>
-              <table className="w-full border-collapse">
+              <table className="w-full border-collapse text-[12px]">
                 <thead>
                   <tr className="bg-[#13244a] text-white text-[11px]">
-                    <th className="text-left px-2 py-1.5 w-7">Sl.</th>
-                    <th className="text-left px-2 py-1.5">
+                    <th className="text-left px-2.5 py-2 w-8">Sl.</th>
+                    <th className="text-left px-2.5 py-2">
                       Description &amp; specification
                     </th>
-                    <th className="text-left px-2 py-1.5">Unit</th>
-                    <th className="text-right px-2 py-1.5">Qty</th>
-                    <th className="text-right px-2 py-1.5">Rate (₹)</th>
-                    <th className="text-right px-2 py-1.5">Amount (₹)</th>
+                    <th className="text-left px-2.5 py-2">Unit</th>
+                    <th className="text-right px-2.5 py-2">Qty</th>
+                    <th className="text-right px-2.5 py-2">Rate (₹)</th>
+                    <th className="text-right px-2.5 py-2">Amount (₹)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1364,25 +1385,25 @@ export default function QuoteGeneratorTab({
                     const amount = (Number(it.qty) || 0) * (Number(it.rate) || 0);
                     return (
                       <tr key={idx} className="border-b border-slate-200 align-top">
-                        <td className="px-2 py-1.5">{idx + 1}</td>
-                        <td className="px-2 py-1.5">
+                        <td className="px-2.5 py-2">{idx + 1}</td>
+                        <td className="px-2.5 py-2">
                           <b>{it.desc}</b>
                           {specLines.length > 0 && (
-                            <ul className="list-disc pl-4 mt-1 text-[#33405a] space-y-0.5">
+                            <ul className="list-disc pl-4 mt-1 text-[#33405a] space-y-0.5 text-[11.5px]">
                               {specLines.map((line, lIdx) => (
                                 <li key={lIdx}>{line}</li>
                               ))}
                             </ul>
                           )}
                         </td>
-                        <td className="px-2 py-1.5">{it.unit}</td>
-                        <td className="px-2 py-1.5 text-right whitespace-nowrap">
+                        <td className="px-2.5 py-2">{it.unit}</td>
+                        <td className="px-2.5 py-2 text-right whitespace-nowrap">
                           {formatInr(it.qty)}
                         </td>
-                        <td className="px-2 py-1.5 text-right whitespace-nowrap">
+                        <td className="px-2.5 py-2 text-right whitespace-nowrap">
                           {formatInr(it.rate)}
                         </td>
-                        <td className="px-2 py-1.5 text-right whitespace-nowrap font-bold">
+                        <td className="px-2.5 py-2 text-right whitespace-nowrap font-bold">
                           {formatInr(amount)}
                         </td>
                       </tr>
@@ -1391,55 +1412,63 @@ export default function QuoteGeneratorTab({
                 </tbody>
               </table>
 
-              <table className="w-full border-collapse mt-2">
+              <table className="w-full border-collapse mt-3 text-[12px]">
                 <tbody>
                   <tr>
-                    <td className="text-right px-2 py-1">Total (basic)</td>
-                    <td className="text-right px-2 py-1 w-32 font-bold">
-                      {formatInr(totals.sub)}
+                    <td className="text-right px-2.5 py-1.5 text-[#55606E]">
+                      Total (basic)
+                    </td>
+                    <td className="text-right px-2.5 py-1.5 w-36 font-bold">
+                      ₹ {formatInr(totals.sub)}
                     </td>
                   </tr>
                   <tr>
-                    <td className="text-right px-2 py-1">
+                    <td className="text-right px-2.5 py-1.5 text-[#55606E]">
                       GST @ {state.gst}%
                     </td>
-                    <td className="text-right px-2 py-1">
-                      {formatInr(totals.gstAmount)}
+                    <td className="text-right px-2.5 py-1.5">
+                      ₹ {formatInr(totals.gstAmount)}
                     </td>
                   </tr>
-                  <tr className="bg-[#0a1730] text-white font-bold text-[13px]">
-                    <td className="text-right px-2 py-2">Total including GST</td>
-                    <td className="text-right px-2 py-2 whitespace-nowrap">
+                  <tr className="bg-[#0A1624] text-white font-bold text-[13px]">
+                    <td className="text-right px-2.5 py-2.5">
+                      Total including GST
+                    </td>
+                    <td className="text-right px-2.5 py-2.5 whitespace-nowrap text-[#FF9322]">
                       ₹ {formatInr(totals.total)}
                     </td>
                   </tr>
                 </tbody>
               </table>
 
-              <div className="mt-2 italic text-slate-500">
-                Rupees {amountInWords(totals.total)} only
+              <div className="mt-3 bg-[#F5F6F8] px-3.5 py-2 text-[12px] italic text-[#55606E]">
+                Amount in words: <b>Rupees {amountInWords(totals.total)} only</b>
               </div>
             </>
           )}
 
           {/* Page 3 (optional): Material Specification & Design Criteria */}
-          {state.incSpec && (state.matRows.length > 0 || critRows.length > 0) &&
+          {hasSpecPage &&
             renderPageFrame(
               "p2b",
+              3,
               <>
                 {state.matRows.length > 0 && (
                   <>
-                    <h3 className="mb-2 text-[12px] font-bold bg-[#0a1730] text-white px-2.5 py-1.5 rounded-[3px]">
+                    <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00] mb-2">
+                      TECHNICAL SCHEDULE
+                    </div>
+                    <h3 className="mb-3 text-[12px] font-bold bg-[#0A1624] text-white px-3 py-2">
                       MATERIAL SPECIFICATION
                     </h3>
-                    <table className="w-full border-collapse mb-4">
+                    <table className="w-full border-collapse mb-5 text-[12px]">
                       <thead>
                         <tr className="bg-[#13244a] text-white text-[11px]">
-                          <th className="text-left px-2 py-1.5">Component</th>
-                          <th className="text-left px-2 py-1.5">
+                          <th className="text-left px-2.5 py-2">Component</th>
+                          <th className="text-left px-2.5 py-2">
                             Size / specification
                           </th>
-                          <th className="text-left px-2 py-1.5">Make / brand</th>
+                          <th className="text-left px-2.5 py-2">Make / brand</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1448,11 +1477,13 @@ export default function QuoteGeneratorTab({
                             key={idx}
                             className="border-b border-slate-200 align-top"
                           >
-                            <td className="px-2 py-1.5 font-bold">
+                            <td className="px-2.5 py-2 font-bold">
                               {r.component}
                             </td>
-                            <td className="px-2 py-1.5">{r.specification}</td>
-                            <td className="px-2 py-1.5">{r.make}</td>
+                            <td className="px-2.5 py-2">{r.specification}</td>
+                            <td className="px-2.5 py-2 font-medium text-[#0A1624]">
+                              {r.make}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -1462,20 +1493,20 @@ export default function QuoteGeneratorTab({
 
                 {critRows.length > 0 && (
                   <>
-                    <h3 className="mt-4 mb-2 text-[12px] font-bold bg-[#0a1730] text-white px-2.5 py-1.5 rounded-[3px]">
+                    <h3 className="mt-4 mb-3 text-[12px] font-bold bg-[#0A1624] text-white px-3 py-2">
                       DESIGN CRITERIA
                     </h3>
-                    <table className="w-full border-collapse">
+                    <table className="w-full border-collapse text-[12px]">
                       <tbody>
                         {critRows.map((r, idx) => (
                           <tr
                             key={idx}
                             className="border-b border-slate-200 align-top"
                           >
-                            <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2 py-1.5">
+                            <td className="w-[34%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-2">
                               {r[0]}
                             </td>
-                            <td className="px-2 py-1.5">{r[1] || ""}</td>
+                            <td className="px-2.5 py-2">{r[1] || ""}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1488,14 +1519,18 @@ export default function QuoteGeneratorTab({
           {/* Page 4: Terms, Validity, Bank, Signatory */}
           {renderPageFrame(
             "p3",
+            hasSpecPage ? 4 : 3,
             <>
-              <h4 className="mb-1.5 text-[12px] font-bold text-[#0a1730] border-b border-slate-200 pb-1">
-                PAYMENT TERMS
+              <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00] mb-1">
+                COMMERCIAL TERMS
+              </div>
+              <h4 className="mb-3 text-[13px] font-bold text-[#0A1624] border-b-2 border-[#0A1624] pb-1">
+                PAYMENT TERMS &amp; CONDITIONS
               </h4>
-              <ul className="space-y-1.5 pl-0 list-none">
+              <ul className="space-y-2 pl-0 list-none text-[12px]">
                 {termsList.map(([label, text], idx) => (
                   <li key={idx} className="relative pl-4">
-                    <span className="absolute left-0.5 top-1.5 w-1.5 h-1.5 bg-orange-500" />
+                    <span className="absolute left-0 top-2 w-1.5 h-1.5 bg-[#FF9322]" />
                     {label && <b>{renderBoldText(substituteTokens(label))}: </b>}
                     {renderBoldText(substituteTokens(text))}
                     {label.trim() === "Payment Schedule" &&
@@ -1504,7 +1539,7 @@ export default function QuoteGeneratorTab({
                           <tbody>
                             {schedRows.map((r, sIdx) => (
                               <tr key={sIdx}>
-                                <td className="font-bold text-[#0a1730] pr-3 py-0.5">
+                                <td className="font-bold text-[#0A1624] pr-3 py-0.5">
                                   {r[0]}
                                 </td>
                                 <td className="py-0.5">– {r[1] || ""}</td>
@@ -1519,13 +1554,13 @@ export default function QuoteGeneratorTab({
 
               {validityLines.length > 0 && (
                 <>
-                  <h4 className="mt-5 mb-1.5 text-[12px] font-bold text-[#0a1730] border-b border-slate-200 pb-1">
+                  <h4 className="mt-6 mb-2 text-[13px] font-bold text-[#0A1624] border-b-2 border-[#0A1624] pb-1">
                     PROPOSAL VALIDITY
                   </h4>
-                  <ul className="space-y-1.5 pl-0 list-none">
+                  <ul className="space-y-1.5 pl-0 list-none text-[12px]">
                     {validityLines.map((line, idx) => (
                       <li key={idx} className="relative pl-4">
-                        <span className="absolute left-0.5 top-1.5 w-1.5 h-1.5 bg-orange-500" />
+                        <span className="absolute left-0 top-2 w-1.5 h-1.5 bg-[#FF9322]" />
                         {renderBoldText(substituteTokens(line))}
                       </li>
                     ))}
@@ -1535,17 +1570,17 @@ export default function QuoteGeneratorTab({
 
               {bankEntries.length > 0 && (
                 <>
-                  <h4 className="mt-5 mb-1.5 text-[12px] font-bold text-[#0a1730] border-b border-slate-200 pb-1">
+                  <h4 className="mt-6 mb-2 text-[13px] font-bold text-[#0A1624] border-b-2 border-[#0A1624] pb-1">
                     BANK ACCOUNT DETAILS
                   </h4>
-                  <table className="w-full border-collapse">
+                  <table className="w-full border-collapse text-[12px]">
                     <tbody>
                       {bankEntries.map(([k, v]) => (
                         <tr key={k} className="border-b border-slate-200">
-                          <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2 py-1.5">
+                          <td className="w-[38%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-1.5">
                             {k}
                           </td>
-                          <td className="px-2 py-1.5">{v}</td>
+                          <td className="px-2.5 py-1.5">{v}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1553,23 +1588,18 @@ export default function QuoteGeneratorTab({
                 </>
               )}
 
-              <div className="cinors-sign-block mt-7 leading-relaxed">
-                Best Regards,
-                <br />
-                <b className="text-[#0a1730]">{state.signName || "\u00a0"}</b>
-                <br />
-                {state.signTitle && (
-                  <>
-                    {state.signTitle}
-                    <br />
-                  </>
-                )}
-                <b className="text-[#0a1730]">{state.company}</b>
-                {state.signMobile && (
-                  <>
-                    <br />
-                    Mobile: {state.signMobile}
-                  </>
+              <div className="cinors-sign-block flex flex-col gap-0.5 mt-7">
+                <div>Best regards,</div>
+                <div className="h-[44px]" />
+                <div className="font-bold text-[#0A1624]">
+                  {state.signName || "[Authorised signatory name]"}
+                </div>
+                <div>
+                  {state.signTitle || "[Designation]"},{" "}
+                  {state.company || "CINORS Structures"}
+                </div>
+                {(state.signMobile || state.phone) && (
+                  <div>{state.signMobile || state.phone}</div>
                 )}
               </div>
             </>
@@ -1579,50 +1609,51 @@ export default function QuoteGeneratorTab({
           {state.incSplit &&
             renderPageFrame(
               "pSplit",
+              totalPages,
               <>
-                <h3 className="mb-2 text-[12px] font-bold bg-[#0a1730] text-white px-2.5 py-1.5 rounded-[3px]">
+                <h3 className="mb-3 text-[12px] font-bold bg-[#0A1624] text-white px-3 py-2">
                   INVOICE GST PAYMENT SPLIT DETAILS
                 </h3>
-                <table className="w-full border-collapse mb-6">
+                <table className="w-full border-collapse mb-6 text-[12px]">
                   <tbody>
                     <tr className="border-b border-slate-200">
-                      <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2 py-1.5">
+                      <td className="w-[38%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-2">
                         Total
                       </td>
-                      <td className="px-2 py-1.5 text-right">
-                        {formatInr(splitInvoiceBase)}
+                      <td className="px-2.5 py-2 text-right">
+                        ₹ {formatInr(splitInvoiceBase)}
                       </td>
                     </tr>
                     <tr className="border-b border-slate-200">
-                      <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2 py-1.5">
+                      <td className="w-[38%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-2">
                         GST {state.gst}%
                       </td>
-                      <td className="px-2 py-1.5 text-right">
-                        {formatInr(splitInvoiceGst)}
+                      <td className="px-2.5 py-2 text-right">
+                        ₹ {formatInr(splitInvoiceGst)}
                       </td>
                     </tr>
                     <tr className="border-b border-slate-200">
-                      <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2 py-1.5">
+                      <td className="w-[38%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-2">
                         Grand total
                       </td>
-                      <td className="px-2 py-1.5 text-right font-bold">
-                        {formatInr(splitInvoiceBase + splitInvoiceGst)}
+                      <td className="px-2.5 py-2 text-right font-bold">
+                        ₹ {formatInr(splitInvoiceBase + splitInvoiceGst)}
                       </td>
                     </tr>
                   </tbody>
                 </table>
 
-                <h3 className="mb-2 text-[12px] font-bold bg-[#0a1730] text-white px-2.5 py-1.5 rounded-[3px]">
+                <h3 className="mb-3 text-[12px] font-bold bg-[#0A1624] text-white px-3 py-2">
                   LABOUR PAYMENT SPLIT DETAILS
                 </h3>
-                <table className="w-full border-collapse">
+                <table className="w-full border-collapse text-[12px]">
                   <tbody>
                     <tr className="border-b border-slate-200">
-                      <td className="w-[38%] bg-[#f4f6fa] font-semibold text-[#0a1730] px-2 py-1.5">
+                      <td className="w-[38%] bg-[#F5F6F8] font-semibold text-[#0A1624] px-2.5 py-2">
                         Total
                       </td>
-                      <td className="px-2 py-1.5 text-right">
-                        {formatInr(splitLabour)}
+                      <td className="px-2.5 py-2 text-right font-bold">
+                        ₹ {formatInr(splitLabour)}
                       </td>
                     </tr>
                   </tbody>
