@@ -26,7 +26,7 @@ import {
   todayIsoDate,
 } from "@/lib/quoteData";
 
-const LOCAL_DRAFT_KEY = "cinors_admin_quote_draft_v1";
+const LOCAL_DRAFT_KEY = "cinors_admin_quote_draft_v2";
 
 interface ComboInputProps {
   value: string;
