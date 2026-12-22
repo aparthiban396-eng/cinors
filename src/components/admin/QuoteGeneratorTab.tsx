@@ -153,6 +153,54 @@ function renderBoldText(text: string): React.ReactNode {
   });
 }
 
+interface ScaledA4PageProps {
+  scale: number;
+  children: React.ReactNode;
+}
+
+function ScaledA4Page({ scale, children }: ScaledA4PageProps) {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const [pageHeight, setPageHeight] = useState(1123);
+
+  useEffect(() => {
+    const el = pageRef.current;
+    if (!el) return;
+    const measure = () => {
+      const h = el.offsetHeight;
+      if (h > 0) setPageHeight(h);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [children]);
+
+  const isScaled = scale < 0.999;
+
+  return (
+    <div
+      className="cinors-quote-scale-wrap mx-auto mb-5"
+      style={{
+        width: isScaled ? Math.floor(794 * scale) : 794,
+        height: isScaled ? Math.ceil(pageHeight * scale) : undefined,
+        overflow: isScaled ? "hidden" : undefined,
+      }}
+    >
+      <div
+        ref={pageRef}
+        style={{
+          fontFamily: "var(--font-display), Montserrat, sans-serif",
+          transform: isScaled ? `scale(${scale})` : undefined,
+          transformOrigin: "top left",
+        }}
+        className="cinors-quote-page relative bg-white w-[794px] min-h-[1123px] border border-slate-200 shadow-lg text-[13px] leading-[1.65] text-[#0A1624] flex flex-col overflow-hidden"
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function QuoteGeneratorTab({
   canEdit,
   canDelete,
@@ -178,6 +226,29 @@ export default function QuoteGeneratorTab({
   const [saving, setSaving] = useState(false);
   const [showSavedDrawer, setShowSavedDrawer] = useState(false);
   const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
+  const previewRef = useRef<HTMLElement>(null);
+  const [previewScale, setPreviewScale] = useState(1);
+
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      const w = el.clientWidth;
+      if (w > 0 && w < 794) {
+        setPreviewScale(w / 794);
+      } else {
+        setPreviewScale(1);
+      }
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    window.addEventListener("resize", updateScale);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updateScale);
+    };
+  }, [mobileView]);
   const [areaInputs, setAreaInputs] = useState<
     Record<number, { l: string; w: string }>
   >({});
@@ -413,36 +484,32 @@ export default function QuoteGeneratorTab({
     pageNum: number,
     body: React.ReactNode
   ) => (
-    <div
-      key={key}
-      style={{ fontFamily: "var(--font-display), Montserrat, sans-serif" }}
-      className="cinors-quote-page relative bg-white w-full max-w-[794px] min-h-[1123px] mx-auto mb-6 border border-slate-200 shadow-lg text-[13px] leading-[1.65] text-[#0A1624] flex flex-col overflow-hidden"
-    >
+    <ScaledA4Page key={key} scale={previewScale}>
       {/* Top-right Orange L-Corner Accent */}
       <div className="absolute top-0 right-0 w-[100px] h-[8px] bg-[#FF9322] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[8px] h-[100px] bg-[#FF9322] pointer-events-none" />
 
       {/* Header */}
-      <div className="px-7 sm:px-[56px] pt-[34px]">
+      <div className="px-[56px] pt-[34px]">
         <div className="flex justify-between items-end pb-[14px] border-b-2 border-[#0A1624]">
           <img
             src="/images/cinors-quote-logo.png"
             alt="CINORS Structures"
-            className="w-[180px] sm:w-[220px] h-[44px] sm:h-[52px] object-contain object-left"
+            className="w-[220px] h-[52px] object-contain object-left"
           />
-          <div className="text-[18px] sm:text-[24px] font-bold tracking-[4px] sm:tracking-[6px] leading-none text-[#0A1624]">
+          <div className="text-[24px] font-bold tracking-[6px] leading-none text-[#0A1624]">
             QUOTATION
           </div>
         </div>
       </div>
 
       {/* Body */}
-      <div className="px-7 sm:px-[56px] py-7 flex-1">{body}</div>
+      <div className="px-[56px] py-7 flex-1">{body}</div>
 
       {/* Dark Navy Footer Bar */}
-      <div className="relative mt-auto h-[82px] px-7 sm:px-[56px] bg-[#0A1624] text-white flex flex-col justify-center gap-1 text-[11px] sm:text-[12px]">
-        <div className="absolute top-0 left-7 sm:left-[56px] w-[64px] h-[6px] bg-[#FF9322]" />
-        <div className="flex flex-wrap justify-between gap-x-4 font-semibold">
+      <div className="relative mt-auto h-[82px] px-[56px] bg-[#0A1624] text-white flex flex-col justify-center gap-1 text-[12px]">
+        <div className="absolute top-0 left-[56px] w-[64px] h-[6px] bg-[#FF9322]" />
+        <div className="flex justify-between gap-x-4 font-semibold">
           <span>{state.web || "www.cinors.in"}</span>
           <span>{state.email || "contact@cinors.in"}</span>
           <span>{state.phone || "94450 95570"}</span>
@@ -454,7 +521,7 @@ export default function QuoteGeneratorTab({
           </span>
         </div>
       </div>
-    </div>
+    </ScaledA4Page>
   );
 
   const splitShare = Math.min(100, Math.max(0, Number(state.splitPct) || 0)) / 100;
@@ -483,7 +550,14 @@ export default function QuoteGeneratorTab({
             padding: 0 !important;
             margin: 0 !important;
           }
+          .cinors-quote-scale-wrap {
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            overflow: visible !important;
+          }
           .cinors-quote-page {
+            transform: none !important;
             border: 0 !important;
             box-shadow: none !important;
             border-radius: 0 !important;
@@ -1284,7 +1358,8 @@ export default function QuoteGeneratorTab({
 
         {/* RIGHT: LIVE A4 PREVIEW */}
         <section
-          className={`cinors-print-root overflow-x-auto ${
+          ref={previewRef}
+          className={`cinors-print-root overflow-x-hidden ${
             mobileView === "editor" ? "hidden xl:block" : "block"
           }`}
         >
@@ -1293,7 +1368,7 @@ export default function QuoteGeneratorTab({
             "p1",
             1,
             <div className="flex flex-col gap-[22px]">
-              <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-6 bg-[#F5F6F8] px-[22px] py-[18px]">
+              <div className="flex flex-row justify-between gap-6 bg-[#F5F6F8] px-[22px] py-[18px]">
                 <div className="flex flex-col gap-0.5">
                   <div className="text-[12px] font-bold tracking-[2px] text-[#9A4E00]">
                     CLIENT DETAILS
@@ -1305,7 +1380,7 @@ export default function QuoteGeneratorTab({
                   <div>{state.cPhone || "[Client phone]"}</div>
                   {state.cEmail && <div>{state.cEmail}</div>}
                 </div>
-                <div className="flex flex-col gap-1 sm:text-right shrink-0">
+                <div className="flex flex-col gap-1 text-right shrink-0">
                   <div>
                     <span className="text-[#55606E]">Date </span>
                     <span className="font-semibold">
