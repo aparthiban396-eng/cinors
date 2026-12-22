@@ -26,9 +26,11 @@ import {
   KeyRound,
   Shield,
   Megaphone,
+  FileText,
 } from "lucide-react";
 import { Ga4AnalyticsTab, MetaAdsAnalyticsTab } from "./AnalyticsTabs";
 import MobileBottomSheetMenu, { MobileMenuTile } from "./MobileBottomSheetMenu";
+import QuoteGeneratorTab from "./QuoteGeneratorTab";
 import { SessionUser } from "@/lib/auth";
 import {
   AdminRole,
@@ -47,7 +49,7 @@ import {
   ServiceCount,
 } from "./types";
 
-type AdminTab = "overview" | "leads" | "ga4" | "meta" | "users" | "audit";
+type AdminTab = "overview" | "leads" | "quotes" | "ga4" | "meta" | "users" | "audit";
 
 interface AdminDashboardClientProps {
   initialUser: SessionUser;
@@ -126,6 +128,8 @@ export default function AdminDashboardClient({
   const canEditLeads = hasPermission(initialUser.role, "leads:edit");
   const canDeleteLeads = hasPermission(initialUser.role, "leads:delete");
   const canExportLeads = hasPermission(initialUser.role, "leads:export");
+  const canEditQuotes = hasPermission(initialUser.role, "quotes:edit");
+  const canDeleteQuotes = hasPermission(initialUser.role, "quotes:delete");
   const canManageUsers = hasPermission(initialUser.role, "users:manage");
   const canViewAudit = hasPermission(initialUser.role, "audit:view");
 
@@ -413,6 +417,7 @@ export default function AdminDashboardClient({
     () => [
       { id: "overview", label: "Overview", icon: LayoutDashboard, visible: true },
       { id: "leads", label: "Form Leads", icon: Inbox, visible: true },
+      { id: "quotes", label: "Quotes", icon: FileText, visible: true },
       { id: "ga4", label: "Google Analytics", icon: BarChart3, visible: true },
       { id: "meta", label: "Meta Ads", icon: Megaphone, visible: true },
       {
@@ -449,7 +454,7 @@ export default function AdminDashboardClient({
   return (
     <div className="min-h-screen bg-slate-50 text-navy-950 flex flex-col lg:flex-row overflow-x-hidden">
       {/* Mobile top bar */}
-      <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-30">
+      <header className="cinors-no-print lg:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="font-black tracking-tight text-lg text-navy-950">
             CINORS
@@ -469,7 +474,7 @@ export default function AdminDashboardClient({
       </header>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-slate-200 bg-white p-4 sticky top-0 h-screen z-20">
+      <aside className="cinors-no-print hidden lg:flex flex-col justify-between w-64 shrink-0 border-r border-slate-200 bg-white p-4 sticky top-0 h-screen z-20">
         <div>
           <div className="hidden lg:flex items-center justify-between px-2 py-3 mb-5 border-b border-slate-200">
             <div>
@@ -561,7 +566,7 @@ export default function AdminDashboardClient({
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-4 pb-28 sm:p-6 sm:pb-28 lg:p-8 lg:pb-8 space-y-6">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="cinors-no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-navy-950 truncate">
               {navItems.find((n) => n.id === activeTab)?.label}
@@ -1279,6 +1284,15 @@ export default function AdminDashboardClient({
           </div>
         )}
 
+        {/* TAB 3: QUOTES */}
+        {activeTab === "quotes" && (
+          <QuoteGeneratorTab
+            canEdit={canEditQuotes}
+            canDelete={canDeleteQuotes}
+            onNotify={showBanner}
+          />
+        )}
+
         {/* TAB 4: GOOGLE ANALYTICS (GA4) */}
         {activeTab === "ga4" && <Ga4AnalyticsTab />}
 
@@ -1347,13 +1361,13 @@ export default function AdminDashboardClient({
         style={{
           paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)",
         }}
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(8,28,58,0.06)] px-3 pt-2"
+        className="cinors-no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(8,28,58,0.06)] px-3 pt-2"
       >
         <div className="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
           {[
             { id: "overview" as const, label: "Overview", icon: LayoutDashboard },
             { id: "leads" as const, label: "Leads", icon: Inbox, badge: summary.new_count },
-            { id: "meta" as const, label: "Meta Ads", icon: Megaphone },
+            { id: "quotes" as const, label: "Quotes", icon: FileText },
           ].map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;

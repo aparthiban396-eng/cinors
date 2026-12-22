@@ -5,6 +5,9 @@ export type Permission =
   | "leads:edit"
   | "leads:delete"
   | "leads:export"
+  | "quotes:view"
+  | "quotes:edit"
+  | "quotes:delete"
   | "analytics:view"
   | "users:manage"
   | "audit:view";
@@ -15,12 +18,22 @@ const ROLE_PERMISSIONS: Record<AdminRole, Permission[]> = {
     "leads:edit",
     "leads:delete",
     "leads:export",
+    "quotes:view",
+    "quotes:edit",
+    "quotes:delete",
     "analytics:view",
     "users:manage",
     "audit:view",
   ],
-  sales_bd: ["leads:view", "leads:edit", "leads:export", "analytics:view"],
-  viewer: ["leads:view", "analytics:view"],
+  sales_bd: [
+    "leads:view",
+    "leads:edit",
+    "leads:export",
+    "quotes:view",
+    "quotes:edit",
+    "analytics:view",
+  ],
+  viewer: ["leads:view", "quotes:view", "analytics:view"],
 };
 
 export const ROLE_META: Record<

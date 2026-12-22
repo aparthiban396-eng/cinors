@@ -102,6 +102,26 @@ export async function ensureSchema(): Promise<void> {
         );
 
         CREATE INDEX IF NOT EXISTS idx_audit_logs_created_at ON audit_logs (created_at DESC);
+
+        CREATE TABLE IF NOT EXISTS quotes (
+          id SERIAL PRIMARY KEY,
+          quote_no TEXT NOT NULL,
+          quote_date DATE NOT NULL,
+          client_name TEXT NOT NULL DEFAULT '',
+          client_phone TEXT NOT NULL DEFAULT '',
+          client_email TEXT NOT NULL DEFAULT '',
+          client_site TEXT NOT NULL DEFAULT '',
+          subject TEXT NOT NULL DEFAULT '',
+          project_title TEXT NOT NULL DEFAULT '',
+          total_amount NUMERIC(14, 2) NOT NULL DEFAULT 0,
+          gst_percent NUMERIC(5, 2) NOT NULL DEFAULT 18,
+          data JSONB NOT NULL,
+          created_by INTEGER REFERENCES admin_users(id) ON DELETE SET NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_quotes_created_at ON quotes (created_at DESC);
       `);
     })().catch((err) => {
       global.__cinorsSchemaReady = undefined;
