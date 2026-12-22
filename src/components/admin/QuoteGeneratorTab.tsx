@@ -1015,18 +1015,92 @@ export default function QuoteGeneratorTab({
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
-                      Specification (one point per line)
-                    </label>
-                    <textarea
-                      rows={3}
-                      disabled={!canEdit}
-                      value={it.spec}
-                      onChange={(e) => updateItem(idx, { spec: e.target.value })}
-                      className="w-full bg-white border border-slate-200 focus:border-orange-500 rounded-lg p-2.5 text-xs text-navy-950 outline-none"
-                    />
-                  </div>
+                  {it.subItems && it.subItems.length > 0 ? (
+                    <div className="space-y-2 pt-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-black text-navy-900/55 uppercase tracking-widest">
+                          Package Sub-rows (shared Unit / Qty / Rate)
+                        </span>
+                        {canEdit && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateItem(idx, {
+                                subItems: [
+                                  ...(it.subItems || []),
+                                  { desc: "", spec: "" },
+                                ],
+                              })
+                            }
+                            className="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-orange-400 text-[10px] font-bold text-navy-950 cursor-pointer"
+                          >
+                            + Add Sub-row
+                          </button>
+                        )}
+                      </div>
+                      {it.subItems.map((sub, sIdx) => (
+                        <div
+                          key={sIdx}
+                          className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 bg-white border border-slate-200 rounded-lg p-2"
+                        >
+                          <input
+                            type="text"
+                            disabled={!canEdit}
+                            placeholder="Description"
+                            value={sub.desc}
+                            onChange={(e) => {
+                              const next = [...(it.subItems || [])];
+                              next[sIdx] = { ...next[sIdx], desc: e.target.value };
+                              updateItem(idx, { subItems: next });
+                            }}
+                            className="sm:col-span-4 border border-slate-200 focus:border-orange-500 rounded px-2 py-1 text-xs font-semibold text-navy-950 outline-none"
+                          />
+                          <input
+                            type="text"
+                            disabled={!canEdit}
+                            placeholder="Specification"
+                            value={sub.spec}
+                            onChange={(e) => {
+                              const next = [...(it.subItems || [])];
+                              next[sIdx] = { ...next[sIdx], spec: e.target.value };
+                              updateItem(idx, { subItems: next });
+                            }}
+                            className="sm:col-span-7 border border-slate-200 focus:border-orange-500 rounded px-2 py-1 text-xs text-navy-950 outline-none"
+                          />
+                          {canEdit && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = (it.subItems || []).filter(
+                                  (_, i) => i !== sIdx
+                                );
+                                updateItem(idx, {
+                                  subItems: next.length > 0 ? next : undefined,
+                                });
+                              }}
+                              className="sm:col-span-1 text-rose-500 hover:text-rose-700 font-bold text-xs cursor-pointer"
+                              title="Remove sub-row"
+                            >
+                              ×
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div>
+                      <label className="block text-[10px] font-black text-navy-900/55 uppercase tracking-widest mb-1">
+                        Specification (one point per line)
+                      </label>
+                      <textarea
+                        rows={3}
+                        disabled={!canEdit}
+                        value={it.spec}
+                        onChange={(e) => updateItem(idx, { spec: e.target.value })}
+                        className="w-full bg-white border border-slate-200 focus:border-orange-500 rounded-lg p-2.5 text-xs text-navy-950 outline-none"
+                      />
+                    </div>
+                  )}
 
                   {canEdit && (
                     <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -1478,43 +1552,95 @@ export default function QuoteGeneratorTab({
                   </tr>
                 </thead>
                 <tbody>
-                  {state.items.map((it, idx) => {
-                    const specLines = parseLines(it.spec);
-                    const amount = (Number(it.qty) || 0) * (Number(it.rate) || 0);
-                    return (
-                      <tr key={idx}>
-                        <td className="border-b border-r border-l border-[#C9CED6] px-[6px] py-[11px] align-top">
-                          {idx + 1}
-                        </td>
-                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top font-semibold">
-                          {it.desc}
-                        </td>
-                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
-                          {specLines.length <= 1 ? (
-                            <span>{specLines[0] || "—"}</span>
-                          ) : (
-                            <ul className="m-0 list-disc pl-4 space-y-0.5">
-                              {specLines.map((line, lIdx) => (
-                                <li key={lIdx}>{line}</li>
-                              ))}
-                            </ul>
-                          )}
-                        </td>
-                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
-                          {it.unit}
-                        </td>
-                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
-                          {formatInr(it.qty)}
-                        </td>
-                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
-                          {formatInr(it.rate)}
-                        </td>
-                        <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap font-semibold">
-                          {formatInr(amount)}
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {(() => {
+                    let slCounter = 1;
+                    return state.items.flatMap((it, idx) => {
+                      const amount =
+                        (Number(it.qty) || 0) * (Number(it.rate) || 0);
+                      if (it.subItems && it.subItems.length > 0) {
+                        const rowSpan = it.subItems.length;
+                        return it.subItems.map((sub, sIdx) => {
+                          const sl = slCounter++;
+                          return (
+                            <tr key={`${idx}-${sIdx}`}>
+                              <td className="border-b border-r border-l border-[#C9CED6] px-[6px] py-[11px] align-top">
+                                {sl}
+                              </td>
+                              <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top font-semibold">
+                                {sub.desc || "[Item]"}
+                              </td>
+                              <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
+                                {sub.spec || "[Specification]"}
+                              </td>
+                              {sIdx === 0 && (
+                                <>
+                                  <td
+                                    rowSpan={rowSpan}
+                                    className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-middle text-center"
+                                  >
+                                    {it.unit}
+                                  </td>
+                                  <td
+                                    rowSpan={rowSpan}
+                                    className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-middle text-center whitespace-nowrap"
+                                  >
+                                    {formatInr(it.qty)}
+                                  </td>
+                                  <td
+                                    rowSpan={rowSpan}
+                                    className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-middle text-center whitespace-nowrap"
+                                  >
+                                    {formatInr(it.rate)}
+                                  </td>
+                                  <td
+                                    rowSpan={rowSpan}
+                                    className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-middle text-center whitespace-nowrap"
+                                  >
+                                    {formatInr(amount)}
+                                  </td>
+                                </>
+                              )}
+                            </tr>
+                          );
+                        });
+                      }
+                      const sl = slCounter++;
+                      const specLines = parseLines(it.spec);
+                      return [
+                        <tr key={idx}>
+                          <td className="border-b border-r border-l border-[#C9CED6] px-[6px] py-[11px] align-top">
+                            {sl}
+                          </td>
+                          <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top font-semibold">
+                            {it.desc}
+                          </td>
+                          <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
+                            {specLines.length <= 1 ? (
+                              <span>{specLines[0] || "—"}</span>
+                            ) : (
+                              <ul className="m-0 list-disc pl-4 space-y-0.5">
+                                {specLines.map((line, lIdx) => (
+                                  <li key={lIdx}>{line}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </td>
+                          <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top">
+                            {it.unit}
+                          </td>
+                          <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
+                            {formatInr(it.qty)}
+                          </td>
+                          <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
+                            {formatInr(it.rate)}
+                          </td>
+                          <td className="border-b border-r border-[#C9CED6] px-[6px] py-[11px] align-top text-right whitespace-nowrap">
+                            {formatInr(amount)}
+                          </td>
+                        </tr>,
+                      ];
+                    });
+                  })()}
                 </tbody>
               </table>
 

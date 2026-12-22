@@ -1,9 +1,15 @@
+export interface QuoteSubItem {
+  desc: string;
+  spec: string;
+}
+
 export interface QuoteLineItem {
   desc: string;
   spec: string;
   unit: string;
   qty: number;
   rate: number;
+  subItems?: QuoteSubItem[];
 }
 
 export interface QuoteMaterialRow {
@@ -287,25 +293,22 @@ Wind | IS 875 Pt 3 — 50 m/s basic wind speed
 Membrane | SRF 750 GSM PVC / PVDF, tensile strength ≈ 3,000 / 3,000 N/5 cm (warp / weft)
 Fasteners | SS304 for membrane clamping; HDG / galvanised cables and fittings`;
 
-export const DEFAULT_TERMS = `Site Preparation: Site preparation, including foundation work, leveling and access arrangements, shall be the client's responsibility.
-Scaffolding: Scaffolding shall be arranged by the client.
-Power & Water: Power and water at site shall be provided by the client.
-Payment in Favor: All payments shall be made in favor of {company}.
-Payment Schedule:
-Measurement & Final Billing: Final billing will be based on actual site measurements.
-Additional Work: Any additional work or materials not specified in this proposal will be charged separately.
-Payment Adherence: Payments must strictly follow the agreed schedule to avoid delays.`;
+export const DEFAULT_TERMS = `Site preparation: foundation work, levelling and access arrangements are the client's responsibility.
+Scaffolding: to be arranged by the client.
+Payment in favour of: all payments are to be made to {company}.
+Measurement and final billing: final billing is based on actual site measurements.
+Additional work: work or materials not specified in this proposal are charged separately.
+Payment adherence: payments must follow the agreed schedule to avoid delays.`;
 
 export const DEFAULT_SCHED = `50% | Against Purchase Order (PO).
 40% | After erection of material at site.
 10% | After completion of work.`;
 
-export const DEFAULT_VALIDITY = `This proposal remains valid for **{days} days** from the date of issuance.
-Any extension beyond this validity period may require a **revised quotation** due to potential material cost fluctuations or market changes.`;
+export const DEFAULT_VALIDITY = `This proposal is valid for {days} days from the date of issue. Extension beyond this period may require a revised quotation due to material cost or market changes.`;
 
-export const DEFAULT_LETTER = `We are pleased to submit our quotation for the **Supply, Fabrication, and Erection of the Tensile Structure Project**. We sincerely appreciate the opportunity to provide this proposal and thank you for considering our quote.
+export const DEFAULT_LETTER = `We are pleased to submit our quotation for the supply, fabrication and erection of the Tensile Structure project. We sincerely appreciate the opportunity to provide this proposal and thank you for considering our quote.
 
-Our company is dedicated to delivering **high-quality tensile structures** that are not only aesthetically appealing but also durable and cost-effective. With our expertise in **design, fabrication, and installation**, we ensure precision, structural integrity, and timely project completion.
+Our company is dedicated to delivering high-quality structures that are not only aesthetically appealing but also durable and cost-effective. With our expertise in design, fabrication and installation, we ensure precision, structural integrity and timely project completion.
 
 We would be delighted to discuss this proposal further and collaborate with you to meet your project requirements. Please feel free to contact us at your earliest convenience to proceed with the next steps.
 
@@ -330,7 +333,6 @@ export function generateQuoteRef(): string {
 export function createFreshQuoteState(
   keepCompanyAndBank?: Partial<QuoteState>
 ): QuoteState {
-  const p = QUOTE_PRESETS[0];
   return {
     cName: "",
     cPhone: "",
@@ -340,11 +342,11 @@ export function createFreshQuoteState(
     qDate: todayIsoDate(),
     subject:
       "Commercial quotation for supply and installation of Tensile Fabric Structure",
-    qTitle: "Tensile roofing & steel structure",
+    qTitle: "",
     qValid: 15,
     gst: 18,
     letter: DEFAULT_LETTER,
-    incSpec: true,
+    incSpec: false,
     matRows: DEFAULT_MATERIAL_ROWS.map((r) => ({ ...r })),
     crit: DEFAULT_CRIT,
     terms: DEFAULT_TERMS,
@@ -369,11 +371,44 @@ export function createFreshQuoteState(
     splitPct: 50,
     items: [
       {
-        desc: p.desc,
-        spec: p.spec,
-        unit: p.unit,
-        qty: 310,
-        rate: p.rate,
+        desc: "Tensile Fabric Structure Package",
+        spec: "",
+        unit: "Sqft",
+        qty: 100,
+        rate: 480,
+        subItems: [
+          {
+            desc: "Design, supply and erection of MS structure",
+            spec: "IS 800 compliant; wind speed and load combinations per IS 875, considering site conditions",
+          },
+          {
+            desc: "Tensile fabric",
+            spec: "750 GSM (available brands: SRF, Sioen, Sattler, Mtex, Serge ferrari)",
+          },
+          {
+            desc: "Aluminium top profile and flat bars",
+            spec: "High-strength aluminium profile for fabric fixing",
+          },
+          {
+            desc: "Fasteners",
+            spec: "Corroshield aluminium coated screws (1″ and 2″)",
+          },
+          {
+            desc: "Paint coating",
+            spec: "1 coat primer + 2 coats enamel paint",
+          },
+          {
+            desc: "Installation and tensioning work",
+            spec: "On-site assembly, tensioning to design pre-stress values, deflection tests and final adjustments",
+          },
+        ],
+      },
+      {
+        desc: "Transportation",
+        spec: "Material delivery to site",
+        unit: "Lump sum",
+        qty: 1,
+        rate: 5000,
       },
     ],
   };
