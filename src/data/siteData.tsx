@@ -310,25 +310,6 @@ export const showcaseItems: ShowcaseItem[] = [
     ],
     featured: true,
   },
-  {
-    id: "enscape-walkthrough-video",
-    title: "Enscape 3D Walkthrough Video",
-    category: "Structural Visualization & 3D Design",
-    tag: "Residential",
-    image: "/images/enscape-video-thumb.jpg",
-    video: "/videos/enscape-walkthrough-web.mp4",
-    gallery: ["/images/enscape-video-thumb.jpg"],
-    dimensions: "Full HD Cinematic Walkthrough (01:53)",
-    description: "3D architectural and structural design walkthrough exploring residential apartment stilt-floor canopy geometry, cantilevered parking bays, lighting conditions, and vehicular circulation in real-time.",
-    specs: [
-      { label: "Engineering Scope", value: "Pre-Construction 3D Structural Walkthrough & Clearance Review" },
-      { label: "Rendering Engine", value: "Enscape Real-Time Architectural Visualizer" },
-      { label: "Walkthrough Scope", value: "Stilt-floor canopy, driveway navigation, lighting & parked vehicles" },
-      { label: "Runtime Duration", value: "1 Minute 53 Seconds (Smooth Cinema FPS)" },
-      { label: "Engineering Scope Details", value: "Driveway clearance, cantilever roof behavior & aesthetic coordination" },
-    ],
-    featured: true,
-  },
 ];
 
 export const faqs: FAQItem[] = [

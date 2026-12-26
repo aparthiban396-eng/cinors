@@ -1,4 +1,4 @@
-import { Pool } from "pg";
+import { Pool } from "@neondatabase/serverless";
 
 export class DatabaseNotConfiguredError extends Error {
   constructor() {
@@ -20,16 +20,12 @@ export function getPool(): Pool {
     throw new DatabaseNotConfiguredError();
   }
 
-  if (!global.__cinorsPgPool) {
-    global.__cinorsPgPool = new Pool({
-      connectionString,
-      max: 5,
-      idleTimeoutMillis: 20_000,
-      connectionTimeoutMillis: 10_000,
-    });
-  }
-
-  return global.__cinorsPgPool;
+  return new Pool({
+    connectionString,
+    max: 5,
+    idleTimeoutMillis: 20_000,
+    connectionTimeoutMillis: 10_000,
+  });
 }
 
 export async function ensureSchema(): Promise<void> {
